@@ -60,4 +60,4 @@ Use these as architecture references, not generated contracts or sample-specific
 
 - [Built-in PolyType generator](https://github.com/eiriktsarpalis/PolyType/tree/main/src/PolyType.SourceGenerator).
 - [Independent FastPathJson generator](https://github.com/eiriktsarpalis/PolyType/tree/main/src/fast-path-json/PolyType.FastPathJson.SourceGenerator).
-- [Source-generator test infrastructure](https://github.com/eiriktsarpalis/PolyType/blob/main/tests/PolyType.SourceGenerator.UnitTests/CompilationHelpers.cs).
+- [Source-generator test infrastructure](../../../tests/PolyType.SourceGenerator.UnitTests/CompilationHelpers.cs).
