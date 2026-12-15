@@ -76,7 +76,7 @@ dotnet run --project tests/PolyType.Benchmarks -c Release -- --validate-json
 dotnet run --project tests/PolyType.Benchmarks -c Release --no-build -- \
   --filter '*Json*' --job short --warmupCount 6 --iterationCount 12 \
   --exporters json --artifacts $artifacts
-dotnet run --file eng/plot-json-benchmarks.cs -- "$artifacts/results" --target json
+dotnet run --file eng/plot-serializer-benchmark.cs -- "$artifacts/results" --target json
 ```
 
 The plotting command requires the complete 99-case result set. It writes eight SVG charts and `results.json` under `docs/images/performance`, replacing the displayed charts and data.

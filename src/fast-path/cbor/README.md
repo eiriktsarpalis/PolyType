@@ -92,6 +92,6 @@ See [CBOR performance documentation](../../../docs/docs/performance-cbor.md) for
 environment details, and chart regeneration commands:
 
 ```bash
-dotnet run --file eng/plot-json-benchmarks.cs -- docs/images/performance-cbor/results.json \
+dotnet run --file eng/plot-serializer-benchmark.cs -- docs/images/performance-cbor/results.json \
   --target cbor --output docs/images/performance-cbor
 ```
