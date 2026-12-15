@@ -180,8 +180,7 @@ void TestCbor(string directory)
     Run(cborData, directory, "cbor", expectSuccess: true);
     Check(JsonNode.DeepEquals(cborData, JsonNode.Parse(File.ReadAllText(Path.Combine(output, "results.json")))),
         "Could not regenerate charts from the standalone CBOR dataset.");
-    Check(Directory.GetFiles(output, "*.svg").Length == 5 && File.Exists(Path.Combine(output, "full-suite.svg")),
-        "Expected the full-suite chart and four group charts.");
+    Check(Directory.GetFiles(output, "*.svg").Length == 4, "Expected four group charts.");
     foreach (string file in Directory.GetFiles(output, "*.svg"))
     {
         XElement chart = XElement.Load(file);
@@ -196,7 +195,6 @@ void TestCbor(string directory)
         Check(!chart.Value.Contains("JSON", StringComparison.OrdinalIgnoreCase), "Chart contains data from another format.");
         int scenarios = Path.GetFileNameWithoutExtension(file) switch
         {
-            "full-suite" => 9,
             "collections" => 3,
             _ => 2,
         };
@@ -213,7 +211,7 @@ void TestCbor(string directory)
         }
     }
 
-    Console.WriteLine("PASS: 54 standalone CBOR measurements preserved in the full-suite and four group charts");
+    Console.WriteLine("PASS: 54 standalone CBOR measurements preserved in four group charts");
     foreach (string kind in new[] { "missing-target", "invalid-target", "missing-cbor", "duplicate", "unknown-method" })
     {
         JsonObject invalid = data.DeepClone().AsObject();

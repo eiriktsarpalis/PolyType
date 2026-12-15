@@ -66,10 +66,6 @@ Fast-path CBOR did not lead every case: for example, its `int[]` serialization
 was slower than the example implementations in this run. The charts preserve
 the results as measured rather than implying a universal fast-path advantage.
 
-### Full suite
-
-![CBOR serialization and deserialization results across all nine payloads.](../images/performance-cbor/full-suite.svg)
-
 ### Primitives
 
 ![CBOR serialization and deserialization results for primitive values.](../images/performance-cbor/primitives.svg)

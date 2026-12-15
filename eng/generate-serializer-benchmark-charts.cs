@@ -50,12 +50,6 @@ Dictionary<Key, JsonObject> records = Validate(targetData, target);
 Directory.CreateDirectory(output);
 File.WriteAllText(Path.Combine(output, "results.json"), targetData.ToJsonString(new JsonSerializerOptions { WriteIndented = true }) + "\n");
 Group[] groups = Groups();
-if (target == "cbor")
-{
-    Group fullSuite = new("full-suite", groups.SelectMany(g => g.Scenarios).ToArray());
-    File.WriteAllText(Path.Combine(output, $"{fullSuite.Name}.svg"), CborChart(records, fullSuite));
-}
-
 foreach (Group group in groups)
 {
     if (target == "cbor")
