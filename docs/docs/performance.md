@@ -6,7 +6,7 @@ The [example JSON serializer](https://github.com/eiriktsarpalis/PolyType/tree/ma
 
 **PolyType reflection** and **PolyType source-gen** run the same serializer with reflection-provided and source-generated shapes, respectively. Both use `PolyType.dll` at runtime; source generation supplies type shapes, not a fully generated serializer. The example is a reference implementation, not a production library.
 
-**[PolyType fast path](https://github.com/eiriktsarpalis/PolyType/tree/main/src/fast-path-json)** is a fully optimized serializer generated using the `PolyType.Roslyn` abstractions. It is included throughout as a baseline, not as a measurement of the runtime abstractions in `PolyType.dll`.
+**PolyType fast path** is a fully optimized serializer generated using the `PolyType.Roslyn` abstractions. It is included throughout as a baseline, not as a measurement of the runtime abstractions in `PolyType.dll`.
 
 The [benchmark suite](https://github.com/eiriktsarpalis/PolyType/blob/main/tests/PolyType.Benchmarks/JsonBenchmark.cs) compares nine payloads, from a single integer to megabytes of JSON, across six serialization and five deserialization configurations. All use default JSON settings, cached metadata/converters, and equivalent valid inputs. Setup checks that every serialization path produces equivalent JSON and that all deserialization paths round-trip correctly.
 
@@ -76,7 +76,7 @@ dotnet run --project tests/PolyType.Benchmarks -c Release -- --validate-json
 dotnet run --project tests/PolyType.Benchmarks -c Release --no-build -- \
   --filter '*Json*' --job short --warmupCount 6 --iterationCount 12 \
   --exporters json --artifacts $artifacts
-dotnet run --file eng/plot-json-benchmarks.cs -- "$artifacts/results"
+dotnet run --file eng/generate-serializer-benchmark-charts.cs -- "$artifacts/results" --target json
 ```
 
 The plotting command requires the complete 99-case result set. It writes eight SVG charts and `results.json` under `docs/images/performance`, replacing the displayed charts and data.

@@ -9,6 +9,11 @@ items:
   href: source-generator.md
 - name: Performance
   href: performance.md
+  items:
+  - name: JSON benchmarks
+    href: performance.md
+  - name: CBOR benchmarks
+    href: performance-cbor.md
 - name: Design Tradeoffs
   href: design-tradeoffs.md
 - name: RPC Support

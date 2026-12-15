@@ -59,5 +59,6 @@ PolyType's `CompilationHelpers` builds in-memory `CSharpCompilation` instances w
 Use these as architecture references, not generated contracts or sample-specific policies to reproduce:
 
 - [Built-in PolyType generator](https://github.com/eiriktsarpalis/PolyType/tree/main/src/PolyType.SourceGenerator).
-- [Independent FastPathJson generator](https://github.com/eiriktsarpalis/PolyType/tree/main/src/fast-path-json/PolyType.FastPathJson.SourceGenerator).
+- [Fast-path JSON](../../../src/fast-path/json/PolyType.FastPathJson.SourceGenerator).
+- [Fast-path CBOR](../../../src/fast-path/cbor/PolyType.FastPathCbor.SourceGenerator).
 - [Source-generator test infrastructure](../../../tests/PolyType.SourceGenerator.UnitTests/CompilationHelpers.cs).

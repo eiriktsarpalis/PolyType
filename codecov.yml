@@ -1,3 +1,4 @@
 ignore:
   - "src/PolyType.TestCases/**"
   - "src/PolyType.TestCases.FSharp/**"
+  - "src/fast-path/**"
