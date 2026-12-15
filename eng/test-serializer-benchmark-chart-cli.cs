@@ -13,6 +13,7 @@ try
 {
     TestJson(Directory.CreateDirectory(Path.Combine(scratch, "json")).FullName);
     TestCbor(Directory.CreateDirectory(Path.Combine(scratch, "cbor")).FullName);
+    TestMessagePack(Directory.CreateDirectory(Path.Combine(scratch, "messagepack")).FullName);
 }
 finally
 {
@@ -229,6 +230,78 @@ void TestCbor(string directory)
         Run(invalid, directory, target, expectSuccess: false);
         Console.WriteLine($"PASS: rejects {kind}");
     }
+}
+
+void TestMessagePack(string directory)
+{
+    const string Target = "messagepack", MethodPrefix = "MessagePack";
+    string published = Path.Combine(root, "docs", "images", "performance-messagepack");
+    string output = Path.Combine(directory, "output");
+    JsonObject data = JsonNode.Parse(File.ReadAllText(Path.Combine(published, "results.json")))!.AsObject();
+    JsonArray cases = data["benchmarks"]!.AsArray();
+    Check(cases.Count == 72, "Expected 72 MessagePack measurements.");
+    string date = data["measured_on"]!.GetValue<string>();
+    JsonObject mixed = data.DeepClone().AsObject();
+    mixed["benchmarks"]!.AsArray().Add(original["benchmarks"]![0]!.DeepClone());
+    Run(mixed, directory, Target, expectSuccess: true);
+    Check(JsonNode.DeepEquals(data, JsonNode.Parse(File.ReadAllText(Path.Combine(output, "results.json")))),
+        "Normalized input did not preserve the MessagePack measurements.");
+
+    string[] methods = ["PolyType fast path", "PolyType shapes", "Nerdbank.MessagePack", "MessagePack-CSharp v4"];
+    string[] charts = Directory.GetFiles(output, "*.svg");
+    Check(charts.Length == 4, "Expected four MessagePack charts.");
+    foreach (string file in charts)
+    {
+        XElement chart = XElement.Load(file);
+        XNamespace ns = "http://www.w3.org/2000/svg";
+        XElement[] labels = chart.Descendants(ns + "text").ToArray();
+        double split = (double)chart.Attribute("width")! / 2;
+        foreach (bool rightPanel in new[] { false, true })
+        {
+            XElement[] panel = labels.Where(l => ((double)l.Attribute("x")! > split) == rightPanel).ToArray();
+            Check(panel.Any(l => l.Value == (rightPanel ? "Deserialization" : "Serialization")),
+                "Missing MessagePack operation panel.");
+            XElement[] methodLabels = panel.Where(l => methods.Contains(l.Value)).ToArray();
+            int scenarios = Path.GetFileName(file) == "pocos.svg" ? 3 : 2;
+            Check(methodLabels.Select(l => l.Value).SequenceEqual(Enumerable.Range(0, scenarios).SelectMany(_ => methods)),
+                "Incorrect MessagePack chart method order.");
+            foreach (XElement baseline in methodLabels.Where(l => l.Value == methods[0]))
+            {
+                Check(panel.Any(l => l.Attribute("y")!.Value == baseline.Attribute("y")!.Value &&
+                    l.Value.StartsWith("1.00x |", StringComparison.Ordinal)), "Fast-path baseline is not 1.00x.");
+            }
+        }
+
+        Check(File.ReadAllText(file) == File.ReadAllText(Path.Combine(published, Path.GetFileName(file))),
+            $"MessagePack chart differs: {file}");
+    }
+
+    JsonArray exported = [];
+    foreach (JsonNode? node in cases)
+    {
+        JsonNode record = node!;
+        string suffix = record["operation"]!.GetValue<string>() == "Serialize" ? "Owned" : "Read";
+        JsonObject benchmark = new()
+        {
+            ["Type"] = $"MessagePackBenchmark<{record["scenario"]!.GetValue<string>()}, MessagePackBenchmarkWitness>",
+            ["Method"] = record["method"]!.GetValue<string>()[MethodPrefix.Length..] + suffix,
+            ["DisplayInfo"] = record["job"]!.DeepClone(),
+            ["Statistics"] = record["statistics"]!.DeepClone(),
+            ["Memory"] = new JsonObject { ["BytesAllocatedPerOperation"] = record["allocated_bytes"]!.DeepClone() },
+        };
+        exported.Add((JsonNode)benchmark);
+    }
+
+    string reports = Directory.CreateDirectory(Path.Combine(directory, "reports")).FullName;
+    JsonObject report = new() { ["HostEnvironmentInfo"] = data["host"]!.DeepClone(), ["Benchmarks"] = exported };
+    File.WriteAllText(Path.Combine(reports, "test-report-full-compressed.json"), report.ToJsonString());
+    Execute(reports, output, Target, expectSuccess: true, date);
+    Check(JsonNode.DeepEquals(data, JsonNode.Parse(File.ReadAllText(Path.Combine(output, "results.json")))),
+        "MessagePack BDN import changed measurements or environment.");
+
+    cases.RemoveAt(cases.Count - 1);
+    Run(data, directory, Target, expectSuccess: false);
+    Console.WriteLine("PASS: MessagePack import, format filtering, complete matrix, and reproducible fast-path baseline charts");
 }
 
 void Run(JsonObject data, string directory, string? target, bool expectSuccess, string? measuredOn = null)

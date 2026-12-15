@@ -74,6 +74,26 @@ public static class SerializerTests
     }
 
     [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public static void OwnedOutputSurvivesWriterReuseAndFailure(bool fastPath)
+    {
+        byte[] Encode(Action<CborWriter> value) => fastPath
+            ? FastPathCborSerializer.Serialize<Action<CborWriter>, WriterWitness>(value)
+            : new WriterConverter().Encode(value);
+
+        byte[] first = Encode(writer => writer.WriteInt32(42));
+        Assert.Throws<InvalidOperationException>(() => Encode(writer =>
+        {
+            writer.WriteStartArray(2);
+            Assert.Equal(new byte[] { 0x02 }, Encode(nested => nested.WriteInt32(2)));
+            writer.WriteInt32(1);
+        }));
+        Assert.Equal(new byte[] { 0x03 }, Encode(writer => writer.WriteInt32(3)));
+        Assert.Equal(new byte[] { 0x18, 0x2a }, first);
+    }
+
+    [Theory]
     [InlineData("A0", false)]
     [InlineData("BF6556616C7565182A6769676E6F726564820102FF", true)]
     public static void OmittedAndUnknownPropertiesPreserveInitializers(string hex, bool hasValue)
@@ -135,6 +155,50 @@ public static class SerializerTests
             Assert.Equal("one", FastPathCborSerializer.Deserialize<Dictionary<int, string>, TestCasesWitness>(bytes)![1]);
         }
     }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public static void ShapeReaderMatchesDecodedPropertyNames(bool indefinite)
+    {
+        CborWriter writer = new(CborConformanceMode.Lax);
+        writer.WriteStartMap(3);
+        if (indefinite)
+        {
+            writer.WriteStartIndefiniteLengthTextString();
+            writer.WriteTextString("na");
+            writer.WriteTextString("ïve");
+            writer.WriteEndIndefiniteLengthTextString();
+        }
+        else
+        {
+            writer.WriteTextString("naïve");
+        }
+
+        writer.WriteInt32(42);
+        writer.WriteTextString(SpanKeyRecord.LongKey);
+        writer.WriteInt32(17);
+        writer.WriteTextString("unknown");
+        writer.WriteInt32(31);
+        writer.WriteEndMap();
+
+        CborConverter<SpanKeyRecord> converter = CborSerializer.CreateConverterUsingReflection<SpanKeyRecord>();
+        byte[] valid = writer.Encode();
+        Assert.Throws<CborContentException>(() => converter.Decode(valid[..^1]));
+        Assert.Equal(new SpanKeyRecord(42, 17), converter.Decode(valid));
+    }
+
+    private sealed class WriterWitness : ICborSerializable<Action<CborWriter>>
+    {
+        public static void Write(CborWriter writer, Action<CborWriter>? value) => value!(writer);
+        public static Action<CborWriter>? Read(CborReader reader) => throw new NotSupportedException();
+    }
+
+    private sealed class WriterConverter : CborConverter<Action<CborWriter>>
+    {
+        public override void Write(CborWriter writer, Action<CborWriter>? value) => value!(writer);
+        public override Action<CborWriter>? Read(CborReader reader) => throw new NotSupportedException();
+    }
 }
 
 [GenerateCbor]
@@ -145,3 +209,10 @@ public partial class Initialized
 
 [GenerateCbor]
 public partial record RequiredRecord(int Number, string Text);
+
+public record SpanKeyRecord(
+    [property: PropertyShape(Name = "naïve")] int Short,
+    [property: PropertyShape(Name = SpanKeyRecord.LongKey)] int Long)
+{
+    public const string LongKey = "property-name-longer-than-the-stack-buffer-to-check-the-reader-fallback";
+}

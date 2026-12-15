@@ -5,6 +5,8 @@
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="..\..\..\PolyType.Examples\CborSerializer\CborReaderPool.cs" Link="Shared\CborReaderPool.cs" />
+    <Compile Include="..\..\..\PolyType.Examples\CborSerializer\CborWriterPool.cs" Link="Shared\CborWriterPool.cs" />
     <PackageReference Include="System.Formats.Cbor" />
   </ItemGroup>
 </Project>

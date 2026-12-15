@@ -83,10 +83,10 @@ Generated-source snapshots can be refreshed in both configurations with
 
 The benchmark harness runs nine payloads through all three CBOR implementations.
 Setup checks byte-identical output, cross-reads, and complete object content,
-normalizing date/time instants where needed. Serialization reuses each writer
-and buffers; deserialization includes result construction and the facade's
-per-thread reader reset. The
-convenience API's final `byte[]` copy is not included in serialization timing.
+normalizing date/time instants where needed. Serialization measures the
+convenience API returning an owned `byte[]`, including the final copy.
+Deserialization includes result construction and the facade's per-thread reader
+reset.
 
 See [CBOR performance documentation](../../../docs/docs/performance-cbor.md) for standalone CBOR results,
 environment details, and chart regeneration commands:

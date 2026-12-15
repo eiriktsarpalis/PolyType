@@ -17,6 +17,8 @@ Separate one-time construction from per-value execution. Use `TypeShapeVisitor` 
 
 Hoist type- and immutable-configuration-bound work into construction. Precompute lookups, constants, and access plans; specialize the returned artifacts rather than merely caching a generic execution path. Examples include [rank/type-specific JSON converters](https://github.com/eiriktsarpalis/PolyType/blob/a805ef3bfbef9aeb0b4c5ab5d579a888c528adb1/src/PolyType.Examples/JsonSerializer/JsonSerializer.Builder.cs#L151-L169) and [Counter's member-count-based delegate selection](https://github.com/eiriktsarpalis/PolyType/blob/a805ef3bfbef9aeb0b4c5ab5d579a888c528adb1/src/PolyType.Examples/Counter/Counter.Builder.cs#L16-L27). Keep genuinely value-dependent work, such as an array's actual lengths, in execution.
 
+For class-based collection converters, select dedicated subclasses for hot concrete types such as `TElement[]` and `List<TElement>` in the visitor. Put typed loops directly in the overrides; do not wrap collection read/write bodies in delegates or redispatch on the runtime container type for every value. Keep shape-provided accessors and constructors for the generic fallbacks, selecting the construction strategy in the visitor too.
+
 Obtain typed accessors and constructors from shapes. Do not rediscover structure through direct reflection or generate runtime code independently.
 
 ## Caching and recursive types

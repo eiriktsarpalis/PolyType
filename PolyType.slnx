@@ -58,6 +58,10 @@
     <Project Path="src/fast-path/json/PolyType.FastPathJson.SourceGenerator/PolyType.FastPathJson.SourceGenerator.csproj" />
     <Project Path="src/fast-path/json/PolyType.FastPathJson/PolyType.FastPathJson.csproj" />
   </Folder>
+  <Folder Name="/src/fast-path/messagepack/">
+    <Project Path="src/fast-path/messagepack/PolyType.FastPathMessagePack.SourceGenerator/PolyType.FastPathMessagePack.SourceGenerator.csproj" />
+    <Project Path="src/fast-path/messagepack/PolyType.FastPathMessagePack/PolyType.FastPathMessagePack.csproj" />
+  </Folder>
   <Folder Name="/tests/">
     <File Path="tests/Directory.Build.props" />
     <File Path="tests/Directory.Build.targets" />
@@ -73,5 +77,8 @@
   </Folder>
   <Folder Name="/tests/fast-path/json/">
     <Project Path="tests/fast-path/json/PolyType.FastPathJson.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tests/fast-path/messagepack/">
+    <Project Path="tests/fast-path/messagepack/PolyType.FastPathMessagePack.Tests.csproj" />
   </Folder>
 </Solution>

@@ -21,29 +21,29 @@
 <text x="20.00" y="130" font-weight="bold" font-size="15">Small POCO: 4 properties, parameterized constructor</text>
 <text x="128.00" y="160" text-anchor="end">Example reflection</text>
 <rect x="140" y="144" width="240.00" height="22" fill="#b45309"/>
-<path d="M 379.65 155 H 380.35 M 379.65 150 V 160 M 380.35 150 V 160" stroke="#0f172a" fill="none"/>
-<text x="460.00" y="160" >1.00x | 144.78 ns | 96 B</text>
+<path d="M 375.69 155 H 384.31 M 375.69 150 V 160 M 384.31 150 V 160" stroke="#0f172a" fill="none"/>
+<text x="460.00" y="160" >1.00x | 165.85 ns | 176 B</text>
 <text x="128.00" y="192" text-anchor="end">Example source-gen</text>
-<rect x="140" y="176" width="239.67" height="22" fill="#047857"/>
-<path d="M 379.17 187 H 380.18 M 379.17 182 V 192 M 380.18 182 V 192" stroke="#0f172a" fill="none"/>
-<text x="460.00" y="192" >1.00x | 144.59 ns | 96 B</text>
+<rect x="140" y="176" width="234.70" height="22" fill="#047857"/>
+<path d="M 373.46 187 H 375.93 M 373.46 182 V 192 M 375.93 182 V 192" stroke="#0f172a" fill="none"/>
+<text x="460.00" y="192" >0.98x | 162.19 ns | 176 B</text>
 <text x="128.00" y="224" text-anchor="end">Fast-path CBOR</text>
-<rect x="140" y="208" width="203.49" height="22" fill="#db2777"/>
-<path d="M 343.26 219 H 343.72 M 343.26 214 V 224 M 343.72 214 V 224" stroke="#0f172a" fill="none"/>
-<text x="460.00" y="224" >0.85x | 122.76 ns | 0 B</text>
+<rect x="140" y="208" width="191.40" height="22" fill="#db2777"/>
+<path d="M 330.56 219 H 332.24 M 330.56 214 V 224 M 332.24 214 V 224" stroke="#0f172a" fill="none"/>
+<text x="460.00" y="224" >0.80x | 132.27 ns | 80 B</text>
 <text x="20.00" y="291" font-weight="bold" font-size="15">Large POCO: 24 properties, nested objects and collections</text>
 <text x="128.00" y="321" text-anchor="end">Example reflection</text>
 <rect x="140" y="305" width="240.00" height="22" fill="#b45309"/>
-<path d="M 378.38 316 H 381.62 M 378.38 311 V 321 M 381.62 311 V 321" stroke="#0f172a" fill="none"/>
-<text x="460.00" y="321" >1.00x | 803.70 ns | 280 B</text>
+<path d="M 379.19 316 H 380.81 M 379.19 311 V 321 M 380.81 311 V 321" stroke="#0f172a" fill="none"/>
+<text x="460.00" y="321" >1.00x | 894.99 ns | 816 B</text>
 <text x="128.00" y="353" text-anchor="end">Example source-gen</text>
-<rect x="140" y="337" width="240.81" height="22" fill="#047857"/>
-<path d="M 379.61 348 H 382.01 M 379.61 343 V 353 M 382.01 343 V 353" stroke="#0f172a" fill="none"/>
-<text x="460.00" y="353" >1.00x | 806.42 ns | 280 B</text>
+<rect x="140" y="337" width="233.07" height="22" fill="#047857"/>
+<path d="M 372.47 348 H 373.67 M 372.47 343 V 353 M 373.67 343 V 353" stroke="#0f172a" fill="none"/>
+<text x="460.00" y="353" >0.97x | 869.14 ns | 816 B</text>
 <text x="128.00" y="385" text-anchor="end">Fast-path CBOR</text>
-<rect x="140" y="369" width="200.47" height="22" fill="#db2777"/>
-<path d="M 340.00 380 H 340.94 M 340.00 375 V 385 M 340.94 375 V 385" stroke="#0f172a" fill="none"/>
-<text x="460.00" y="385" >0.84x | 671.33 ns | 64 B</text>
+<rect x="140" y="369" width="196.12" height="22" fill="#db2777"/>
+<path d="M 334.12 380 H 338.12 M 334.12 375 V 385 M 338.12 375 V 385" stroke="#0f172a" fill="none"/>
+<text x="460.00" y="385" >0.82x | 731.35 ns | 536 B</text>
 <text x="720.00" y="87" font-size="20" font-weight="bold">Deserialization</text>
 <text x="1160.00" y="87" font-size="13">Ratio | Mean | Allocated / operation</text>
 <line x1="840.00" y1="105" x2="840.00" y2="432" stroke="#e2e8f0"/>
@@ -60,28 +60,28 @@
 <text x="720.00" y="130" font-weight="bold" font-size="15">Small POCO: 4 properties, parameterized constructor</text>
 <text x="828.00" y="160" text-anchor="end">Example reflection</text>
 <rect x="840" y="144" width="240.00" height="22" fill="#b45309"/>
-<path d="M 1078.48 155 H 1081.52 M 1078.48 150 V 160 M 1081.52 150 V 160" stroke="#0f172a" fill="none"/>
-<text x="1160.00" y="160" >1.00x | 353.79 ns | 1000 B</text>
+<path d="M 1079.26 155 H 1080.74 M 1079.26 150 V 160 M 1080.74 150 V 160" stroke="#0f172a" fill="none"/>
+<text x="1160.00" y="160" >1.00x | 320.43 ns | 440 B</text>
 <text x="828.00" y="192" text-anchor="end">Example source-gen</text>
-<rect x="840" y="176" width="232.78" height="22" fill="#047857"/>
-<path d="M 1070.36 187 H 1075.20 M 1070.36 182 V 192 M 1075.20 182 V 192" stroke="#0f172a" fill="none"/>
-<text x="1160.00" y="192" >0.97x | 343.15 ns | 1000 B</text>
+<rect x="840" y="176" width="231.31" height="22" fill="#047857"/>
+<path d="M 1069.71 187 H 1072.91 M 1069.71 182 V 192 M 1072.91 182 V 192" stroke="#0f172a" fill="none"/>
+<text x="1160.00" y="192" >0.96x | 308.83 ns | 440 B</text>
 <text x="828.00" y="224" text-anchor="end">Fast-path CBOR</text>
-<rect x="840" y="208" width="215.19" height="22" fill="#db2777"/>
-<path d="M 1050.77 219 H 1059.61 M 1050.77 214 V 224 M 1059.61 214 V 224" stroke="#0f172a" fill="none"/>
-<text x="1160.00" y="224" >0.90x | 317.21 ns | 1000 B</text>
+<rect x="840" y="208" width="195.05" height="22" fill="#db2777"/>
+<path d="M 1033.57 219 H 1036.52 M 1033.57 214 V 224 M 1036.52 214 V 224" stroke="#0f172a" fill="none"/>
+<text x="1160.00" y="224" >0.81x | 260.42 ns | 440 B</text>
 <text x="720.00" y="291" font-weight="bold" font-size="15">Large POCO: 24 properties, nested objects and collections</text>
 <text x="828.00" y="321" text-anchor="end">Example reflection</text>
 <rect x="840" y="305" width="240.00" height="22" fill="#b45309"/>
-<path d="M 1079.16 316 H 1080.84 M 1079.16 311 V 321 M 1080.84 311 V 321" stroke="#0f172a" fill="none"/>
-<text x="1160.00" y="321" >1.00x | 1.88 us | 3.24 KiB</text>
+<path d="M 1078.73 316 H 1081.27 M 1078.73 311 V 321 M 1081.27 311 V 321" stroke="#0f172a" fill="none"/>
+<text x="1160.00" y="321" >1.00x | 1.81 us | 1.78 KiB</text>
 <text x="828.00" y="353" text-anchor="end">Example source-gen</text>
-<rect x="840" y="337" width="242.79" height="22" fill="#047857"/>
-<path d="M 1082.10 348 H 1083.47 M 1082.10 343 V 353 M 1083.47 343 V 353" stroke="#0f172a" fill="none"/>
-<text x="1160.00" y="353" >1.01x | 1.91 us | 3.24 KiB</text>
+<rect x="840" y="337" width="238.07" height="22" fill="#047857"/>
+<path d="M 1077.94 348 H 1078.21 M 1077.94 343 V 353 M 1078.21 343 V 353" stroke="#0f172a" fill="none"/>
+<text x="1160.00" y="353" >0.99x | 1.80 us | 1.78 KiB</text>
 <text x="828.00" y="385" text-anchor="end">Fast-path CBOR</text>
-<rect x="840" y="369" width="201.20" height="22" fill="#db2777"/>
-<path d="M 1040.10 380 H 1042.30 M 1040.10 375 V 385 M 1042.30 375 V 385" stroke="#0f172a" fill="none"/>
-<text x="1160.00" y="385" >0.84x | 1.58 us | 3.24 KiB</text>
+<rect x="840" y="369" width="207.18" height="22" fill="#db2777"/>
+<path d="M 1046.76 380 H 1047.60 M 1046.76 375 V 385 M 1047.60 375 V 385" stroke="#0f172a" fill="none"/>
+<text x="1160.00" y="385" >0.86x | 1.57 us | 1.72 KiB</text>
 </g>
 </svg>

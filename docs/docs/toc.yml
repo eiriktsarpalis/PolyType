@@ -14,6 +14,8 @@ items:
     href: performance.md
   - name: CBOR benchmarks
     href: performance-cbor.md
+  - name: MessagePack benchmarks
+    href: performance-messagepack.md
 - name: Design Tradeoffs
   href: design-tradeoffs.md
 - name: RPC Support

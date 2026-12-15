@@ -48,6 +48,12 @@ With the default four-space indent, this writes:
 
 C# removes the raw-string closing delimiter's indentation; `SourceWriter` then adds its current indentation to each line while preserving relative indentation. It does not infer indentation from braces. [Interpolated raw strings work the same way](https://github.com/eiriktsarpalis/PolyType/blob/a805ef3bfbef9aeb0b4c5ab5d579a888c528adb1/tests/PolyType.Roslyn.Tests/SourceWriterTests.cs#L58-L90).
 
+## Generated serializer layout
+
+Follow the fast-path JSON and CBOR examples: emit each generated converter type in its own named source file. Emit each root registration separately and explicitly implement the static serialization interface on the witness, without adding public wrapper methods.
+
+Derive converter names and file names from the Roslyn type identifiers, and derive member-specific locals from CLR member identifiers rather than wire names or positional numbers. Qualify colliding type names before using a stable numeric disambiguator as a last resort.
+
 ## Verification
 
 Compile a consumer and exercise the generated API. Check expected diagnostics for unsupported input and verify that an unrelated edit reuses cached emission. Follow the consuming project's test conventions rather than prescribing a framework or snapshot layout.

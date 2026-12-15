@@ -1,6 +1,7 @@
 ﻿using PolyType.Abstractions;
 using PolyType.Examples.Utilities;
 using System.Diagnostics;
+using System.Diagnostics.CodeAnalysis;
 using System.Formats.Cbor;
 
 namespace PolyType.Examples.CborSerializer.Converters;
@@ -40,11 +41,30 @@ internal class CborObjectConverter<T>(CborPropertyConverter<T>[] properties) : C
 
     protected static Exception CreateDuplicatePropertyException(string key) =>
         new InvalidOperationException($"Duplicate property '{key}' found in CBOR object.");
+
+#if NET10_0_OR_GREATER
+    private protected const int PropertyNameScratchChars = 64;
+#else
+    private protected const int PropertyNameScratchChars = 0;
+#endif
+
+    private protected static bool TryReadProperty<TState>(CborReader reader, Span<char> scratch,
+        Dictionary<string, CborPropertyConverter<TState>> properties, [NotNullWhen(true)] out CborPropertyConverter<TState>? property)
+    {
+#if NET10_0_OR_GREATER
+        if (reader.TryReadTextString(scratch, out int charsWritten))
+        {
+            return properties.GetAlternateLookup<ReadOnlySpan<char>>().TryGetValue(scratch[..charsWritten], out property);
+        }
+#endif
+
+        return properties.TryGetValue(reader.ReadTextString(), out property);
+    }
 }
 
 internal sealed class CborObjectConverterWithDefaultCtor<T>(Func<T> defaultConstructor, CborPropertyConverter<T>[] propertyConverters, IReadOnlyList<IPropertyShape> properties) : CborObjectConverter<T>(propertyConverters)
 {
-    private readonly Dictionary<string, CborPropertyConverter<T>> _propertiesToRead = propertyConverters.Where(prop => prop.HasSetter).ToDictionary(prop => prop.Name);
+    private readonly Dictionary<string, CborPropertyConverter<T>> _propertiesToRead = propertyConverters.Where(prop => prop.HasSetter).ToDictionary(prop => prop.Name, StringComparer.Ordinal);
 
     public sealed override T? Read(CborReader reader)
     {
@@ -58,12 +78,11 @@ internal sealed class CborObjectConverterWithDefaultCtor<T>(Func<T> defaultConst
         T result = defaultConstructor();
         Dictionary<string, CborPropertyConverter<T>> propertiesToRead = _propertiesToRead;
         DuplicatePropertyValidator validator = new(properties, static prop => CreateDuplicatePropertyException(prop.Name));
+        Span<char> scratch = stackalloc char[PropertyNameScratchChars];
 
         while (reader.PeekState() != CborReaderState.EndMap)
         {
-            string key = reader.ReadTextString();
-
-            if (!propertiesToRead.TryGetValue(key, out CborPropertyConverter<T>? propConverter))
+            if (!TryReadProperty(reader, scratch, propertiesToRead, out CborPropertyConverter<T>? propConverter))
             {
                 reader.SkipValue();
                 continue;
@@ -102,11 +121,11 @@ internal sealed class CborObjectConverterWithParameterizedCtor<TDeclaringType, T
         try
         {
             Dictionary<string, CborPropertyConverter<TArgumentState>> ctorParams = _constructorParameters;
+            Span<char> scratch = stackalloc char[PropertyNameScratchChars];
 
             while (reader.PeekState() != CborReaderState.EndMap)
             {
-                string key = reader.ReadTextString();
-                if (!ctorParams.TryGetValue(key, out CborPropertyConverter<TArgumentState>? propertyConverter))
+                if (!TryReadProperty(reader, scratch, ctorParams, out CborPropertyConverter<TArgumentState>? propertyConverter))
                 {
                     reader.SkipValue();
                     continue;
@@ -114,7 +133,7 @@ internal sealed class CborObjectConverterWithParameterizedCtor<TDeclaringType, T
 
                 if (argumentState.IsArgumentSet(propertyConverter.Position))
                 {
-                    ThrowDuplicateProperty(key);
+                    ThrowDuplicateProperty(propertyConverter.Name);
                     static void ThrowDuplicateProperty(string key) => throw CreateDuplicatePropertyException(key);
                 }
 

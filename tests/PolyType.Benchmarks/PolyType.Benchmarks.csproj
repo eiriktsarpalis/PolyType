@@ -10,10 +10,16 @@
     <ServerGarbageCollection>true</ServerGarbageCollection>
     <IsTestProject>false</IsTestProject>
     <IsTestingPlatformApplication>false</IsTestingPlatformApplication>
+    <!-- MessagePack v4.1.1 emits Unsafe.Add calls without an unsafe context under the experimental memory-safety rules. -->
+    <Features>$(Features.Replace('updated-memory-safety-rules', ''))</Features>
+    <!-- Nerdbank writes all defaults in this suite; its initializer diagnostic also sees unrelated JSON fixtures. -->
+    <NoWarn>$(NoWarn);NBMsgPack110</NoWarn>
   </PropertyGroup>
 
   <ItemGroup>
     <PackageReference Include="BenchmarkDotNet" />
+    <PackageReference Include="MessagePack" />
+    <PackageReference Include="Nerdbank.MessagePack" ExcludeAssets="analyzers" />
     <PackageReference Include="Microsoft.CodeAnalysis.Analyzers" VersionOverride="5.12.0" />
     <PackageReference Include="Microsoft.CodeAnalysis.CSharp" VersionOverride="5.12.0" />
   </ItemGroup>
@@ -30,6 +36,8 @@
     <ProjectReference Include="..\..\src\fast-path\json\PolyType.FastPathJson.SourceGenerator\PolyType.FastPathJson.SourceGenerator.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
     <ProjectReference Include="..\..\src\fast-path\cbor\PolyType.FastPathCbor\PolyType.FastPathCbor.csproj" />
     <ProjectReference Include="..\..\src\fast-path\cbor\PolyType.FastPathCbor.SourceGenerator\PolyType.FastPathCbor.SourceGenerator.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="..\..\src\fast-path\messagepack\PolyType.FastPathMessagePack\PolyType.FastPathMessagePack.csproj" />
+    <ProjectReference Include="..\..\src\fast-path\messagepack\PolyType.FastPathMessagePack.SourceGenerator\PolyType.FastPathMessagePack.SourceGenerator.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
   </ItemGroup>
 
 </Project>

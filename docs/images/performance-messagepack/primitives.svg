@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="531" viewBox="0 0 1500 531" style="max-width: 100%; height: auto;" role="img" aria-labelledby="title desc">
+<title id="title">MessagePack benchmarks: primitives</title>
+<desc id="desc">MessagePack serialization and deserialization results for the same payloads. Each operation and payload is normalized to PolyType fast path. Labels show mean time and managed allocation; whiskers show one standard error.</desc>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<g font-family="Arial, sans-serif" font-size="14" fill="#0f172a">
+<text x="20.00" y="30" font-size="22" font-weight="bold">MessagePack benchmarks: primitives</text>
+<text x="20.00" y="55" >Lower is better | PolyType fast path = 1.00x per operation and payload | whiskers: +/-1 standard error</text>
+<text x="20.00" y="87" font-size="20" font-weight="bold">Serialization</text>
+<text x="510.00" y="87" font-size="13">Ratio | Mean | Allocated / operation</text>
+<line x1="190.00" y1="105" x2="190.00" y2="496" stroke="#e2e8f0"/>
+<text x="190.00" y="516" text-anchor="middle" font-size="12">0.00x</text>
+<line x1="265.00" y1="105" x2="265.00" y2="496" stroke="#e2e8f0"/>
+<text x="265.00" y="516" text-anchor="middle" font-size="12">1.56x</text>
+<line x1="340.00" y1="105" x2="340.00" y2="496" stroke="#e2e8f0"/>
+<text x="340.00" y="516" text-anchor="middle" font-size="12">3.12x</text>
+<line x1="415.00" y1="105" x2="415.00" y2="496" stroke="#e2e8f0"/>
+<text x="415.00" y="516" text-anchor="middle" font-size="12">4.69x</text>
+<line x1="490.00" y1="105" x2="490.00" y2="496" stroke="#e2e8f0"/>
+<text x="490.00" y="516" text-anchor="middle" font-size="12">6.25x</text>
+<line x1="238.00" y1="105" x2="238.00" y2="496" stroke="#475569" stroke-dasharray="4 4"/>
+<text x="20.00" y="130" font-weight="bold" font-size="15">Integer: 42</text>
+<text x="178.00" y="160" text-anchor="end">PolyType fast path</text>
+<rect x="190" y="144" width="48.00" height="22" fill="#db2777"/>
+<path d="M 237.50 155 H 238.50 M 237.50 150 V 160 M 238.50 150 V 160" stroke="#0f172a" fill="none"/>
+<text x="510.00" y="160" >1.00x | 8.47 ns | 32 B</text>
+<text x="178.00" y="192" text-anchor="end">PolyType shapes</text>
+<rect x="190" y="176" width="43.48" height="22" fill="#047857"/>
+<path d="M 233.12 187 H 233.84 M 233.12 182 V 192 M 233.84 182 V 192" stroke="#0f172a" fill="none"/>
+<text x="510.00" y="192" >0.91x | 7.68 ns | 32 B</text>
+<text x="178.00" y="224" text-anchor="end">Nerdbank.MessagePack</text>
+<rect x="190" y="208" width="93.50" height="22" fill="#7c3aed"/>
+<path d="M 283.31 219 H 283.68 M 283.31 214 V 224 M 283.68 214 V 224" stroke="#0f172a" fill="none"/>
+<text x="510.00" y="224" >1.95x | 16.51 ns | 32 B</text>
+<text x="178.00" y="256" text-anchor="end">MessagePack-CSharp v4</text>
+<rect x="190" y="240" width="56.88" height="22" fill="#2563eb"/>
+<path d="M 246.62 251 H 247.14 M 246.62 246 V 256 M 247.14 246 V 256" stroke="#0f172a" fill="none"/>
+<text x="510.00" y="256" >1.18x | 10.04 ns | 32 B</text>
+<text x="20.00" y="323" font-weight="bold" font-size="15">String: 16 characters</text>
+<text x="178.00" y="353" text-anchor="end">PolyType fast path</text>
+<rect x="190" y="337" width="48.00" height="22" fill="#db2777"/>
+<path d="M 237.87 348 H 238.13 M 237.87 343 V 353 M 238.13 343 V 353" stroke="#0f172a" fill="none"/>
+<text x="510.00" y="353" >1.00x | 12.38 ns | 48 B</text>
+<text x="178.00" y="385" text-anchor="end">PolyType shapes</text>
+<rect x="190" y="369" width="45.97" height="22" fill="#047857"/>
+<path d="M 235.80 380 H 236.14 M 235.80 375 V 385 M 236.14 375 V 385" stroke="#0f172a" fill="none"/>
+<text x="510.00" y="385" >0.96x | 11.85 ns | 48 B</text>
+<text x="178.00" y="417" text-anchor="end">Nerdbank.MessagePack</text>
+<rect x="190" y="401" width="87.02" height="22" fill="#7c3aed"/>
+<path d="M 276.75 412 H 277.30 M 276.75 407 V 417 M 277.30 407 V 417" stroke="#0f172a" fill="none"/>
+<text x="510.00" y="417" >1.81x | 22.44 ns | 48 B</text>
+<text x="178.00" y="449" text-anchor="end">MessagePack-CSharp v4</text>
+<rect x="190" y="433" width="61.02" height="22" fill="#2563eb"/>
+<path d="M 250.64 444 H 251.41 M 250.64 439 V 449 M 251.41 439 V 449" stroke="#0f172a" fill="none"/>
+<text x="510.00" y="449" >1.27x | 15.73 ns | 48 B</text>
+<text x="770.00" y="87" font-size="20" font-weight="bold">Deserialization</text>
+<text x="1260.00" y="87" font-size="13">Ratio | Mean | Allocated / operation</text>
+<line x1="940.00" y1="105" x2="940.00" y2="496" stroke="#e2e8f0"/>
+<text x="940.00" y="516" text-anchor="middle" font-size="12">0.00x</text>
+<line x1="1015.00" y1="105" x2="1015.00" y2="496" stroke="#e2e8f0"/>
+<text x="1015.00" y="516" text-anchor="middle" font-size="12">1.56x</text>
+<line x1="1090.00" y1="105" x2="1090.00" y2="496" stroke="#e2e8f0"/>
+<text x="1090.00" y="516" text-anchor="middle" font-size="12">3.12x</text>
+<line x1="1165.00" y1="105" x2="1165.00" y2="496" stroke="#e2e8f0"/>
+<text x="1165.00" y="516" text-anchor="middle" font-size="12">4.69x</text>
+<line x1="1240.00" y1="105" x2="1240.00" y2="496" stroke="#e2e8f0"/>
+<text x="1240.00" y="516" text-anchor="middle" font-size="12">6.25x</text>
+<line x1="988.00" y1="105" x2="988.00" y2="496" stroke="#475569" stroke-dasharray="4 4"/>
+<text x="770.00" y="130" font-weight="bold" font-size="15">Integer: 42</text>
+<text x="928.00" y="160" text-anchor="end">PolyType fast path</text>
+<rect x="940" y="144" width="48.00" height="22" fill="#db2777"/>
+<path d="M 987.95 155 H 988.05 M 987.95 150 V 160 M 988.05 150 V 160" stroke="#0f172a" fill="none"/>
+<text x="1260.00" y="160" >1.00x | 3.24 ns | 0 B</text>
+<text x="928.00" y="192" text-anchor="end">PolyType shapes</text>
+<rect x="940" y="176" width="30.42" height="22" fill="#047857"/>
+<path d="M 970.38 187 H 970.46 M 970.38 182 V 192 M 970.46 182 V 192" stroke="#0f172a" fill="none"/>
+<text x="1260.00" y="192" >0.63x | 2.05 ns | 0 B</text>
+<text x="928.00" y="224" text-anchor="end">Nerdbank.MessagePack</text>
+<rect x="940" y="208" width="294.04" height="22" fill="#7c3aed"/>
+<path d="M 1233.51 219 H 1234.58 M 1233.51 214 V 224 M 1234.58 214 V 224" stroke="#0f172a" fill="none"/>
+<text x="1260.00" y="224" >6.13x | 19.85 ns | 0 B</text>
+<text x="928.00" y="256" text-anchor="end">MessagePack-CSharp v4</text>
+<rect x="940" y="240" width="84.01" height="22" fill="#2563eb"/>
+<path d="M 1023.91 251 H 1024.11 M 1023.91 246 V 256 M 1024.11 246 V 256" stroke="#0f172a" fill="none"/>
+<text x="1260.00" y="256" >1.75x | 5.67 ns | 0 B</text>
+<text x="770.00" y="323" font-weight="bold" font-size="15">String: 16 characters</text>
+<text x="928.00" y="353" text-anchor="end">PolyType fast path</text>
+<rect x="940" y="337" width="48.00" height="22" fill="#db2777"/>
+<path d="M 987.70 348 H 988.30 M 987.70 343 V 353 M 988.30 343 V 353" stroke="#0f172a" fill="none"/>
+<text x="1260.00" y="353" >1.00x | 12.28 ns | 56 B</text>
+<text x="928.00" y="385" text-anchor="end">PolyType shapes</text>
+<rect x="940" y="369" width="45.43" height="22" fill="#047857"/>
+<path d="M 985.17 380 H 985.70 M 985.17 375 V 385 M 985.70 375 V 385" stroke="#0f172a" fill="none"/>
+<text x="1260.00" y="385" >0.95x | 11.63 ns | 56 B</text>
+<text x="928.00" y="417" text-anchor="end">Nerdbank.MessagePack</text>
+<rect x="940" y="401" width="143.19" height="22" fill="#7c3aed"/>
+<path d="M 1082.06 412 H 1084.32 M 1082.06 407 V 417 M 1084.32 407 V 417" stroke="#0f172a" fill="none"/>
+<text x="1260.00" y="417" >2.98x | 36.64 ns | 56 B</text>
+<text x="928.00" y="449" text-anchor="end">MessagePack-CSharp v4</text>
+<rect x="940" y="433" width="67.17" height="22" fill="#2563eb"/>
+<path d="M 1006.75 444 H 1007.58 M 1006.75 439 V 449 M 1007.58 439 V 449" stroke="#0f172a" fill="none"/>
+<text x="1260.00" y="449" >1.40x | 17.19 ns | 56 B</text>
+</g>
+</svg>

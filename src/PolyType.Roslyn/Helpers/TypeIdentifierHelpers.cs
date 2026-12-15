@@ -34,6 +34,10 @@ internal static class TypeIdentifierHelpers
                     sb.Append(typeParameter.Name);
                     break;
 
+                case IDynamicTypeSymbol:
+                    sb.Append("Dynamic");
+                    break;
+
                 case IArrayTypeSymbol arrayType:
                     // Use prefix notation to avoid ambiguity: Array_Int32 instead of Int32_Array
                     // This prevents collisions like Dictionary<string, int[]> vs Dictionary<string, int>[]
