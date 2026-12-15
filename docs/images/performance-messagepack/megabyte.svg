@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="531" viewBox="0 0 1500 531" style="max-width: 100%; height: auto;" role="img" aria-labelledby="title desc">
+<title id="title">MessagePack benchmarks: megabyte</title>
+<desc id="desc">MessagePack serialization and deserialization results for the same payloads. Each operation and payload is normalized to PolyType fast path. Labels show mean time and managed allocation; whiskers show one standard error.</desc>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<g font-family="Arial, sans-serif" font-size="14" fill="#0f172a">
+<text x="20.00" y="30" font-size="22" font-weight="bold">MessagePack benchmarks: megabyte</text>
+<text x="20.00" y="55" >Lower is better | PolyType fast path = 1.00x per operation and payload | whiskers: +/-1 standard error</text>
+<text x="20.00" y="87" font-size="20" font-weight="bold">Serialization</text>
+<text x="510.00" y="87" font-size="13">Ratio | Mean | Allocated / operation</text>
+<line x1="190.00" y1="105" x2="190.00" y2="496" stroke="#e2e8f0"/>
+<text x="190.00" y="516" text-anchor="middle" font-size="12">0.00x</text>
+<line x1="265.00" y1="105" x2="265.00" y2="496" stroke="#e2e8f0"/>
+<text x="265.00" y="516" text-anchor="middle" font-size="12">1.00x</text>
+<line x1="340.00" y1="105" x2="340.00" y2="496" stroke="#e2e8f0"/>
+<text x="340.00" y="516" text-anchor="middle" font-size="12">2.00x</text>
+<line x1="415.00" y1="105" x2="415.00" y2="496" stroke="#e2e8f0"/>
+<text x="415.00" y="516" text-anchor="middle" font-size="12">3.00x</text>
+<line x1="490.00" y1="105" x2="490.00" y2="496" stroke="#e2e8f0"/>
+<text x="490.00" y="516" text-anchor="middle" font-size="12">4.00x</text>
+<line x1="265.00" y1="105" x2="265.00" y2="496" stroke="#475569" stroke-dasharray="4 4"/>
+<text x="20.00" y="130" font-weight="bold" font-size="15">CITM event catalogs: 5 catalogs</text>
+<text x="178.00" y="160" text-anchor="end">PolyType fast path</text>
+<rect x="190" y="144" width="75.00" height="22" fill="#db2777"/>
+<path d="M 264.52 155 H 265.48 M 264.52 150 V 160 M 265.48 150 V 160" stroke="#0f172a" fill="none"/>
+<text x="510.00" y="160" >1.00x | 419.45 us | 1.63 MiB</text>
+<text x="178.00" y="192" text-anchor="end">PolyType shapes</text>
+<rect x="190" y="176" width="147.36" height="22" fill="#047857"/>
+<path d="M 336.32 187 H 338.41 M 336.32 182 V 192 M 338.41 182 V 192" stroke="#0f172a" fill="none"/>
+<text x="510.00" y="192" >1.96x | 824.16 us | 1.64 MiB</text>
+<text x="178.00" y="224" text-anchor="end">Nerdbank.MessagePack</text>
+<rect x="190" y="208" width="280.00" height="22" fill="#7c3aed"/>
+<path d="M 469.55 219 H 470.46 M 469.55 214 V 224 M 470.46 214 V 224" stroke="#0f172a" fill="none"/>
+<text x="510.00" y="224" >3.73x | 1.57 ms | 1.63 MiB</text>
+<text x="178.00" y="256" text-anchor="end">MessagePack-CSharp v4</text>
+<rect x="190" y="240" width="88.74" height="22" fill="#2563eb"/>
+<path d="M 278.23 251 H 279.26 M 278.23 246 V 256 M 279.26 246 V 256" stroke="#0f172a" fill="none"/>
+<text x="510.00" y="256" >1.18x | 496.32 us | 1.63 MiB</text>
+<text x="20.00" y="323" font-weight="bold" font-size="15">Wide object array: 8,192 objects</text>
+<text x="178.00" y="353" text-anchor="end">PolyType fast path</text>
+<rect x="190" y="337" width="75.00" height="22" fill="#db2777"/>
+<path d="M 264.58 348 H 265.42 M 264.58 343 V 353 M 265.42 343 V 353" stroke="#0f172a" fill="none"/>
+<text x="510.00" y="353" >1.00x | 638.68 us | 2.27 MiB</text>
+<text x="178.00" y="385" text-anchor="end">PolyType shapes</text>
+<rect x="190" y="369" width="140.07" height="22" fill="#047857"/>
+<path d="M 328.99 380 H 331.14 M 328.99 375 V 385 M 331.14 375 V 385" stroke="#0f172a" fill="none"/>
+<text x="510.00" y="385" >1.87x | 1.19 ms | 2.27 MiB</text>
+<text x="178.00" y="417" text-anchor="end">Nerdbank.MessagePack</text>
+<rect x="190" y="401" width="220.31" height="22" fill="#7c3aed"/>
+<path d="M 409.82 412 H 410.79 M 409.82 407 V 417 M 410.79 407 V 417" stroke="#0f172a" fill="none"/>
+<text x="510.00" y="417" >2.94x | 1.88 ms | 2.27 MiB</text>
+<text x="178.00" y="449" text-anchor="end">MessagePack-CSharp v4</text>
+<rect x="190" y="433" width="72.64" height="22" fill="#2563eb"/>
+<path d="M 262.40 444 H 262.88 M 262.40 439 V 449 M 262.88 439 V 449" stroke="#0f172a" fill="none"/>
+<text x="510.00" y="449" >0.97x | 618.60 us | 2.27 MiB</text>
+<text x="770.00" y="87" font-size="20" font-weight="bold">Deserialization</text>
+<text x="1260.00" y="87" font-size="13">Ratio | Mean | Allocated / operation</text>
+<line x1="940.00" y1="105" x2="940.00" y2="496" stroke="#e2e8f0"/>
+<text x="940.00" y="516" text-anchor="middle" font-size="12">0.00x</text>
+<line x1="1015.00" y1="105" x2="1015.00" y2="496" stroke="#e2e8f0"/>
+<text x="1015.00" y="516" text-anchor="middle" font-size="12">1.00x</text>
+<line x1="1090.00" y1="105" x2="1090.00" y2="496" stroke="#e2e8f0"/>
+<text x="1090.00" y="516" text-anchor="middle" font-size="12">2.00x</text>
+<line x1="1165.00" y1="105" x2="1165.00" y2="496" stroke="#e2e8f0"/>
+<text x="1165.00" y="516" text-anchor="middle" font-size="12">3.00x</text>
+<line x1="1240.00" y1="105" x2="1240.00" y2="496" stroke="#e2e8f0"/>
+<text x="1240.00" y="516" text-anchor="middle" font-size="12">4.00x</text>
+<line x1="1015.00" y1="105" x2="1015.00" y2="496" stroke="#475569" stroke-dasharray="4 4"/>
+<text x="770.00" y="130" font-weight="bold" font-size="15">CITM event catalogs: 5 catalogs</text>
+<text x="928.00" y="160" text-anchor="end">PolyType fast path</text>
+<rect x="940" y="144" width="75.00" height="22" fill="#db2777"/>
+<path d="M 1014.86 155 H 1015.14 M 1014.86 150 V 160 M 1015.14 150 V 160" stroke="#0f172a" fill="none"/>
+<text x="1260.00" y="160" >1.00x | 973.11 us | 2.75 MiB</text>
+<text x="928.00" y="192" text-anchor="end">PolyType shapes</text>
+<rect x="940" y="176" width="113.20" height="22" fill="#047857"/>
+<path d="M 1052.33 187 H 1054.06 M 1052.33 182 V 192 M 1054.06 182 V 192" stroke="#0f172a" fill="none"/>
+<text x="1260.00" y="192" >1.51x | 1.47 ms | 2.75 MiB</text>
+<text x="928.00" y="224" text-anchor="end">Nerdbank.MessagePack</text>
+<rect x="940" y="208" width="254.37" height="22" fill="#7c3aed"/>
+<path d="M 1193.03 219 H 1195.71 M 1193.03 214 V 224 M 1195.71 214 V 224" stroke="#0f172a" fill="none"/>
+<text x="1260.00" y="224" >3.39x | 3.30 ms | 2.75 MiB</text>
+<text x="928.00" y="256" text-anchor="end">MessagePack-CSharp v4</text>
+<rect x="940" y="240" width="82.02" height="22" fill="#2563eb"/>
+<path d="M 1021.72 251 H 1022.31 M 1021.72 246 V 256 M 1022.31 246 V 256" stroke="#0f172a" fill="none"/>
+<text x="1260.00" y="256" >1.09x | 1.06 ms | 2.75 MiB</text>
+<text x="770.00" y="323" font-weight="bold" font-size="15">Wide object array: 8,192 objects</text>
+<text x="928.00" y="353" text-anchor="end">PolyType fast path</text>
+<rect x="940" y="337" width="75.00" height="22" fill="#db2777"/>
+<path d="M 1014.74 348 H 1015.26 M 1014.74 343 V 353 M 1015.26 343 V 353" stroke="#0f172a" fill="none"/>
+<text x="1260.00" y="353" >1.00x | 1.39 ms | 3.91 MiB</text>
+<text x="928.00" y="385" text-anchor="end">PolyType shapes</text>
+<rect x="940" y="369" width="137.05" height="22" fill="#047857"/>
+<path d="M 1076.78 380 H 1077.32 M 1076.78 375 V 385 M 1077.32 375 V 385" stroke="#0f172a" fill="none"/>
+<text x="1260.00" y="385" >1.83x | 2.53 ms | 3.91 MiB</text>
+<text x="928.00" y="417" text-anchor="end">Nerdbank.MessagePack</text>
+<rect x="940" y="401" width="252.13" height="22" fill="#7c3aed"/>
+<path d="M 1191.73 412 H 1192.53 M 1191.73 407 V 417 M 1192.53 407 V 417" stroke="#0f172a" fill="none"/>
+<text x="1260.00" y="417" >3.36x | 4.66 ms | 3.91 MiB</text>
+<text x="928.00" y="449" text-anchor="end">MessagePack-CSharp v4</text>
+<rect x="940" y="433" width="76.21" height="22" fill="#2563eb"/>
+<path d="M 1016.04 444 H 1016.39 M 1016.04 439 V 449 M 1016.39 439 V 449" stroke="#0f172a" fill="none"/>
+<text x="1260.00" y="449" >1.02x | 1.41 ms | 3.91 MiB</text>
+</g>
+</svg>

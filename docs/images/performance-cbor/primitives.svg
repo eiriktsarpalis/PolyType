@@ -10,78 +10,78 @@
 <line x1="140.00" y1="105" x2="140.00" y2="432" stroke="#e2e8f0"/>
 <text x="140.00" y="452" text-anchor="middle" font-size="12">0.00x</text>
 <line x1="215.00" y1="105" x2="215.00" y2="432" stroke="#e2e8f0"/>
-<text x="215.00" y="452" text-anchor="middle" font-size="12">0.31x</text>
+<text x="215.00" y="452" text-anchor="middle" font-size="12">0.38x</text>
 <line x1="290.00" y1="105" x2="290.00" y2="432" stroke="#e2e8f0"/>
-<text x="290.00" y="452" text-anchor="middle" font-size="12">0.62x</text>
+<text x="290.00" y="452" text-anchor="middle" font-size="12">0.75x</text>
 <line x1="365.00" y1="105" x2="365.00" y2="432" stroke="#e2e8f0"/>
-<text x="365.00" y="452" text-anchor="middle" font-size="12">0.94x</text>
+<text x="365.00" y="452" text-anchor="middle" font-size="12">1.12x</text>
 <line x1="440.00" y1="105" x2="440.00" y2="432" stroke="#e2e8f0"/>
-<text x="440.00" y="452" text-anchor="middle" font-size="12">1.25x</text>
-<line x1="380.00" y1="105" x2="380.00" y2="432" stroke="#475569" stroke-dasharray="4 4"/>
+<text x="440.00" y="452" text-anchor="middle" font-size="12">1.50x</text>
+<line x1="340.00" y1="105" x2="340.00" y2="432" stroke="#475569" stroke-dasharray="4 4"/>
 <text x="20.00" y="130" font-weight="bold" font-size="15">int: 42</text>
 <text x="128.00" y="160" text-anchor="end">Example reflection</text>
-<rect x="140" y="144" width="240.00" height="22" fill="#b45309"/>
-<path d="M 379.79 155 H 380.21 M 379.79 150 V 160 M 380.21 150 V 160" stroke="#0f172a" fill="none"/>
-<text x="460.00" y="160" >1.00x | 4.92 ns | 0 B</text>
+<rect x="140" y="144" width="200.00" height="22" fill="#b45309"/>
+<path d="M 339.37 155 H 340.63 M 339.37 150 V 160 M 340.63 150 V 160" stroke="#0f172a" fill="none"/>
+<text x="460.00" y="160" >1.00x | 12.71 ns | 32 B</text>
 <text x="128.00" y="192" text-anchor="end">Example source-gen</text>
-<rect x="140" y="176" width="240.02" height="22" fill="#047857"/>
-<path d="M 379.82 187 H 380.22 M 379.82 182 V 192 M 380.22 182 V 192" stroke="#0f172a" fill="none"/>
-<text x="460.00" y="192" >1.00x | 4.92 ns | 0 B</text>
+<rect x="140" y="176" width="197.46" height="22" fill="#047857"/>
+<path d="M 337.05 187 H 337.87 M 337.05 182 V 192 M 337.87 182 V 192" stroke="#0f172a" fill="none"/>
+<text x="460.00" y="192" >0.99x | 12.55 ns | 32 B</text>
 <text x="128.00" y="224" text-anchor="end">Fast-path CBOR</text>
-<rect x="140" y="208" width="211.16" height="22" fill="#db2777"/>
-<path d="M 350.94 219 H 351.37 M 350.94 214 V 224 M 351.37 214 V 224" stroke="#0f172a" fill="none"/>
-<text x="460.00" y="224" >0.88x | 4.33 ns | 0 B</text>
+<rect x="140" y="208" width="228.18" height="22" fill="#db2777"/>
+<path d="M 367.49 219 H 368.87 M 367.49 214 V 224 M 368.87 214 V 224" stroke="#0f172a" fill="none"/>
+<text x="460.00" y="224" >1.14x | 14.50 ns | 32 B</text>
 <text x="20.00" y="291" font-weight="bold" font-size="15">string: 16 characters</text>
 <text x="128.00" y="321" text-anchor="end">Example reflection</text>
-<rect x="140" y="305" width="240.00" height="22" fill="#b45309"/>
-<path d="M 379.52 316 H 380.48 M 379.52 311 V 321 M 380.48 311 V 321" stroke="#0f172a" fill="none"/>
-<text x="460.00" y="321" >1.00x | 10.70 ns | 0 B</text>
+<rect x="140" y="305" width="200.00" height="22" fill="#b45309"/>
+<path d="M 336.59 316 H 343.41 M 336.59 311 V 321 M 343.41 311 V 321" stroke="#0f172a" fill="none"/>
+<text x="460.00" y="321" >1.00x | 19.11 ns | 48 B</text>
 <text x="128.00" y="353" text-anchor="end">Example source-gen</text>
-<rect x="140" y="337" width="239.73" height="22" fill="#047857"/>
-<path d="M 379.48 348 H 379.98 M 379.48 343 V 353 M 379.98 343 V 353" stroke="#0f172a" fill="none"/>
-<text x="460.00" y="353" >1.00x | 10.68 ns | 0 B</text>
+<rect x="140" y="337" width="200.40" height="22" fill="#047857"/>
+<path d="M 339.31 348 H 341.49 M 339.31 343 V 353 M 341.49 343 V 353" stroke="#0f172a" fill="none"/>
+<text x="460.00" y="353" >1.00x | 19.15 ns | 48 B</text>
 <text x="128.00" y="385" text-anchor="end">Fast-path CBOR</text>
-<rect x="140" y="369" width="250.01" height="22" fill="#db2777"/>
-<path d="M 389.84 380 H 390.19 M 389.84 375 V 385 M 390.19 375 V 385" stroke="#0f172a" fill="none"/>
-<text x="460.00" y="385" >1.04x | 11.14 ns | 0 B</text>
+<rect x="140" y="369" width="239.70" height="22" fill="#db2777"/>
+<path d="M 376.96 380 H 382.43 M 376.96 375 V 385 M 382.43 375 V 385" stroke="#0f172a" fill="none"/>
+<text x="460.00" y="385" >1.20x | 22.90 ns | 48 B</text>
 <text x="720.00" y="87" font-size="20" font-weight="bold">Deserialization</text>
 <text x="1160.00" y="87" font-size="13">Ratio | Mean | Allocated / operation</text>
 <line x1="840.00" y1="105" x2="840.00" y2="432" stroke="#e2e8f0"/>
 <text x="840.00" y="452" text-anchor="middle" font-size="12">0.00x</text>
 <line x1="915.00" y1="105" x2="915.00" y2="432" stroke="#e2e8f0"/>
-<text x="915.00" y="452" text-anchor="middle" font-size="12">0.31x</text>
+<text x="915.00" y="452" text-anchor="middle" font-size="12">0.38x</text>
 <line x1="990.00" y1="105" x2="990.00" y2="432" stroke="#e2e8f0"/>
-<text x="990.00" y="452" text-anchor="middle" font-size="12">0.62x</text>
+<text x="990.00" y="452" text-anchor="middle" font-size="12">0.75x</text>
 <line x1="1065.00" y1="105" x2="1065.00" y2="432" stroke="#e2e8f0"/>
-<text x="1065.00" y="452" text-anchor="middle" font-size="12">0.94x</text>
+<text x="1065.00" y="452" text-anchor="middle" font-size="12">1.12x</text>
 <line x1="1140.00" y1="105" x2="1140.00" y2="432" stroke="#e2e8f0"/>
-<text x="1140.00" y="452" text-anchor="middle" font-size="12">1.25x</text>
-<line x1="1080.00" y1="105" x2="1080.00" y2="432" stroke="#475569" stroke-dasharray="4 4"/>
+<text x="1140.00" y="452" text-anchor="middle" font-size="12">1.50x</text>
+<line x1="1040.00" y1="105" x2="1040.00" y2="432" stroke="#475569" stroke-dasharray="4 4"/>
 <text x="720.00" y="130" font-weight="bold" font-size="15">int: 42</text>
 <text x="828.00" y="160" text-anchor="end">Example reflection</text>
-<rect x="840" y="144" width="240.00" height="22" fill="#b45309"/>
-<path d="M 1078.33 155 H 1081.67 M 1078.33 150 V 160 M 1081.67 150 V 160" stroke="#0f172a" fill="none"/>
-<text x="1160.00" y="160" >1.00x | 18.71 ns | 144 B</text>
+<rect x="840" y="144" width="200.00" height="22" fill="#b45309"/>
+<path d="M 1038.87 155 H 1041.13 M 1038.87 150 V 160 M 1041.13 150 V 160" stroke="#0f172a" fill="none"/>
+<text x="1160.00" y="160" >1.00x | 9.99 ns | 0 B</text>
 <text x="828.00" y="192" text-anchor="end">Example source-gen</text>
-<rect x="840" y="176" width="240.90" height="22" fill="#047857"/>
-<path d="M 1050.22 187 H 1111.58 M 1050.22 182 V 192 M 1111.58 182 V 192" stroke="#0f172a" fill="none"/>
-<text x="1160.00" y="192" >1.00x | 18.78 ns | 144 B</text>
+<rect x="840" y="176" width="207.31" height="22" fill="#047857"/>
+<path d="M 1046.18 187 H 1048.44 M 1046.18 182 V 192 M 1048.44 182 V 192" stroke="#0f172a" fill="none"/>
+<text x="1160.00" y="192" >1.04x | 10.36 ns | 0 B</text>
 <text x="828.00" y="224" text-anchor="end">Fast-path CBOR</text>
-<rect x="840" y="208" width="214.12" height="22" fill="#db2777"/>
-<path d="M 1044.66 219 H 1063.59 M 1044.66 214 V 224 M 1063.59 214 V 224" stroke="#0f172a" fill="none"/>
-<text x="1160.00" y="224" >0.89x | 16.70 ns | 144 B</text>
+<rect x="840" y="208" width="198.85" height="22" fill="#db2777"/>
+<path d="M 1037.11 219 H 1040.59 M 1037.11 214 V 224 M 1040.59 214 V 224" stroke="#0f172a" fill="none"/>
+<text x="1160.00" y="224" >0.99x | 9.94 ns | 0 B</text>
 <text x="720.00" y="291" font-weight="bold" font-size="15">string: 16 characters</text>
 <text x="828.00" y="321" text-anchor="end">Example reflection</text>
-<rect x="840" y="305" width="240.00" height="22" fill="#b45309"/>
-<path d="M 1075.05 316 H 1084.95 M 1075.05 311 V 321 M 1084.95 311 V 321" stroke="#0f172a" fill="none"/>
-<text x="1160.00" y="321" >1.00x | 27.46 ns | 200 B</text>
+<rect x="840" y="305" width="200.00" height="22" fill="#b45309"/>
+<path d="M 1038.52 316 H 1041.48 M 1038.52 311 V 321 M 1041.48 311 V 321" stroke="#0f172a" fill="none"/>
+<text x="1160.00" y="321" >1.00x | 24.42 ns | 56 B</text>
 <text x="828.00" y="353" text-anchor="end">Example source-gen</text>
-<rect x="840" y="337" width="242.24" height="22" fill="#047857"/>
-<path d="M 1077.03 348 H 1087.44 M 1077.03 343 V 353 M 1087.44 343 V 353" stroke="#0f172a" fill="none"/>
-<text x="1160.00" y="353" >1.01x | 27.72 ns | 200 B</text>
+<rect x="840" y="337" width="198.95" height="22" fill="#047857"/>
+<path d="M 1037.37 348 H 1040.54 M 1037.37 343 V 353 M 1040.54 343 V 353" stroke="#0f172a" fill="none"/>
+<text x="1160.00" y="353" >0.99x | 24.30 ns | 56 B</text>
 <text x="828.00" y="385" text-anchor="end">Fast-path CBOR</text>
-<rect x="840" y="369" width="259.13" height="22" fill="#db2777"/>
-<path d="M 1098.44 380 H 1099.82 M 1098.44 375 V 385 M 1099.82 375 V 385" stroke="#0f172a" fill="none"/>
-<text x="1160.00" y="385" >1.08x | 29.65 ns | 200 B</text>
+<rect x="840" y="369" width="204.60" height="22" fill="#db2777"/>
+<path d="M 1042.88 380 H 1046.31 M 1042.88 375 V 385 M 1046.31 375 V 385" stroke="#0f172a" fill="none"/>
+<text x="1160.00" y="385" >1.02x | 24.98 ns | 56 B</text>
 </g>
 </svg>

@@ -6,7 +6,6 @@ using PolyType.FastPathCbor;
 using PolyType.FastPathJson;
 using PolyType.ReflectionProvider;
 using System.Buffers;
-using System.Formats.Cbor;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Text.Json.Serialization;
@@ -25,7 +24,6 @@ public abstract class JsonBenchmark<T, TConverter>
     protected CborConverter<T> CborReflection = null!;
     protected CborConverter<T> CborSourceGen = null!;
     protected byte[] CborValue = null!;
-    protected readonly CborWriter CborWriter = new(CborConformanceMode.Lax);
     protected readonly ArrayBufferWriter<byte> Buffer = new();
     protected readonly Utf8JsonWriter Writer;
 
@@ -78,16 +76,15 @@ public abstract class JsonBenchmark<T, TConverter>
         FastPathJsonSerializer.Serialize<T, TConverter>(Writer, FastPathJsonSerializer.Deserialize<T, TConverter>(Utf8JsonValue));
         ValidateOutput();
 
+        byte[] fastCbor = FastPathCborSerializer.Serialize<T, TConverter>(Value);
+        ValidateCborOutput(fastCbor);
         foreach (CborConverter<T> converter in new[] { CborReflection, CborSourceGen })
         {
-            converter.Write(CborWriter, Value);
-            ValidateCborOutput();
+            ValidateCborOutput(converter.Encode(Value));
             ValidateCborRoundTrip(converter.Decode(CborValue));
-            ValidateCborRoundTrip(converter.Decode(FastPathCborSerializer.Serialize<T, TConverter>(Value)));
+            ValidateCborRoundTrip(converter.Decode(fastCbor));
         }
 
-        FastPathCborSerializer.Serialize<T, TConverter>(CborWriter, Value);
-        ValidateCborOutput();
         ValidateCborRoundTrip(FastPathCborSerializer.Deserialize<T, TConverter>(CborValue));
     }
 
@@ -101,14 +98,12 @@ public abstract class JsonBenchmark<T, TConverter>
         }
     }
 
-    private void ValidateCborOutput()
+    private void ValidateCborOutput(ReadOnlySpan<byte> output)
     {
-        if (!CborWriter.Encode().AsSpan().SequenceEqual(CborValue))
+        if (!output.SequenceEqual(CborValue))
         {
             throw new InvalidOperationException($"CBOR encodings differ for {typeof(T)}.");
         }
-
-        CborWriter.Reset();
     }
 
     private void ValidateOutput()
@@ -201,25 +196,13 @@ public class JsonSerializeBenchmark<T, TConverter> : JsonBenchmark<T, TConverter
     }
 
     [Benchmark]
-    public void Serialize_CborReflection()
-    {
-        CborReflection.Write(CborWriter, Value);
-        CborWriter.Reset();
-    }
+    public byte[] Serialize_CborReflection() => CborReflection.Encode(Value);
 
     [Benchmark]
-    public void Serialize_CborSourceGen()
-    {
-        CborSourceGen.Write(CborWriter, Value);
-        CborWriter.Reset();
-    }
+    public byte[] Serialize_CborSourceGen() => CborSourceGen.Encode(Value);
 
     [Benchmark(Description = "PolyType fast CBOR")]
-    public void Serialize_CborFastPath()
-    {
-        FastPathCborSerializer.Serialize<T, TConverter>(CborWriter, Value);
-        CborWriter.Reset();
-    }
+    public byte[] Serialize_CborFastPath() => FastPathCborSerializer.Serialize<T, TConverter>(Value);
 }
 
 [MemoryDiagnoser(false)]

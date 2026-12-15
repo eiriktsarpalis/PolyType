@@ -1,6 +1,8 @@
 ﻿using BenchmarkDotNet.Running;
-using PolyType.FastPathJson;
+using PolyType;
 using PolyType.FastPathCbor;
+using PolyType.FastPathJson;
+using PolyType.FastPathMessagePack;
 using System.Reflection;
 
 if (args is ["--validate-json"])
@@ -14,6 +16,20 @@ if (args is ["--validate-json"])
     Validate<LargePoco, JsonBenchmarkWitness>();
     Validate<CitmCatalog[], JsonBenchmarkWitness>();
     Validate<LargePoco[], JsonBenchmarkWitness>();
+    return;
+}
+
+if (args is ["--validate-messagepack"])
+{
+    ValidateMessagePack<MessagePackSmallPoco, MessagePackBenchmarkWitness>();
+    ValidateMessagePack<MessagePackImmutablePoco, MessagePackBenchmarkWitness>();
+    ValidateMessagePack<MessagePackWidePoco, MessagePackBenchmarkWitness>();
+    ValidateMessagePack<MessagePackSmallPoco[], MessagePackBenchmarkWitness>();
+    ValidateMessagePack<MessagePackWidePoco[], MessagePackBenchmarkWitness>();
+    ValidateMessagePack<MessagePackEnvelope, MessagePackBenchmarkWitness>();
+    ValidateMessagePack<CitmCatalog[], MessagePackBenchmarkWitness>();
+    ValidateMessagePack<int, MessagePackBenchmarkWitness>();
+    ValidateMessagePack<string, MessagePackBenchmarkWitness>();
     return;
 }
 
@@ -33,8 +49,16 @@ static void Validate<T, TConverter>() where TConverter : IJsonSerializable<T>, I
         benchmark.Setup();
         Console.WriteLine($"{typeof(T)}: {benchmark.PayloadBytes:N0} JSON bytes, {benchmark.CborPayloadBytes:N0} CBOR bytes; all serializers and round trips agree.");
     }
+
     finally
     {
         benchmark.Cleanup();
     }
+}
+
+static void ValidateMessagePack<T, TWitness>() where TWitness : IShapeable<T>, IMessagePackSerializable<T>
+{
+    var benchmark = new MessagePackBenchmark<T, TWitness>();
+    benchmark.Setup();
+    Console.WriteLine($"{typeof(T)}: {benchmark.PayloadBytes:N0} bytes; all writers and readers agree.");
 }

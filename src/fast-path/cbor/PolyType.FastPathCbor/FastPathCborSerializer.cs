@@ -1,3 +1,4 @@
+using PolyType.Examples.CborSerializer;
 using System.Formats.Cbor;
 
 namespace PolyType.FastPathCbor;
@@ -5,14 +6,6 @@ namespace PolyType.FastPathCbor;
 /// <summary>Provides convenience APIs for generated CBOR contracts.</summary>
 public static class FastPathCborSerializer
 {
-    private const int MaxCachedWriterBytes = 1024 * 1024;
-
-    [ThreadStatic]
-    private static CborWriter? t_writer;
-
-    [ThreadStatic]
-    private static CborReader? t_reader;
-
     /// <summary>Encodes a value using its generated contract.</summary>
     public static byte[] Serialize<T>(T? value) where T : ICborSerializable<T> =>
         Serialize<T, T>(value);
@@ -20,8 +13,7 @@ public static class FastPathCborSerializer
     /// <summary>Encodes a value using an explicit witness.</summary>
     public static byte[] Serialize<T, TWitness>(T? value) where TWitness : ICborSerializable<T>
     {
-        CborWriter writer = t_writer ?? new(CborConformanceMode.Lax);
-        t_writer = null;
+        CborWriter writer = CborWriterPool.Rent();
         try
         {
             TWitness.Write(writer, value);
@@ -29,11 +21,7 @@ public static class FastPathCborSerializer
         }
         finally
         {
-            if (writer.BytesWritten <= MaxCachedWriterBytes)
-            {
-                writer.Reset();
-                t_writer = writer;
-            }
+            CborWriterPool.Return(writer);
         }
     }
 
@@ -48,17 +36,7 @@ public static class FastPathCborSerializer
     /// <summary>Decodes exactly one value using an explicit witness.</summary>
     public static T? Deserialize<T, TWitness>(ReadOnlyMemory<byte> encoding) where TWitness : ICborSerializable<T>
     {
-        CborReader? reader = t_reader;
-        if (reader is null)
-        {
-            reader = new(encoding, CborConformanceMode.Lax);
-        }
-        else
-        {
-            t_reader = null;
-            reader.Reset(encoding);
-        }
-
+        CborReader reader = CborReaderPool.Rent(encoding);
         try
         {
             T? result = TWitness.Read(reader);
@@ -71,8 +49,7 @@ public static class FastPathCborSerializer
         }
         finally
         {
-            reader.Reset(ReadOnlyMemory<byte>.Empty);
-            t_reader = reader;
+            CborReaderPool.Return(reader);
         }
     }
 

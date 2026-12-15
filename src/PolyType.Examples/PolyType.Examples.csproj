@@ -36,6 +36,12 @@
 
   <ItemGroup Condition="'$(TargetFramework)' == 'netstandard2.0'">
     <PackageReference Include="Microsoft.Bcl.HashCode" />
+    <Compile Remove="MessagePackSerializer\**\*.cs" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(TargetFramework)' != 'netstandard2.0'">
+    <PackageReference Include="MessagePack" ExcludeAssets="analyzers" />
+    <Compile Include="..\Shared\Helpers\MessagePackTokens.cs" Link="Shared\Helpers\MessagePackTokens.cs" />
   </ItemGroup>
 
   <ItemGroup>
