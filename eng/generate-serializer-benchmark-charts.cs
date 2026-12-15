@@ -9,7 +9,7 @@ CultureInfo.CurrentUICulture = CultureInfo.InvariantCulture;
 
 if (args.Length == 0 || args is ["--help"])
 {
-    Console.WriteLine("Usage: dotnet run --file eng/plot-serializer-benchmark.cs -- <BDN results directory|results.json> --target <json|cbor> [--output directory] [--date yyyy-MM-dd]");
+    Console.WriteLine("Usage: dotnet run --file eng/generate-serializer-benchmark-charts.cs -- <BDN results directory|results.json> --target <json|cbor> [--output directory] [--date yyyy-MM-dd]");
     return args.Length == 0 ? 1 : 0;
 }
 

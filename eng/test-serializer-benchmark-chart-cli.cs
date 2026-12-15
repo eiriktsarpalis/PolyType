@@ -5,7 +5,7 @@ using System.Xml.Linq;
 
 CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
 string root = Directory.GetCurrentDirectory();
-string script = Path.Combine(root, "eng", "plot-serializer-benchmark.cs");
+string script = Path.Combine(root, "eng", "generate-serializer-benchmark-charts.cs");
 JsonObject original = JsonNode.Parse(File.ReadAllText(Path.Combine(root, "docs", "images", "performance", "results.json")))!.AsObject();
 string scratch = Path.Combine(Path.GetTempPath(), $"polytype-chart-tests-{Guid.NewGuid():N}");
 Directory.CreateDirectory(scratch);

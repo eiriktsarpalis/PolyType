@@ -99,10 +99,10 @@ dotnet run --project tests/PolyType.Benchmarks -c Release --no-build -- \
   --filter 'JsonSerializeBenchmark*' 'JsonDeserializeBenchmark*' \
   --job short --iterationCount 3 --warmupCount 3 --iterationTime 100 \
   --launchCount 1 --exporters json --artifacts "$artifacts"
-dotnet run --file eng/plot-serializer-benchmark.cs -- "$artifacts/results" \
+dotnet run --file eng/generate-serializer-benchmark-charts.cs -- "$artifacts/results" \
   --target cbor --output docs/images/performance-cbor
 ```
 
 `--target cbor` validates the selected CBOR measurements and writes charts plus a
-`results.json` containing only the 54 CBOR measurements. Run both formats'
-plotting checks with `dotnet run --file eng/test-plot-serializer-benchmark.cs`.
+`results.json` containing only the 54 CBOR measurements. Run the CLI's end-to-end
+tests for both formats with `dotnet run --file eng/test-serializer-benchmark-chart-cli.cs`.
