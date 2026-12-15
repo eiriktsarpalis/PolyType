@@ -9,14 +9,15 @@ CultureInfo.CurrentUICulture = CultureInfo.InvariantCulture;
 
 if (args.Length == 0 || args is ["--help"])
 {
-    Console.WriteLine("Usage: dotnet run --file eng/plot-json-benchmarks.cs -- <BDN results directory|results.json> [--output directory] [--date yyyy-MM-dd]");
+    Console.WriteLine("Usage: dotnet run --file eng/plot-json-benchmarks.cs -- <BDN results directory|results.json> --target <json|cbor> [--output directory] [--date yyyy-MM-dd]");
     return args.Length == 0 ? 1 : 0;
 }
 
 string input = args[0];
 string output = "docs/images/performance";
 string measuredOn = DateTime.Today.ToString("yyyy-MM-dd");
-for (int i = 1; i < args.Length; i += 2)
+string? target = null;
+for (int i = 1; i < args.Length; i++)
 {
     if (i + 1 >= args.Length)
     {
@@ -25,25 +26,55 @@ for (int i = 1; i < args.Length; i += 2)
 
     switch (args[i])
     {
-        case "--output": output = args[i + 1]; break;
-        case "--date": measuredOn = args[i + 1]; break;
+        case "--output": output = args[++i]; break;
+        case "--date": measuredOn = args[++i]; break;
+        case "--target":
+            target = args[++i];
+            if (target is not ("json" or "cbor"))
+            {
+                throw new ArgumentException("Target must be either 'json' or 'cbor'.");
+            }
+            break;
         default: throw new ArgumentException($"Unknown option {args[i]}.");
     }
 }
 
-JsonObject data = Directory.Exists(input) ? ReadReports(input, measuredOn) : ReadObject(input);
-Dictionary<Key, JsonObject> records = Validate(data);
-Directory.CreateDirectory(output);
-File.WriteAllText(Path.Combine(output, "results.json"), data.ToJsonString(new JsonSerializerOptions { WriteIndented = true }) + "\n");
-foreach (Group group in Groups())
+if (target is null)
 {
-    foreach (string operation in new[] { "Serialize", "Deserialize" })
+    throw new ArgumentException("Specify a target with --target json or --target cbor.");
+}
+
+JsonObject data = Directory.Exists(input) ? ReadReports(input, measuredOn, target == "cbor") : ReadObject(input);
+JsonObject targetData = ResultsForTarget(data, target);
+Dictionary<Key, JsonObject> records = Validate(targetData, target);
+Directory.CreateDirectory(output);
+File.WriteAllText(Path.Combine(output, "results.json"), targetData.ToJsonString(new JsonSerializerOptions { WriteIndented = true }) + "\n");
+Group[] groups = Groups();
+if (target == "cbor")
+{
+    Group fullSuite = new("full-suite", groups.SelectMany(g => g.Scenarios).ToArray());
+    File.WriteAllText(Path.Combine(output, $"{fullSuite.Name}.svg"), CborChart(records, fullSuite));
+}
+
+foreach (Group group in groups)
+{
+    if (target == "cbor")
     {
-        File.WriteAllText(Path.Combine(output, $"{operation.ToLowerInvariant()}-{group.Name}.svg"), Chart(records, operation, group));
+        File.WriteAllText(Path.Combine(output, $"{group.Name}.svg"), CborChart(records, group));
+    }
+    else
+    {
+        foreach (string operation in new[] { "Serialize", "Deserialize" })
+        {
+            File.WriteAllText(Path.Combine(output, $"{operation.ToLowerInvariant()}-{group.Name}.svg"), Chart(records, operation, group));
+        }
     }
 }
 
-PrintGaps(records);
+if (target == "json")
+{
+    PrintGaps(records);
+}
 return 0;
 
 static Group[] Groups() =>
@@ -54,8 +85,15 @@ static Group[] Groups() =>
     new("megabyte", [new("CitmCatalog[]", "CITM event catalogs: 5 catalogs, 2.39 MiB JSON"), new("LargePoco[]", "Large POCO array: 4,096 records, 2.64 MiB JSON")]),
 ];
 
-static Method[] Methods(string operation) =>
-    AllMethods().Where(m => operation == "Serialize" || m.Id != "StjSourceGen_FastPath").ToArray();
+static Method[] Methods(string operation, bool includeCbor = false) =>
+    AllMethods().Concat(includeCbor ? CborMethods() : []).Where(m => operation == "Serialize" || m.Id != "StjSourceGen_FastPath").ToArray();
+
+static Method[] CborMethods() =>
+[
+    new("CborReflection", "Example reflection", "#b45309"),
+    new("CborSourceGen", "Example source-gen", "#047857"),
+    new("CborFastPath", "Fast-path CBOR", "#db2777"),
+];
 
 static Method[] AllMethods() =>
 [
@@ -70,13 +108,31 @@ static Method[] AllMethods() =>
 static JsonObject ReadObject(string path) =>
     JsonNode.Parse(File.ReadAllText(path)) as JsonObject ?? throw new InvalidDataException($"Expected a JSON object in {path}.");
 
+static JsonObject ResultsForTarget(JsonObject data, string target)
+{
+    JsonObject result = (JsonObject)data.DeepClone();
+    result.Remove("includes_cbor");
+    JsonArray benchmarks = result["benchmarks"]!.AsArray();
+    for (int i = benchmarks.Count - 1; i >= 0; i--)
+    {
+        JsonObject benchmark = benchmarks[i]!.AsObject();
+        bool isCbor = Text(benchmark, "method").StartsWith("Cbor", StringComparison.Ordinal);
+        if ((target == "cbor") != isCbor)
+        {
+            benchmarks.RemoveAt(i);
+        }
+    }
+
+    return result;
+}
+
 static string Text(JsonNode node, string property) =>
     node[property]?.GetValue<string>() ?? throw new InvalidDataException($"Missing {property}.");
 
 static double Number(JsonNode node, string property) =>
     node[property]?.GetValue<double>() ?? throw new InvalidDataException($"Missing {property}.");
 
-static JsonObject ReadReports(string directory, string measuredOn)
+static JsonObject ReadReports(string directory, string measuredOn, bool includeCbor)
 {
     JsonNode? host = null;
     JsonArray benchmarks = [];
@@ -133,15 +189,21 @@ static JsonObject ReadReports(string directory, string measuredOn)
         }
     }
 
-    return new JsonObject { ["measured_on"] = measuredOn, ["host"] = host, ["benchmarks"] = benchmarks };
+    JsonObject result = new() { ["measured_on"] = measuredOn, ["host"] = host, ["benchmarks"] = benchmarks };
+    if (includeCbor)
+    {
+        result["includes_cbor"] = true;
+    }
+
+    return result;
 }
 
-static Dictionary<Key, JsonObject> Validate(JsonObject data)
+static Dictionary<Key, JsonObject> Validate(JsonObject data, string target)
 {
     HashSet<Key> expected = [];
     foreach (string operation in new[] { "Serialize", "Deserialize" })
     foreach (Scenario scenario in Groups().SelectMany(g => g.Scenarios))
-    foreach (Method method in Methods(operation))
+    foreach (Method method in target == "cbor" ? CborMethods() : Methods(operation))
     {
         expected.Add(new(operation, scenario.Id, method.Id));
     }
@@ -170,7 +232,7 @@ static Dictionary<Key, JsonObject> Validate(JsonObject data)
 
     if (!expected.SetEquals(records.Keys))
     {
-        throw new InvalidDataException("Unexpected benchmark set: requires all nine scenarios and all serializer configurations.");
+        throw new InvalidDataException("Unexpected benchmark set: requires all nine scenarios and all serializer configurations for the selected formats.");
     }
 
     if (data["host"] is not JsonObject { Count: > 0 } || string.IsNullOrWhiteSpace(Text(data, "measured_on")))
@@ -241,6 +303,82 @@ static string Chart(Dictionary<Key, JsonObject> records, string operation, Group
             Line($"<rect x=\"{Left}\" y=\"{barY}\" width=\"{width:F2}\" height=\"22\" fill=\"{method.Color}\"/>");
             Line($"<path d=\"M {endpoint - error:F2} {barY + 11} H {endpoint + error:F2} M {endpoint - error:F2} {barY + 6} V {barY + 16} M {endpoint + error:F2} {barY + 6} V {barY + 16}\" stroke=\"#0f172a\" fill=\"none\"/>");
             Label("740", barY + 16, $"{ratio:F2}x | {Time(Mean(record))} | {Bytes(Number(record, "allocated_bytes"))}");
+        }
+    }
+
+    Line("</g>");
+    Line("</svg>");
+    return svg.ToString();
+}
+
+static string CborChart(Dictionary<Key, JsonObject> records, Group group)
+{
+    string[] operations = ["Serialize", "Deserialize"];
+    Method[] methods = CborMethods();
+    int groupHeight = 65 + 32 * methods.Length;
+    const int PanelWidth = 700, Left = 140, PlotWidth = 300;
+    int height = 145 + groupHeight * group.Scenarios.Length;
+    double upper = operations.Max(operation => group.Scenarios.Max(s => methods.Max(m =>
+    {
+        JsonObject record = records[new(operation, s.Id, m.Id)];
+        return (Mean(record) + Number(record["statistics"]!, "StandardError")) / Mean(records[new(operation, s.Id, "CborReflection")]);
+    })));
+    double axisMax = Math.Ceiling(Math.Max(1.25, upper + 0.1) * 4) / 4;
+    string title = $"CBOR benchmarks: {group.Name.Replace('-', ' ')}";
+    StringBuilder svg = new();
+    void Line(string value) => svg.Append(value).Append('\n');
+    void Label(double x, int y, string value, string attributes = "") =>
+        Line($"<text x=\"{x:F2}\" y=\"{y}\" {attributes}>{Escape(value)}</text>");
+    Line($"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"{2 * PanelWidth}\" height=\"{height}\" viewBox=\"0 0 {2 * PanelWidth} {height}\" style=\"max-width: 100%; height: auto;\" role=\"img\" aria-labelledby=\"title desc\">");
+    Line($"<title id=\"title\">{Escape(title)}</title>");
+    Line("<desc id=\"desc\">CBOR serialization and deserialization results for the same payloads. Each operation and payload is normalized to example reflection. Labels show mean time and managed allocation; whiskers show one standard error.</desc>");
+    Line("<rect width=\"100%\" height=\"100%\" fill=\"#ffffff\"/>");
+    Line("<g font-family=\"Arial, sans-serif\" font-size=\"14\" fill=\"#0f172a\">");
+    Label(20, 30, title, "font-size=\"22\" font-weight=\"bold\"");
+    Label(20, 55, "Lower is better | example reflection = 1.00x per operation and payload | whiskers: +/-1 standard error");
+    for (int panel = 0; panel < operations.Length; panel++)
+    {
+        int offset = panel * PanelWidth;
+        string operation = operations[panel];
+        Label(offset + 20, 87, panel == 0 ? "Serialization" : "Deserialization", "font-size=\"20\" font-weight=\"bold\"");
+        Label(offset + 460, 87, "Ratio | Mean | Allocated / operation", "font-size=\"13\"");
+        for (int tick = 0; tick <= 4; tick++)
+        {
+            double ratio = tick * axisMax / 4;
+            double x = offset + Left + ratio / axisMax * PlotWidth;
+            Line($"<line x1=\"{x:F2}\" y1=\"105\" x2=\"{x:F2}\" y2=\"{height - 35}\" stroke=\"#e2e8f0\"/>");
+            Label(x, height - 15, $"{ratio:F2}x", "text-anchor=\"middle\" font-size=\"12\"");
+        }
+
+        double baselineX = offset + Left + PlotWidth / axisMax;
+        Line($"<line x1=\"{baselineX:F2}\" y1=\"105\" x2=\"{baselineX:F2}\" y2=\"{height - 35}\" stroke=\"#475569\" stroke-dasharray=\"4 4\"/>");
+        for (int i = 0; i < group.Scenarios.Length; i++)
+        {
+            Scenario scenario = group.Scenarios[i];
+            int y = 130 + i * groupHeight;
+            string scenarioLabel = scenario.Id switch
+            {
+                "String" => "string: 16 characters",
+                "CitmCatalog[]" => "CITM event catalogs: 5 catalogs",
+                "LargePoco[]" => "Large POCO array: 4,096 records",
+                _ => scenario.Label,
+            };
+            Label(offset + 20, y, scenarioLabel, "font-weight=\"bold\" font-size=\"15\"");
+            double baseline = Mean(records[new(operation, scenario.Id, "CborReflection")]);
+            for (int j = 0; j < methods.Length; j++)
+            {
+                Method method = methods[j];
+                JsonObject record = records[new(operation, scenario.Id, method.Id)];
+                double ratio = Mean(record) / baseline;
+                int barY = y + 14 + j * 32;
+                double width = ratio / axisMax * PlotWidth;
+                double error = Number(record["statistics"]!, "StandardError") / baseline / axisMax * PlotWidth;
+                double endpoint = offset + Left + width;
+                Label(offset + Left - 12, barY + 16, method.Label, "text-anchor=\"end\"");
+                Line($"<rect x=\"{offset + Left}\" y=\"{barY}\" width=\"{width:F2}\" height=\"22\" fill=\"{method.Color}\"/>");
+                Line($"<path d=\"M {endpoint - error:F2} {barY + 11} H {endpoint + error:F2} M {endpoint - error:F2} {barY + 6} V {barY + 16} M {endpoint + error:F2} {barY + 6} V {barY + 16}\" stroke=\"#0f172a\" fill=\"none\"/>");
+                Label(offset + 460, barY + 16, $"{ratio:F2}x | {Time(Mean(record))} | {Bytes(Number(record, "allocated_bytes"))}");
+            }
         }
     }
 

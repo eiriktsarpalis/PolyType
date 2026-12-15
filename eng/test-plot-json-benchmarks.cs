@@ -133,7 +133,7 @@ try
     void Execute(string source, bool expectSuccess)
     {
         ProcessStartInfo start = new("dotnet") { RedirectStandardOutput = true, RedirectStandardError = true };
-        foreach (string argument in new[] { "run", "--file", script, "--", source, "--output", output, "--date", original["measured_on"]!.GetValue<string>() })
+        foreach (string argument in new[] { "run", "--file", script, "--", source, "--target", "json", "--output", output, "--date", original["measured_on"]!.GetValue<string>() })
         {
             start.ArgumentList.Add(argument);
         }

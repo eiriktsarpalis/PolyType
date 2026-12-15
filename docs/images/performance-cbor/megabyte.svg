@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="467" viewBox="0 0 1400 467" style="max-width: 100%; height: auto;" role="img" aria-labelledby="title desc">
+<title id="title">CBOR benchmarks: megabyte</title>
+<desc id="desc">CBOR serialization and deserialization results for the same payloads. Each operation and payload is normalized to example reflection. Labels show mean time and managed allocation; whiskers show one standard error.</desc>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<g font-family="Arial, sans-serif" font-size="14" fill="#0f172a">
+<text x="20.00" y="30" font-size="22" font-weight="bold">CBOR benchmarks: megabyte</text>
+<text x="20.00" y="55" >Lower is better | example reflection = 1.00x per operation and payload | whiskers: +/-1 standard error</text>
+<text x="20.00" y="87" font-size="20" font-weight="bold">Serialization</text>
+<text x="460.00" y="87" font-size="13">Ratio | Mean | Allocated / operation</text>
+<line x1="140.00" y1="105" x2="140.00" y2="432" stroke="#e2e8f0"/>
+<text x="140.00" y="452" text-anchor="middle" font-size="12">0.00x</text>
+<line x1="215.00" y1="105" x2="215.00" y2="432" stroke="#e2e8f0"/>
+<text x="215.00" y="452" text-anchor="middle" font-size="12">0.31x</text>
+<line x1="290.00" y1="105" x2="290.00" y2="432" stroke="#e2e8f0"/>
+<text x="290.00" y="452" text-anchor="middle" font-size="12">0.62x</text>
+<line x1="365.00" y1="105" x2="365.00" y2="432" stroke="#e2e8f0"/>
+<text x="365.00" y="452" text-anchor="middle" font-size="12">0.94x</text>
+<line x1="440.00" y1="105" x2="440.00" y2="432" stroke="#e2e8f0"/>
+<text x="440.00" y="452" text-anchor="middle" font-size="12">1.25x</text>
+<line x1="380.00" y1="105" x2="380.00" y2="432" stroke="#475569" stroke-dasharray="4 4"/>
+<text x="20.00" y="130" font-weight="bold" font-size="15">CITM event catalogs: 5 catalogs</text>
+<text x="128.00" y="160" text-anchor="end">Example reflection</text>
+<rect x="140" y="144" width="240.00" height="22" fill="#b45309"/>
+<path d="M 379.15 155 H 380.85 M 379.15 150 V 160 M 380.85 150 V 160" stroke="#0f172a" fill="none"/>
+<text x="460.00" y="160" >1.00x | 3.52 ms | 220.03 KiB</text>
+<text x="128.00" y="192" text-anchor="end">Example source-gen</text>
+<rect x="140" y="176" width="230.38" height="22" fill="#047857"/>
+<path d="M 370.10 187 H 370.66 M 370.10 182 V 192 M 370.66 182 V 192" stroke="#0f172a" fill="none"/>
+<text x="460.00" y="192" >0.96x | 3.38 ms | 220.03 KiB</text>
+<text x="128.00" y="224" text-anchor="end">Fast-path CBOR</text>
+<rect x="140" y="208" width="213.03" height="22" fill="#db2777"/>
+<path d="M 352.73 219 H 353.32 M 352.73 214 V 224 M 353.32 214 V 224" stroke="#0f172a" fill="none"/>
+<text x="460.00" y="224" >0.89x | 3.13 ms | 0 B</text>
+<text x="20.00" y="291" font-weight="bold" font-size="15">Large POCO array: 4,096 records</text>
+<text x="128.00" y="321" text-anchor="end">Example reflection</text>
+<rect x="140" y="305" width="240.00" height="22" fill="#b45309"/>
+<path d="M 378.18 316 H 381.82 M 378.18 311 V 321 M 381.82 311 V 321" stroke="#0f172a" fill="none"/>
+<text x="460.00" y="321" >1.00x | 3.41 ms | 1.09 MiB</text>
+<text x="128.00" y="353" text-anchor="end">Example source-gen</text>
+<rect x="140" y="337" width="239.42" height="22" fill="#047857"/>
+<path d="M 378.20 348 H 380.64 M 378.20 343 V 353 M 380.64 343 V 353" stroke="#0f172a" fill="none"/>
+<text x="460.00" y="353" >1.00x | 3.40 ms | 1.09 MiB</text>
+<text x="128.00" y="385" text-anchor="end">Fast-path CBOR</text>
+<rect x="140" y="369" width="199.19" height="22" fill="#db2777"/>
+<path d="M 338.88 380 H 339.50 M 338.88 375 V 385 M 339.50 375 V 385" stroke="#0f172a" fill="none"/>
+<text x="460.00" y="385" >0.83x | 2.83 ms | 256.00 KiB</text>
+<text x="720.00" y="87" font-size="20" font-weight="bold">Deserialization</text>
+<text x="1160.00" y="87" font-size="13">Ratio | Mean | Allocated / operation</text>
+<line x1="840.00" y1="105" x2="840.00" y2="432" stroke="#e2e8f0"/>
+<text x="840.00" y="452" text-anchor="middle" font-size="12">0.00x</text>
+<line x1="915.00" y1="105" x2="915.00" y2="432" stroke="#e2e8f0"/>
+<text x="915.00" y="452" text-anchor="middle" font-size="12">0.31x</text>
+<line x1="990.00" y1="105" x2="990.00" y2="432" stroke="#e2e8f0"/>
+<text x="990.00" y="452" text-anchor="middle" font-size="12">0.62x</text>
+<line x1="1065.00" y1="105" x2="1065.00" y2="432" stroke="#e2e8f0"/>
+<text x="1065.00" y="452" text-anchor="middle" font-size="12">0.94x</text>
+<line x1="1140.00" y1="105" x2="1140.00" y2="432" stroke="#e2e8f0"/>
+<text x="1140.00" y="452" text-anchor="middle" font-size="12">1.25x</text>
+<line x1="1080.00" y1="105" x2="1080.00" y2="432" stroke="#475569" stroke-dasharray="4 4"/>
+<text x="720.00" y="130" font-weight="bold" font-size="15">CITM event catalogs: 5 catalogs</text>
+<text x="828.00" y="160" text-anchor="end">Example reflection</text>
+<rect x="840" y="144" width="240.00" height="22" fill="#b45309"/>
+<path d="M 1079.55 155 H 1080.45 M 1079.55 150 V 160 M 1080.45 150 V 160" stroke="#0f172a" fill="none"/>
+<text x="1160.00" y="160" >1.00x | 7.87 ms | 7.83 MiB</text>
+<text x="828.00" y="192" text-anchor="end">Example source-gen</text>
+<rect x="840" y="176" width="241.95" height="22" fill="#047857"/>
+<path d="M 1080.33 187 H 1083.57 M 1080.33 182 V 192 M 1083.57 182 V 192" stroke="#0f172a" fill="none"/>
+<text x="1160.00" y="192" >1.01x | 7.94 ms | 7.83 MiB</text>
+<text x="828.00" y="224" text-anchor="end">Fast-path CBOR</text>
+<rect x="840" y="208" width="190.18" height="22" fill="#db2777"/>
+<path d="M 1029.24 219 H 1031.12 M 1029.24 214 V 224 M 1031.12 214 V 224" stroke="#0f172a" fill="none"/>
+<text x="1160.00" y="224" >0.79x | 6.24 ms | 8.83 MiB</text>
+<text x="720.00" y="291" font-weight="bold" font-size="15">Large POCO array: 4,096 records</text>
+<text x="828.00" y="321" text-anchor="end">Example reflection</text>
+<rect x="840" y="305" width="240.00" height="22" fill="#b45309"/>
+<path d="M 1077.26 316 H 1082.74 M 1077.26 311 V 321 M 1082.74 311 V 321" stroke="#0f172a" fill="none"/>
+<text x="1160.00" y="321" >1.00x | 8.27 ms | 11.37 MiB</text>
+<text x="828.00" y="353" text-anchor="end">Example source-gen</text>
+<rect x="840" y="337" width="228.96" height="22" fill="#047857"/>
+<path d="M 1067.85 348 H 1070.06 M 1067.85 343 V 353 M 1070.06 343 V 353" stroke="#0f172a" fill="none"/>
+<text x="1160.00" y="353" >0.95x | 7.89 ms | 11.37 MiB</text>
+<text x="828.00" y="385" text-anchor="end">Fast-path CBOR</text>
+<rect x="840" y="369" width="193.72" height="22" fill="#db2777"/>
+<path d="M 1032.46 380 H 1034.98 M 1032.46 375 V 385 M 1034.98 375 V 385" stroke="#0f172a" fill="none"/>
+<text x="1160.00" y="385" >0.81x | 6.68 ms | 11.37 MiB</text>
+</g>
+</svg>

@@ -1,5 +1,6 @@
 ﻿using BenchmarkDotNet.Running;
 using PolyType.FastPathJson;
+using PolyType.FastPathCbor;
 using System.Reflection;
 
 if (args is ["--validate-json"])
@@ -24,13 +25,13 @@ if (summaries.Any(summary => summary.HasCriticalValidationErrors || summary.Repo
     Environment.ExitCode = 1;
 }
 
-static void Validate<T, TConverter>() where TConverter : IJsonSerializable<T>
+static void Validate<T, TConverter>() where TConverter : IJsonSerializable<T>, ICborSerializable<T>
 {
     var benchmark = new JsonSerializeBenchmark<T, TConverter>();
     try
     {
         benchmark.Setup();
-        Console.WriteLine($"{typeof(T)}: {benchmark.PayloadBytes:N0} UTF-8 bytes; all serializers and round trips agree.");
+        Console.WriteLine($"{typeof(T)}: {benchmark.PayloadBytes:N0} JSON bytes, {benchmark.CborPayloadBytes:N0} CBOR bytes; all serializers and round trips agree.");
     }
     finally
     {
