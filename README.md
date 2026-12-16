@@ -30,6 +30,7 @@ The following projects have been based on PolyType:
 
 * [Nerdbank.MessagePack](https://github.com/AArnott/Nerdbank.MessagePack) - a MessagePack library with performance to rival MessagePack-CSharp, and greater simplicity and additional features.
 * _“At [Alvys](https://alvys.com), we built an EDI mapping engine to automate and accelerate EDI integrations. The engine had to be fast, configurable and portable across EDI versions. A crucial step is mapping the EDI segments model to an object model. For this, we used PolyType, which allowed us to easily build both the encoder and the decoder. We appreciated the emphasis on fundamentals and performance, as well as the plethora of examples. The result: a solution with only a fraction of the code and an order-of-magnitude increase in micro-benchmark performance compared to the previous solution that used a commercial EDI library.”_ — [Leo Gorodinski](https://x.com/eulerfx/status/1968690959438504260)
+* _“C# Dev Kit uses a .NET server build using Native AOT. Every message it exchanges with the VS Code extension, Roslyn and the debugger is serialized through PolyType-generated shapes. Across about 30 services and about 90 types, PolyType gave us AOT safety, a single consistent serialization model, and enough extensibility to automate shape coverage ourselves.”_ — [Drew Noakes](https://github.com/drewnoakes), C# Dev Kit team
 
 ## Project structure
 
