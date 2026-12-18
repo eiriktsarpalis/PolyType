@@ -61,7 +61,9 @@ internal static class Parser
                 string? error = extractor.Errors.FirstOrDefault();
                 if (status is not TypeDataModelGenerationStatus.Success)
                 {
-                    error ??= $"type is unsupported or inaccessible ({status})";
+                    error ??= status is TypeDataModelGenerationStatus.TraversalDepthExceeded
+                        ? $"The type graph exceeds the maximum traversal depth of {extractor.MaxTraversalDepth}. It may contain expanding generic recursion."
+                        : $"type is unsupported or inaccessible ({status})";
                 }
 
                 error ??= extractor.GeneratedModels.Values

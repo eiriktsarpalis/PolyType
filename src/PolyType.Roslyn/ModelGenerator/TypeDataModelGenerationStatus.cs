@@ -28,4 +28,9 @@ enum TypeDataModelGenerationStatus
     /// The type, or a type it depends on, is not accessible to the source generator.
     /// </summary>
     InaccessibleType = 2,
+
+    /// <summary>
+    /// The type graph exceeded the maximum traversal depth.
+    /// </summary>
+    TraversalDepthExceeded = 3,
 };

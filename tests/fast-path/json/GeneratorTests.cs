@@ -9,6 +9,28 @@ namespace PolyType.FastPathJson.Tests;
 
 public static class GeneratorTests
 {
+    [Fact]
+    public static void ExpandingGenericRecursionProducesDiagnosticAndPreservesIndependentRoots()
+    {
+        var result = Run("""
+            [GenerateJsonFor(typeof(Root))]
+            [GenerateJsonFor<int>]
+            public partial class Witness;
+            public class Root { public Node<int>? Head { get; set; } }
+            public class Node<T> { public T Value { get; set; } = default!; public Node<System.Collections.Generic.List<T>>? Next { get; set; } }
+            public static class Consumer
+            {
+                public static int Read() => FastPathJsonSerializer.Deserialize<int, Witness>("1");
+            }
+            """);
+
+        Diagnostic diagnostic = Assert.Single(result.Diagnostics, d => d.Id == "FJ0002");
+        Assert.Equal(DiagnosticSeverity.Error, diagnostic.Severity);
+        Assert.Contains("maximum traversal depth of 128", diagnostic.GetMessage(), StringComparison.Ordinal);
+        Assert.DoesNotContain(result.Diagnostics, d => d.Id == "CS8785");
+        Assert.Empty(result.Compilation.GetDiagnostics(TestContext.Current.CancellationToken).Where(d => d.Severity >= DiagnosticSeverity.Warning));
+    }
+
     [Theory]
     [InlineData("[GenerateJson] public class Payload { public int Value { get; set; } }", "FJ0001")]
     [InlineData("[GenerateJson] public partial class Payload<T> { public T? Value { get; set; } }", "FJ0001")]

@@ -32,7 +32,13 @@ internal static class Parser
                 return (null, "A MessagePack root must be a closed type.", location);
             }
 
-            if (extractor.IncludeType(type) is not TypeDataModelGenerationStatus.Success)
+            TypeDataModelGenerationStatus status = extractor.IncludeType(type);
+            if (status is TypeDataModelGenerationStatus.TraversalDepthExceeded)
+            {
+                return (null, $"The type graph for '{type}' exceeds the maximum traversal depth of {extractor.MaxTraversalDepth}. It may contain expanding generic recursion.", location);
+            }
+
+            if (status is not TypeDataModelGenerationStatus.Success)
             {
                 return (null, $"Cannot extract a MessagePack model for '{type}'.", location);
             }
@@ -246,7 +252,7 @@ internal static class Parser
     };
 
     private sealed class Extractor(Compilation compilation, CancellationToken token)
-        : TypeDataModelGenerator(compilation.Assembly, new KnownSymbols(compilation), token)
+        : TypeDataModelGenerator(compilation.Assembly, new KnownSymbols(compilation), cancellationToken: token)
     {
         protected override ITypeSymbol NormalizeType(ITypeSymbol type) => type.WithNullableAnnotation(NullableAnnotation.NotAnnotated);
 

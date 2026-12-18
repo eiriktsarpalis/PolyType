@@ -9,6 +9,23 @@ public static class GeneratorTests
 {
     private static readonly CSharpParseOptions s_parseOptions = new(LanguageVersion.Preview);
 
+    [Fact]
+    public static void ExpandingGenericRecursionProducesDiagnostic()
+    {
+        var compilation = CreateCompilation("""
+            [GenerateMessagePackFor(typeof(Node<int>))]
+            public partial class Witness;
+            public class Node<T> { public Node<System.Collections.Generic.List<T>>? Next { get; set; } }
+            """);
+        var result = Run(compilation).GetRunResult();
+
+        Diagnostic diagnostic = Assert.Single(result.Diagnostics);
+        Assert.Equal("FMP001", diagnostic.Id);
+        Assert.Equal(DiagnosticSeverity.Error, diagnostic.Severity);
+        Assert.Contains("maximum traversal depth of 128", diagnostic.GetMessage(), StringComparison.Ordinal);
+        Assert.Empty(result.GeneratedTrees);
+    }
+
     [Theory]
     [InlineData("object", "not supported")]
     [InlineData("System.Collections.Generic.List<>", "closed type")]

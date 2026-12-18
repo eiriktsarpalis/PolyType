@@ -70,6 +70,11 @@ internal static class Parser
             DataModelExtractor extractor = new(compilation, scalarTypes, token);
             TypeDataModelGenerationStatus status = extractor.IncludeType(request.Type);
             string? error = extractor.Errors.FirstOrDefault();
+            if (status is TypeDataModelGenerationStatus.TraversalDepthExceeded)
+            {
+                error ??= $"The type graph exceeds the maximum traversal depth of {extractor.MaxTraversalDepth}. It may contain expanding generic recursion.";
+            }
+
             if (status is not TypeDataModelGenerationStatus.Success)
             {
                 error ??= $"'{request.Type}' is unsupported or inaccessible ({status})";

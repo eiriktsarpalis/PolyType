@@ -30,7 +30,7 @@ public sealed partial class Parser : TypeDataModelGenerator
     private HashSet<string>? _suppressedDiagnosticIds;
 
     private Parser(ISymbol generationScope, IReadOnlyDictionary<ITypeSymbol, TypeExtensionModel> typeShapeExtensions, PolyTypeKnownSymbols knownSymbols, CancellationToken cancellationToken)
-        : base(generationScope, knownSymbols, cancellationToken)
+        : base(generationScope, knownSymbols, cancellationToken: cancellationToken)
     {
         _knownSymbols = knownSymbols;
         _typeShapeExtensions = typeShapeExtensions;
@@ -1880,6 +1880,10 @@ public sealed partial class Parser : TypeDataModelGenerator
 
                 switch (IncludeType(typeToInclude))
                 {
+                    case TypeDataModelGenerationStatus.TraversalDepthExceeded:
+                        ReportDiagnostic(TypeGraphTooDeep, attributeData.GetLocation(), typeToInclude.ToDisplayString(), MaxTraversalDepth);
+                        continue;
+
                     case TypeDataModelGenerationStatus.UnsupportedType:
                         ReportDiagnostic(TypeNotSupported, attributeData.GetLocation(), typeToInclude.ToDisplayString());
                         continue;
@@ -1902,6 +1906,10 @@ public sealed partial class Parser : TypeDataModelGenerator
 
                 switch (IncludeType(typeToInclude))
                 {
+                    case TypeDataModelGenerationStatus.TraversalDepthExceeded:
+                        ReportDiagnostic(TypeGraphTooDeep, attributeData.GetLocation(), typeToInclude.ToDisplayString(), MaxTraversalDepth);
+                        continue;
+
                     case TypeDataModelGenerationStatus.UnsupportedType:
                         ReportDiagnostic(TypeNotSupported, attributeData.GetLocation(), typeToInclude.ToDisplayString());
                         continue;
@@ -1935,6 +1943,10 @@ public sealed partial class Parser : TypeDataModelGenerator
 
                 switch (IncludeType(typeToInclude))
                 {
+                    case TypeDataModelGenerationStatus.TraversalDepthExceeded:
+                        ReportDiagnostic(TypeGraphTooDeep, attributeData.GetLocation(), typeToInclude.ToDisplayString(), MaxTraversalDepth);
+                        continue;
+
                     case TypeDataModelGenerationStatus.UnsupportedType:
                         ReportDiagnostic(TypeNotSupported, attributeData.GetLocation(), typeToInclude.ToDisplayString());
                         continue;
@@ -2014,6 +2026,10 @@ public sealed partial class Parser : TypeDataModelGenerator
             {
                 switch (IncludeType(type))
                 {
+                    case TypeDataModelGenerationStatus.TraversalDepthExceeded:
+                        ReportDiagnostic(TypeGraphTooDeep, type.Locations.FirstOrDefault(), type.ToDisplayString(), MaxTraversalDepth);
+                        continue;
+
                     case TypeDataModelGenerationStatus.UnsupportedType:
                         // Silently skip unsupported types when using patterns
                         continue;

@@ -47,7 +47,7 @@ public sealed class PersonPropertyGenerator : IIncrementalGenerator
             }
 
             var generator = new TypeDataModelGenerator(
-                compilation.Assembly, new KnownSymbols(compilation), output.CancellationToken);
+                compilation.Assembly, new KnownSymbols(compilation), cancellationToken: output.CancellationToken);
             if (generator.IncludeType(person) != TypeDataModelGenerationStatus.Success)
             {
                 foreach (Diagnostic diagnostic in generator.Diagnostics)

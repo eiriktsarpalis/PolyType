@@ -64,7 +64,7 @@ File.WriteAllText(Path.Combine(consumer, "Source.cs"), """
         public static TypeDataModelGenerator CreateGenerator()
         {
             var compilation = CSharpCompilation.Create("consumer");
-            return new TypeDataModelGenerator(compilation.Assembly, new KnownSymbols(compilation), CancellationToken.None);
+            return new TypeDataModelGenerator(compilation.Assembly, new KnownSymbols(compilation), cancellationToken: CancellationToken.None);
         }
     }
     """);
