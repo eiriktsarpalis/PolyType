@@ -35,6 +35,9 @@ public sealed class SourceGenPropertyShape<TDeclaringType, TPropertyType> : IPro
     /// <inheritdoc/>
     public required ITypeShape<TPropertyType> PropertyType { get; init; }
 
+    /// <inheritdoc/>
+    public IPropertySkipPolicy<TPropertyType>? SkipPolicy { get; init; }
+
     /// <summary>
     /// Gets the getter delegate for the property.
     /// </summary>

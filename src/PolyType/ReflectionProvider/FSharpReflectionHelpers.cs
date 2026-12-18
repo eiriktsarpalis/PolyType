@@ -34,6 +34,7 @@ internal sealed record FSharpFuncParameter(Type Type, string Name, ParameterInfo
     public bool IsPublic => true;
     public bool HasDefaultValue => false;
     public object? DefaultValue => null;
+    public PropertySkipPolicyInfo? SkipPolicy => null;
 }
 
 [RequiresUnreferencedCode(ReflectionTypeShapeProvider.RequiresUnreferencedCodeMessage)]

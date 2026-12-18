@@ -55,6 +55,9 @@ public sealed class PolyTypeKnownSymbols(Compilation compilation) : KnownSymbols
     public INamedTypeSymbol? PropertyShapeAttribute => GetOrResolveType("PolyType.PropertyShapeAttribute", ref _PropertyShapeAttribute);
     private Option<INamedTypeSymbol?> _PropertyShapeAttribute;
 
+    public INamedTypeSymbol? PropertySkipPolicyType => GetOrResolveType("PolyType.IPropertySkipPolicy`1", ref _PropertySkipPolicyType);
+    private Option<INamedTypeSymbol?> _PropertySkipPolicyType;
+
     public INamedTypeSymbol? EnumMemberShapeAttribute => GetOrResolveType("PolyType.EnumMemberShapeAttribute", ref _EnumMemberShapeAttribute);
     private Option<INamedTypeSymbol?> _EnumMemberShapeAttribute;
 

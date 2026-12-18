@@ -449,6 +449,59 @@ class UserData
 
 Compare with `System.Runtime.Serialization.DataMemberAttribute` and `Newtonsoft.Json.JsonPropertyAttribute`.
 
+#### Property skip policies
+
+<xref:PolyType.PropertySkipCondition> configures when a consuming library should omit a property value:
+
+```csharp
+class InventoryItem
+{
+    [PropertyShape(SkipCondition = PropertySkipCondition.WhenWritingDefault)]
+    public int Stock { get; set; }
+
+    [PropertyShape(SkipPolicy = typeof(SkipEmptyTextPolicy))]
+    public string? Note { get; set; }
+
+    [PropertyShape(SkipPolicy = typeof(SkipEmptyArrayPolicy<>))]
+    public string[]? Tags { get; set; }
+}
+
+public sealed class SkipEmptyTextPolicy : IPropertySkipPolicy<string>
+{
+    public bool ShouldSkipOnWrite(in string? value) => string.IsNullOrEmpty(value);
+    public bool ShouldSkipOnRead(in string? value) => string.IsNullOrEmpty(value);
+}
+
+public sealed class SkipEmptyArrayPolicy<T> : IPropertySkipPolicy<T[]>
+{
+    public bool ShouldSkipOnWrite(in T[]? value) => value is null or { Length: 0 };
+    public bool ShouldSkipOnRead(in T[]? value) => value is null or { Length: 0 };
+}
+```
+
+For `Tags`, both providers infer `T = string` and instantiate `SkipEmptyArrayPolicy<string>`. Type arguments are inferred by matching the policy's `IPropertySkipPolicy<TProperty>` implementation against the property's exact type, rather than by copying the declaring type's arguments. This also supports inherited implementations, nested policy types, and reordered type parameters. Every type parameter must be inferred unambiguously, and the inferred arguments must satisfy the policy's generic constraints.
+
+The built-in conditions have the following behavior:
+
+| Condition | Skip when writing | Skip when reading |
+|-----------|-------------------|-------------------|
+| `Never` | Never | Never |
+| `Always` | Always | Always |
+| `WhenWritingDefault` | Value equals `default(TProperty)` | Never |
+| `WhenWritingNull` | Value is `null` | Never |
+| `WhenWriting` | Always | Never |
+| `WhenReading` | Never | Always |
+
+`WhenWritingDefault` uses `EqualityComparer<TProperty>.Default`. Property initializers and `DefaultValueAttribute` do not affect that comparison. `WhenWritingNull` never skips non-nullable value types.
+
+Custom policies implement <xref:PolyType.IPropertySkipPolicy`1> for the property's exact type. An annotation can specify a closed type or an open generic type that resolves to a unique closed implementation. The resolved type must be concrete, with a public parameterless constructor; structs can use their implicit default constructor. Policy instances are cached by shapes and must support concurrent calls. Specifying both `SkipCondition` and `SkipPolicy`, even with `SkipCondition = PropertySkipCondition.Never`, is invalid.
+
+Both providers expose the resolved policy through `IPropertyShape<TDeclaringType, TPropertyType>.SkipPolicy`. Unconfigured properties and `Never` return `null`, so the default execution path needs only a null check. Consuming libraries decide whether to honor these policies; they do not change the getter or setter delegates. Unlike `Ignore = true`, a skip policy does not remove a property from the model. The JSON serializer example honors both checks.
+
+A read policy inspects the decoded incoming value before nullability validation or assignment. Skipping preserves the existing property value, or leaves a constructor argument or member initializer unset. Optional arguments retain their defaults; required arguments still fail required-value validation. Constructor parameter and member-initializer shapes inherit the associated property's policy. Unrelated method and function parameters have no policy.
+
+Note that all checks operate on values: writing still invokes the getter, and reading still decodes the input. Even `Always` and `WhenReading` can therefore fail while decoding incompatible input, unlike System.Text.Json's early-ignore behavior.
+
 ### ConstructorShapeAttribute
 
 Can be used to pick a specific constructor for a given type, if there is ambiguity:
@@ -511,6 +564,7 @@ PolyType includes limited support for types using [data contract annotations](ht
 
 Types annotated with [`DataContractAttribute`](https://learn.microsoft.com/dotnet/api/system.runtime.serialization.datacontractattribute) will only include member shapes annotated with [`DataMemberAttribute`](https://learn.microsoft.com/dotnet/api/system.runtime.serialization.datamemberattribute), resolving shape information from the attribute where applicable.
 Members annotated with <xref:PolyType.PropertyShapeAttribute> will also be included, with <xref:PolyType.PropertyShapeAttribute> taking precedence over [`DataMemberAttribute`](https://learn.microsoft.com/dotnet/api/system.runtime.serialization.datamemberattribute) in case of conflicts.
+`DataMember(EmitDefaultValue = false)` supplies a `WhenWritingDefault` skip policy when the member is resolved using its data-member settings. A `PropertyShapeAttribute` annotation suppresses this mapping, including when it only specifies `Name` or leaves all settings unspecified. `EmitDefaultValue = true` supplies no skip policy.
 Data contract types annotated with [`KnownTypeAttribute`](https://learn.microsoft.com/dotnet/api/system.runtime.serialization.knowntypeattribute) will be mapped to union shapes following the same rules as <xref:PolyType.DerivedTypeShapeAttribute>.
 Types annotated with [`KnownTypeAttribute`](https://learn.microsoft.com/dotnet/api/system.runtime.serialization.knowntypeattribute) are recognized regardless of whether [`DataContractAttribute`](https://learn.microsoft.com/dotnet/api/system.runtime.serialization.datacontractattribute) is present, consistent with how `DataContractSerializer` honors known types on plain types. If the type also declares <xref:PolyType.DerivedTypeShapeAttribute> annotations, those take precedence and any [`KnownTypeAttribute`](https://learn.microsoft.com/dotnet/api/system.runtime.serialization.knowntypeattribute) annotations are ignored.
 

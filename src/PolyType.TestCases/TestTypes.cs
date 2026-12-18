@@ -94,6 +94,15 @@ public static class TestTypes
         yield return TestCase.Create(new Uri("https://github.com"), p);
         yield return TestCase.Create(new Version("1.0.0.0"), p);
         yield return TestCase.Create(BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance, p);
+        yield return TestCase.Create(new PropertySkipPoco { WhenWritingDefault = 42 }, p,
+            additionalValues: [new() { WhenWritingDefault = 42, WhenWritingNull = "value", OptionalDefault = 0, Custom = "value", NonNullableCustom = "value" }]);
+        yield return TestCase.Create(new PropertySkipRecord { Field = 1 }, p, additionalValues: [new(43) { Initializer = 44, Field = 45 }]);
+        yield return TestCase.Create(new PropertySkipRequired(), p);
+        yield return TestCase.Create(new PropertySkipRequiredMember { Value = 42 }, p);
+        yield return TestCase.Create(new PropertySkipGenericRecord(), p);
+        yield return TestCase.Create(new PropertySkipOverrideContract(), p);
+        yield return TestCase.Create(new PropertySkipContract { Mapped = 1, Renamed = 2 }, p,
+            additionalValues: [new() { Mapped = 42, Renamed = 43, ExplicitNever = 44, Custom = 45, EmitsDefault = 46 }]);
 
         yield return TestCase.Create<ClosedAnimal>(
             new ClosedZebra { Name = "zebra", Stripes = 42 },
@@ -3749,6 +3758,13 @@ public delegate Task<int> LargeAsyncDelegate(
     int p51, int p52, int p53, int p54, int p55, int p56, int p57, int p58, int p59, int p60,
     int p61, int p62, int p63, int p64, int p65, int p66, int p67, int p68, int p69, int p70);
 
+[GenerateShapeFor<PropertySkipPoco>]
+[GenerateShapeFor<PropertySkipRecord>]
+[GenerateShapeFor<PropertySkipRequired>]
+[GenerateShapeFor<PropertySkipRequiredMember>]
+[GenerateShapeFor<PropertySkipGenericRecord>]
+[GenerateShapeFor<PropertySkipOverrideContract>]
+[GenerateShapeFor<PropertySkipContract>]
 [GenerateShapeFor<ClosedGenericRoot<List<int>, string[]>>]
 [GenerateShapeFor<CSharpGenericUnion<int, string>>]
 [GenerateShapeFor<CSharpGenericUnion<int, bool>>]
