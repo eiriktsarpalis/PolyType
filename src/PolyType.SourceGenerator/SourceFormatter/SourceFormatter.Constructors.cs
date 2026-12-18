@@ -338,6 +338,7 @@ internal sealed partial class SourceFormatter
                     Position = {{parameter.Position}},
                     Name = {{FormatStringLiteral(parameter.Name)}},
                     ParameterType = {{GetShapeModel(parameter.ParameterType).SourceIdentifier}},
+                    SkipPolicy = {{FormatSkipPolicy(parameter.SkipPolicy, parameter.ParameterType)}},
                     Kind = {{FormatParameterKind(parameter)}},
                     IsRequired = {{FormatBool(parameter.IsRequired)}},
                     IsNonNullable = {{FormatBool(parameter.IsNonNullable)}},

@@ -17,6 +17,26 @@ public static class SnapshotTests
     public static void IsContextualHierarchy() => VerifySourceGeneratorOutput(CompilationTests.IsContextualHierarchySource);
 
     [Fact]
+    public static void PropertySkipPolicies() => VerifySourceGeneratorOutput(CompilationTests.PropertySkipPolicySource);
+
+    [Fact]
+    public static void OpenGenericPropertySkipPolicies() => VerifySourceGeneratorOutput(CompilationTests.OpenGenericPropertySkipPolicySource);
+
+    [Fact]
+    public static void BuiltInPropertySkipPolicies() => VerifySourceGeneratorOutput("""
+        using PolyType;
+
+        [GenerateShape]
+        public partial record BuiltInPolicyRecord(
+            [property: PropertyShape(SkipCondition = PropertySkipCondition.Never)] int Never = 42,
+            [property: PropertyShape(SkipCondition = PropertySkipCondition.Always)] int Always = 42,
+            [property: PropertyShape(SkipCondition = PropertySkipCondition.WhenWritingDefault)] int Default = 42,
+            [property: PropertyShape(SkipCondition = PropertySkipCondition.WhenWritingNull)] string? Null = "initial",
+            [property: PropertyShape(SkipCondition = PropertySkipCondition.WhenWriting)] int Writing = 42,
+            [property: PropertyShape(SkipCondition = PropertySkipCondition.WhenReading)] int Reading = 42);
+        """);
+
+    [Fact]
     public static void FSharp() => VerifySourceGeneratorOutput(CompilationTests.IsContextualFSharpUnionSource);
 
     [Fact]

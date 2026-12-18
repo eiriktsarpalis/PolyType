@@ -419,6 +419,12 @@ To recap, the <xref:PolyType.ITypeShape> model splits .NET types into eight sepa
 * <xref:PolyType.Abstractions.ISurrogateTypeShape> instances that delegate their shape declaration to surrogate types.
 * <xref:PolyType.Abstractions.IFunctionTypeShape> instances describing delegate types, F# function types, or other single-method interfaces.
 
+## Property skip policies
+
+Typed property shapes expose an optional `SkipPolicy` implementing <xref:PolyType.IPropertySkipPolicy`1>. A library honoring this policy checks `ShouldSkipOnWrite(in value)` after obtaining a property value and before emitting it, or `ShouldSkipOnRead(in value)` after decoding an incoming value and before validating or assigning it. A `null` policy means that no values are skipped.
+
+Typed parameter shapes expose the same abstraction for constructor-bound properties and member initializers. A skipped incoming value must leave the argument unset, so required-argument validation still applies. These policies are separate from the accessor delegates: invoking a getter or setter does not apply the policy automatically. See [property skip policies](shape-providers.md#property-skip-policies) for configuration and built-in conditions.
+
 ## Constructing and mutating types
 
 The APIs described so far facilitate algorithms that perform object traversal such as serializers, formatters and validators. They do not suffice when it comes to writing algorithms that perform object construction or mutation such as deserializers, mappers and random value generators. This section describes the constructs used for writing this class of algorithms.

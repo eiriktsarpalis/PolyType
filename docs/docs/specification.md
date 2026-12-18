@@ -169,6 +169,18 @@ Property shapes are resolved using the following criteria:
 
 Read-only fields and init-only properties do not expose a setter delegate.
 
+#### Property skip policies
+
+Typed property shapes expose a nullable <xref:PolyType.IPropertySkipPolicy`1>. Policy resolution uses the following precedence:
+
+1. If `PropertyShapeAttribute` is present, its `SkipPolicy` or `SkipCondition` determines the policy; specifying both members is invalid. Data-member skip settings are not consulted, even when neither skip setting is explicitly specified.
+2. Otherwise, where data-member settings are used to resolve the property, `DataMemberAttribute.EmitDefaultValue = false` supplies `PropertySkipCondition.WhenWritingDefault`.
+3. Otherwise, no policy is supplied. An explicit `PropertySkipCondition.Never` also resolves to `null`.
+
+An annotation may specify a closed policy type or an open generic type definition. Providers close open generic policies by structurally matching their `IPropertySkipPolicy<TProperty>` implementation against the property's exact type. All type parameters, including those declared by containing types, must be inferred uniquely and must satisfy their declared generic constraints. The resolved policy type must be concrete and must have a public parameterless constructor. Value types may use their implicit default constructor. Policies must support concurrent calls.
+
+A consuming library honoring a skip policy must evaluate its write check after obtaining the property value and before emitting the property. It must evaluate its read check after decoding the incoming value and before nullability validation or assignment. A skipped incoming value is treated as absent. Policies do not remove members from the model or alter accessor delegates.
+
 #### Constructor Shape Resolution
 
 Constructor shapes are resolved using the following algorithm:
@@ -189,6 +201,8 @@ to be populated.
 Otherwise, the constructor gets mapped to a parameterized <xref:PolyType.Abstractions.IConstructorShape>.
 The logical signature of a parameterized constructor includes parameters and _all_ settable members not corresponding to a constructor parameter,
 meaning that parameterized constructors *DO NOT* require additional binding from the object's property setter delegates.
+
+Constructor-bound parameters and member initializers inherit the associated property's skip policy. Consumers honoring a read policy must leave skipped arguments unset; optional defaults and required-argument validation continue to apply. Unrelated method and function parameters expose no skip policy.
 
 #### Tuples
 
