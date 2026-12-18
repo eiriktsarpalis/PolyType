@@ -9,6 +9,36 @@ namespace PolyType.Roslyn.Tests;
 public static class TypeDataModelGeneratorTests
 {
     [Theory]
+    [InlineData(2, false)]
+    [InlineData(3, true)]
+    public static void TypeGraphTraversalDepth_CanBeConfigured(int maxTraversalDepth, bool succeeds)
+    {
+        CSharpCompilation compilation = CreateCompilation("""
+            public class First { public Second? Next { get; set; } }
+            public class Second { public Third? Next { get; set; } }
+            public class Third { }
+            """);
+        TypeDataModelGenerator generator = new(
+            compilation.Assembly,
+            new KnownSymbols(compilation),
+            maxTraversalDepth,
+            TestContext.Current.CancellationToken);
+
+        Assert.Equal(maxTraversalDepth, generator.MaxTraversalDepth);
+        Assert.Equal(
+            succeeds ? TypeDataModelGenerationStatus.Success : TypeDataModelGenerationStatus.TraversalDepthExceeded,
+            generator.IncludeType(compilation.GetTypeByMetadataName("First")!));
+    }
+
+    [Fact]
+    public static void TypeGraphTraversalDepth_DefaultsTo128()
+    {
+        CSharpCompilation compilation = CreateCompilation("");
+        TypeDataModelGenerator generator = new(compilation.Assembly, new KnownSymbols(compilation));
+        Assert.Equal(128, generator.MaxTraversalDepth);
+    }
+
+    [Theory]
     [InlineData(false)]
     [InlineData(true)]
     public static void RequiredMembers_ArePreservedForSourceAndMetadata(bool fromMetadata)
@@ -72,7 +102,7 @@ public static class TypeDataModelGeneratorTests
     }
 
     private sealed class KindPolicyGenerator(CSharpCompilation compilation, TypeDataKind requestedKind)
-        : TypeDataModelGenerator(compilation.Assembly, new KnownSymbols(compilation), TestContext.Current.CancellationToken)
+        : TypeDataModelGenerator(compilation.Assembly, new KnownSymbols(compilation), cancellationToken: TestContext.Current.CancellationToken)
     {
         protected override TypeDataModelGenerationStatus MapType(
             ITypeSymbol type, TypeDataKind? kind, BindingFlags? flags,
@@ -167,7 +197,7 @@ public static class TypeDataModelGeneratorTests
     }
 
     private sealed class DelegateModelGenerator(CSharpCompilation compilation, bool includeParameters)
-        : TypeDataModelGenerator(compilation.Assembly, new KnownSymbols(compilation), TestContext.Current.CancellationToken)
+        : TypeDataModelGenerator(compilation.Assembly, new KnownSymbols(compilation), cancellationToken: TestContext.Current.CancellationToken)
     {
         protected override bool IncludeDelegateParameters => includeParameters;
     }
@@ -206,7 +236,7 @@ public static class TypeDataModelGeneratorTests
     }
 
     private sealed class PartialRequirementsGenerator(CSharpCompilation compilation, ITypeSymbol wrapper)
-        : TypeDataModelGenerator(compilation.Assembly, new KnownSymbols(compilation), TestContext.Current.CancellationToken)
+        : TypeDataModelGenerator(compilation.Assembly, new KnownSymbols(compilation), cancellationToken: TestContext.Current.CancellationToken)
     {
         protected override TypeDataModelGenerationStatus MapType(
             ITypeSymbol type, TypeDataKind? requestedKind, BindingFlags? methodBindingFlags,
@@ -280,7 +310,7 @@ public static class TypeDataModelGeneratorTests
     }
 
     private sealed class TraversalPolicyGenerator(CSharpCompilation compilation, string rejectedType)
-        : TypeDataModelGenerator(compilation.Assembly, new KnownSymbols(compilation), TestContext.Current.CancellationToken)
+        : TypeDataModelGenerator(compilation.Assembly, new KnownSymbols(compilation), cancellationToken: TestContext.Current.CancellationToken)
     {
         protected override bool OnTypeTraversalStarting(ITypeSymbol type) => type.Name != rejectedType;
     }
@@ -647,7 +677,7 @@ public static class TypeDataModelGeneratorTests
     }
 
     private static TypeDataModelGenerator CreateGenerator(CSharpCompilation compilation) =>
-        new(compilation.Assembly, new KnownSymbols(compilation), TestContext.Current.CancellationToken);
+        new(compilation.Assembly, new KnownSymbols(compilation), cancellationToken: TestContext.Current.CancellationToken);
 
     private static CSharpCompilation CreateMetadataCompilation(CSharpCompilation compilation)
     {

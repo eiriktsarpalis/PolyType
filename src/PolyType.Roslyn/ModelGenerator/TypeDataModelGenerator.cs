@@ -22,6 +22,8 @@ internal
 #endif
 partial class TypeDataModelGenerator
 {
+    internal const int DefaultMaxTraversalDepth = 128;
+
     private ImmutableDictionary<ITypeSymbol, TypeDataModel> _generatedModels;
     private ImmutableDictionary<ITypeSymbol, ImmutableArray<AssociatedTypeModel>> _associatedTypes;
 
@@ -30,12 +32,24 @@ partial class TypeDataModelGenerator
     /// </summary>
     /// <param name="generationScope">The context symbol used to determine accessibility for processed types.</param>
     /// <param name="knownSymbols">The known symbols cache constructed from the current <see cref="Compilation"/>.</param>
+    /// <param name="maxTraversalDepth">The maximum number of types to traverse along a single path.</param>
     /// <param name="cancellationToken">The cancellation token to be used by the generator.</param>
-    public TypeDataModelGenerator(ISymbol generationScope, KnownSymbols knownSymbols, CancellationToken cancellationToken)
+    /// <exception cref="ArgumentOutOfRangeException"><paramref name="maxTraversalDepth"/> is less than one.</exception>
+    public TypeDataModelGenerator(
+        ISymbol generationScope,
+        KnownSymbols knownSymbols,
+        int maxTraversalDepth = DefaultMaxTraversalDepth,
+        CancellationToken cancellationToken = default)
     {
+        if (maxTraversalDepth < 1)
+        {
+            throw new ArgumentOutOfRangeException(nameof(maxTraversalDepth));
+        }
+
         GenerationScope = generationScope;
         KnownSymbols = knownSymbols;
         CancellationToken = cancellationToken;
+        MaxTraversalDepth = maxTraversalDepth;
         _generatedModels = ImmutableDictionary.Create<ITypeSymbol, TypeDataModel>(SymbolComparer);
         _associatedTypes = ImmutableDictionary.Create<ITypeSymbol, ImmutableArray<AssociatedTypeModel>>(SymbolComparer);
     }
@@ -59,6 +73,11 @@ partial class TypeDataModelGenerator
     /// The cancellation token to be used by the generator.
     /// </summary>
     public CancellationToken CancellationToken { get; }
+
+    /// <summary>
+    /// The maximum number of types to traverse along a single path.
+    /// </summary>
+    public int MaxTraversalDepth { get; }
 
     /// <summary>
     /// Full generated models, keyed by their type symbol.
@@ -163,6 +182,11 @@ partial class TypeDataModelGenerator
     protected TypeDataModelGenerationStatus IncludeNestedType(ITypeSymbol type, ref TypeDataModelGenerationContext ctx, TypeShapeRequirements requirements = TypeShapeRequirements.Full)
     {
         CancellationToken.ThrowIfCancellationRequested();
+        if (ctx.State.DepthLimitExceeded)
+        {
+            return TypeDataModelGenerationStatus.TraversalDepthExceeded;
+        }
+
         type = NormalizeType(type);
         OnMemberAccessed(type);
 
@@ -199,6 +223,12 @@ partial class TypeDataModelGenerator
             return TypeDataModelGenerationStatus.Success;
         }
 
+        if (ctx.Depth >= MaxTraversalDepth)
+        {
+            ctx.State.DepthLimitExceeded = true;
+            return TypeDataModelGenerationStatus.TraversalDepthExceeded;
+        }
+
         if (!OnTypeTraversalStarting(type))
         {
             return TypeDataModelGenerationStatus.UnsupportedType;
@@ -210,6 +240,11 @@ partial class TypeDataModelGenerator
         // Only commit the generated model if the type is successfully mapped.
         TypeDataModelGenerationContext scopedCtx = ctx.Push(type);
         TypeDataModelGenerationStatus status = MapType(type, requestedKind: null, methodBindingFlags: null, ImmutableArray<AssociatedTypeModel>.Empty, ref scopedCtx, requirements, out model);
+
+        if (ctx.State.DepthLimitExceeded)
+        {
+            return TypeDataModelGenerationStatus.TraversalDepthExceeded;
+        }
 
         if (status is TypeDataModelGenerationStatus.Success != model is not null)
         {

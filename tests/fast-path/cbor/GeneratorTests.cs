@@ -11,6 +11,25 @@ public static class GeneratorTests
 {
     private static readonly CSharpParseOptions s_parseOptions = new(LanguageVersion.Preview);
 
+    [Fact]
+    public static void ExpandingGenericRecursionProducesDiagnosticAndPreservesIndependentRoots()
+    {
+        var result = Run("""
+            [GenerateCborFor<Node<int>>]
+            [GenerateCborFor<int>]
+            public partial class Witness;
+            public class Node<T> { public Node<System.Collections.Generic.List<T>>? Next { get; set; } }
+            """);
+
+        Diagnostic diagnostic = Assert.Single(result.Diagnostics);
+        Assert.Equal("FC0002", diagnostic.Id);
+        Assert.Equal(DiagnosticSeverity.Error, diagnostic.Severity);
+        Assert.Contains("maximum traversal depth of 128", diagnostic.GetMessage(), StringComparison.Ordinal);
+        Assert.Contains(result.Compilation.GetTypeByMetadataName("Witness")!.AllInterfaces, i =>
+            i.OriginalDefinition.MetadataName == "ICborSerializable`1" && i.TypeArguments[0].SpecialType is SpecialType.System_Int32);
+        Assert.DoesNotContain(result.Compilation.GetDiagnostics(TestContext.Current.CancellationToken), d => d.Severity >= DiagnosticSeverity.Warning);
+    }
+
     [Theory]
     [InlineData("[GenerateCbor] public class Payload;", "FC0001")]
     [InlineData("[GenerateCbor] public partial class Payload<T>;", "FC0001")]

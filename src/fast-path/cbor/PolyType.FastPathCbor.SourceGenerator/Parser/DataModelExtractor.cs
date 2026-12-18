@@ -7,7 +7,7 @@ using System.Reflection;
 namespace PolyType.FastPathCbor.SourceGenerator;
 
 internal sealed class DataModelExtractor(Compilation compilation, CancellationToken token)
-    : TypeDataModelGenerator(compilation.Assembly, new KnownSymbols(compilation), token)
+    : TypeDataModelGenerator(compilation.Assembly, new KnownSymbols(compilation), cancellationToken: token)
 {
     public List<string> Errors { get; } = [];
 

@@ -8,7 +8,7 @@ using System.Reflection;
 namespace PolyType.FastPathJson.SourceGenerator;
 
 internal sealed class DataModelExtractor(Compilation compilation, ScalarTypes scalarTypes, CancellationToken token)
-    : TypeDataModelGenerator(compilation.Assembly, new KnownSymbols(compilation), token)
+    : TypeDataModelGenerator(compilation.Assembly, new KnownSymbols(compilation), cancellationToken: token)
 {
     public List<string> Errors { get; } = [];
 
