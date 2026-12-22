@@ -8,6 +8,7 @@ public sealed record PropertyShapeModel
     public required string UnderlyingMemberName { get; init; }
     public required TypeId DeclaringType { get; init; }
     public required TypeId PropertyType { get; init; }
+    public PropertySkipPolicyModel? SkipPolicy { get; init; }
     
     public required bool IsField { get; init; }
     public required bool IsInitOnly { get; init; }

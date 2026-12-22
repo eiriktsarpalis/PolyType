@@ -141,6 +141,15 @@ public interface IParameterShape<TArgumentState, TParameterType> : IParameterSha
     new ITypeShape<TParameterType> ParameterType { get; }
 
     /// <summary>
+    /// Gets the skip policy inherited from the property associated with this constructor parameter or member initializer.
+    /// </summary>
+    /// <remarks>
+    /// Returns <see langword="null"/> when no policy applies, including for unrelated method or function parameters.
+    /// Consuming libraries apply the read check before setting the argument; a skipped value leaves the argument unset.
+    /// </remarks>
+    IPropertySkipPolicy<TParameterType>? SkipPolicy { get; }
+
+    /// <summary>
     /// Gets the default value specified by the parameter, if applicable.
     /// </summary>
     new TParameterType? DefaultValue { get; }
