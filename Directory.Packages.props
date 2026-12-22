@@ -26,7 +26,7 @@
     <PackageVersion Include="System.Collections.Immutable" Version="11.0.0" />
     <PackageVersion Include="System.Formats.Cbor" Version="11.0.1" />
     <PackageVersion Include="System.Text.Json" Version="11.0.1" />
-    <PackageVersion Include="YamlDotNet" Version="18.1.0" />
+    <PackageVersion Include="YamlDotNet" Version="18.1.2" />
     <PackageVersion Include="Microsoft.Bcl.HashCode" Version="6.0.0" />
     <PackageVersion Include="MessagePack" Version="4.1.1" />
     <PackageVersion Include="Nerdbank.MessagePack" Version="1.5.70-alpha" />
