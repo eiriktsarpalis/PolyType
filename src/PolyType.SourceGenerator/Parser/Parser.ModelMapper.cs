@@ -823,6 +823,12 @@ public sealed partial class Parser
 
     private bool CanUseUnsafeAccessors(INamedTypeSymbol declaringType, bool isConstructor = false)
     {
+        if (_usesUpdatedMemorySafetyRules &&
+            _knownSymbols.Compilation.Options is not CSharpCompilationOptions { AllowUnsafe: true })
+        {
+            return false;
+        }
+
         if (!declaringType.IsGenericType)
         {
             return _knownSymbols.TargetFramework >= TargetFramework.Net80;
