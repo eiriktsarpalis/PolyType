@@ -1,11 +1,14 @@
 ﻿using PolyType.Abstractions;
 using System.Diagnostics;
+using System.Diagnostics.CodeAnalysis;
 using System.Reflection;
 
 namespace PolyType.ReflectionProvider;
 
 [DebuggerTypeProxy(typeof(PolyType.Debugging.PropertyShapeDebugView))]
 [DebuggerDisplay("{DebuggerDisplay,nq}")]
+[RequiresUnreferencedCode(ReflectionTypeShapeProvider.RequiresUnreferencedCodeMessage)]
+[RequiresDynamicCode(ReflectionTypeShapeProvider.RequiresDynamicCodeMessage)]
 internal sealed class ReflectionPropertyShape<TDeclaringType, TPropertyType> : IPropertyShape<TDeclaringType, TPropertyType>
 {
     private readonly ReflectionTypeShapeProvider _provider;
@@ -29,6 +32,7 @@ internal sealed class ReflectionPropertyShape<TDeclaringType, TPropertyType> : I
 
         Position = position;
         Name = shapeInfo.LogicalName ?? shapeInfo.BaseMemberInfo.Name;
+        SkipPolicy = shapeInfo.SkipPolicy?.Create<TPropertyType>();
 
         if (shapeInfo.BaseMemberInfo is FieldInfo f)
         {
@@ -59,6 +63,7 @@ internal sealed class ReflectionPropertyShape<TDeclaringType, TPropertyType> : I
 
     public IObjectTypeShape<TDeclaringType> DeclaringType { get; }
     public ITypeShape<TPropertyType> PropertyType => _provider.GetTypeShape<TPropertyType>();
+    public IPropertySkipPolicy<TPropertyType>? SkipPolicy { get; }
 
     public bool IsField { get; }
     public bool IsGetterPublic { get; }
@@ -114,4 +119,5 @@ internal sealed record PropertyShapeInfo(
     bool? IsRequiredByAttribute = null,
     bool IncludeNonPublicAccessors = false,
     bool IsGetterNonNullable = false,
-    bool IsSetterNonNullable = false);
+    bool IsSetterNonNullable = false,
+    PropertySkipPolicyInfo? SkipPolicy = null);

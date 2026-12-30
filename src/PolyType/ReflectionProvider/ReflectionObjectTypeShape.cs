@@ -202,7 +202,7 @@ internal sealed class DefaultReflectionObjectTypeShape<T>(ReflectionTypeShapePro
                 parameterShapeAttribute?.IsRequiredSpecified is true ? false :
                 null;
 
-            parameterShapeInfos[i++] = new(parameter, isNonNullable, matchingMember?.BaseMemberInfo, logicalName, isRequired);
+            parameterShapeInfos[i++] = new(parameter, isNonNullable, matchingMember?.BaseMemberInfo, logicalName, isRequired, matchingMember?.SkipPolicy);
         }
 
         bool setsRequiredMembers = constructorInfo.SetsRequiredMembers();
@@ -238,7 +238,7 @@ internal sealed class DefaultReflectionObjectTypeShape<T>(ReflectionTypeShapePro
         {
             return allMembers
                 .Where(m => m.BaseMemberInfo is PropertyInfo { CanWrite: true } or FieldInfo { IsInitOnly: false })
-                .Select(m => new MemberInitializerShapeInfo(m.BaseMemberInfo, m.LogicalName, ctorSetsRequiredMembers, m.IsSetterNonNullable, m.IsRequiredByAttribute))
+                .Select(m => new MemberInitializerShapeInfo(m.BaseMemberInfo, m.LogicalName, ctorSetsRequiredMembers, m.IsSetterNonNullable, m.IsRequiredByAttribute, m.SkipPolicy))
                 .OrderByDescending(m => m.IsRequired || m.IsInitOnly) // Shift required or init members first
                 .ToArray();
         }
@@ -359,6 +359,7 @@ internal sealed class DefaultReflectionObjectTypeShape<T>(ReflectionTypeShapePro
             bool includeNonPublic = false;
             int order = 0;
             bool? isRequiredByAttribute = null;
+            PropertySkipPolicyInfo? skipPolicy = null;
 
             if (derivedMemberInfo.GetCustomAttribute<PropertyShapeAttribute>(inherit: true) is { } propertyShapeAttr)
             {
@@ -380,6 +381,8 @@ internal sealed class DefaultReflectionObjectTypeShape<T>(ReflectionTypeShapePro
                 {
                     isRequiredByAttribute = propertyShapeAttr.IsRequired;
                 }
+
+                skipPolicy = PropertySkipPolicyInfo.Resolve(derivedMemberInfo, propertyShapeAttr);
             }
             else if (memberInfo.DeclaringType!.IsDefined(typeof(DataContractAttribute), inherit: false))
             {
@@ -400,6 +403,11 @@ internal sealed class DefaultReflectionObjectTypeShape<T>(ReflectionTypeShapePro
                 if (dataMemberAttr.IsRequired)
                 {
                     isRequiredByAttribute = true;
+                }
+
+                if (!dataMemberAttr.EmitDefaultValue)
+                {
+                    skipPolicy = new(PropertySkipCondition.WhenWritingDefault);
                 }
             }
             else if (derivedMemberInfo.GetCustomAttribute<IgnoreDataMemberAttribute>() is not null)
@@ -436,7 +444,8 @@ internal sealed class DefaultReflectionObjectTypeShape<T>(ReflectionTypeShapePro
                 IncludeNonPublicAccessors: includeNonPublic,
                 IsGetterNonNullable: isGetterNonNullable,
                 IsSetterNonNullable: isSetterNonNullable,
-                IsRequiredByAttribute: isRequiredByAttribute));
+                IsRequiredByAttribute: isRequiredByAttribute,
+                SkipPolicy: skipPolicy));
         }
     }
 

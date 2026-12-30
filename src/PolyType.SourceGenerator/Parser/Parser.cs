@@ -27,6 +27,7 @@ public sealed partial class Parser : TypeDataModelGenerator
     private readonly IReadOnlyDictionary<ITypeSymbol, TypeExtensionModel> _typeShapeExtensions;
     private readonly bool _usesUpdatedMemorySafetyRules;
     private readonly HashSet<ISymbol> _observedDiagnosticSymbols = new(SymbolEqualityComparer.Default);
+    private readonly Dictionary<ISymbol, PropertySkipPolicyModel?> _propertySkipPolicies = new(SymbolEqualityComparer.Default);
     private HashSet<string>? _suppressedDiagnosticIds;
 
     private Parser(ISymbol generationScope, IReadOnlyDictionary<ITypeSymbol, TypeExtensionModel> typeShapeExtensions, PolyTypeKnownSymbols knownSymbols, CancellationToken cancellationToken)

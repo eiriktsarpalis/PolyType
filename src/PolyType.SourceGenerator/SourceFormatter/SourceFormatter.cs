@@ -170,6 +170,13 @@ internal sealed partial class SourceFormatter(TypeShapeProviderModel provider)
     private static string FormatNull(string? stringExpr) => stringExpr is null ? "null" : stringExpr;
     private static string FormatStringLiteral(string value) => SymbolDisplay.FormatLiteral(value, quote: true);
 
+    private static string FormatSkipPolicy(PropertySkipPolicyModel? policy, TypeId propertyType) => policy switch
+    {
+        null => "null",
+        { CustomPolicyType: { } customType } => $"new {customType.FullyQualifiedName}()",
+        _ => $"global::PolyType.SourceGenModel.{policy.BuiltInCondition}PropertySkipPolicy<{propertyType.FullyQualifiedName}>.Instance",
+    };
+
     private static string FormatParameterKind(ParameterShapeModel parameter)
     {
         string identifier = parameter.Kind switch

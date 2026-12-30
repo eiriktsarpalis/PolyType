@@ -46,6 +46,7 @@ internal sealed partial class SourceFormatter
                     Name = {{FormatStringLiteral(property.Name)}},
                     DeclaringType = (global::PolyType.Abstractions.IObjectTypeShape<{{type.Type.FullyQualifiedName}}>){{type.SourceIdentifier}},
                     PropertyType = {{GetShapeModel(property.PropertyType).SourceIdentifier}},
+                    SkipPolicy = {{FormatSkipPolicy(property.SkipPolicy, property.PropertyType)}},
                     Getter = {{(property.EmitGetter ? $"static (ref {type.Type.FullyQualifiedName} obj) => {FormatGetterBody("obj", type, property)}{(suppressGetter ? "!" : "")}" : "null")}},
                     Setter = {{(property.EmitSetter ? $"static (ref {type.Type.FullyQualifiedName} obj, {property.PropertyType.FullyQualifiedName} value) => {FormatSetterBody("obj", "value" + (suppressSetter ? "!" : ""), type, property)}" : "null")}},
                     AttributeFactory = {{FormatNull(attributeFactoryName)}},

@@ -40,6 +40,10 @@ Everything that flows through the incremental pipeline (the `Model/` types) **MU
 
 Flow: `PolyTypeGenerator.cs` → `Parser` (Roslyn symbols → PolyType.Roslyn `TypeDataModel`s) → `Parser.ModelMapper` (PolyType.Roslyn models → incremental-safe `Model/` types) → `SourceFormatter` (incremental model → C# source).
 
+`Parser.PropertySkipPolicies.cs` resolves and validates property-shape skip configuration. `Parser.ModelMapper.cs` resolves `DataMember.EmitDefaultValue` alongside the other data-member settings, only when no `PropertyShapeAttribute` is present. Open generic policies reuse the derived-type resolver to infer type arguments from their `IPropertySkipPolicy<TProperty>` implementation. Property and associated constructor-parameter models carry the same normalized, closed policy description. Unconfigured properties and `Never` emit no policy; invalid configuration reports `PT0035`. `PropertySkipCondition` is source-linked from the core project so its values stay aligned.
+
+Built-in policies emit direct references to their respective `PolyType.SourceGenModel` singleton classes. Do not route generated code through an enum-based factory or a shared initializer that roots other policy implementations.
+
 ## Separation of Concerns: Parser vs Formatter
 
 The pipeline above has a strict division of labour, and keeping it strict is what makes the generator both correct and fast:

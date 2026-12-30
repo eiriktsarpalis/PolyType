@@ -25,6 +25,7 @@ The public abstractions are split across two namespaces, distinguished by **who 
 These types live in the **root namespace** because they are consumed directly by *end users*: the developers who use a library built on PolyType and annotate their own types so that library can understand them. They are mostly defined in the top-level `*.cs` files:
 
 - **Attributes** end users apply to their own types, honoured by both providers — `GenerateShapeAttribute`, `PropertyShapeAttribute`, `ConstructorShapeAttribute`, and friends.
+- **Property skip configuration** — `PropertySkipCondition` and the invariant `IPropertySkipPolicy<TProperty>` interface, whose checks accept values by readonly reference.
 - **Entry-point types**: `ITypeShape`, `ITypeShapeProvider`, `IShapeable<T>` (`IShapeableOfT.cs`), `TypeShapeKind`, and similar. (`TypeShapeRequirements` also belongs to this root namespace even though its file sits under `Abstractions/` — folder and namespace are not 1:1 here.)
 
 #### `PolyType.Abstractions` namespace — library-author facing
@@ -34,6 +35,10 @@ These types live under `Abstractions/` and are meant to be consumed by *librarie
 - **Shape interfaces** that describe a type's structure, one per `TypeShapeKind` — e.g. `IObjectTypeShape`, `IEnumerableTypeShape`, `IDictionaryTypeShape`, `IUnionTypeShape` — down to member-level shapes such as `IPropertyShape` and `IConstructorShape`.
 - **`TypeShapeVisitor`** — the visitor a consuming library subclasses to build functionality generically over arbitrary types.
 - **Supporting model types** — resolvers, extension helpers, collection-construction descriptors, and small primitives (`Unit`, `ParameterKind`, etc.).
+
+Typed property shapes expose only a nullable skip policy, not the resolved enum. Unconfigured properties and `Never` both return `null`. Constructor parameters and member initializers inherit the associated property's policy; unrelated parameters do not. Open generic policy annotations are closed by unifying their `IPropertySkipPolicy<TProperty>` implementation with the property type, reusing the derived-type resolvers in both providers. Consumers apply checks after obtaining or decoding values and before validation or assignment; skipped required arguments remain unset.
+
+The `DataMember.EmitDefaultValue` skip mapping is resolved alongside the other data-member property settings. A `PropertyShapeAttribute` annotation suppresses this mapping, even if it leaves skip settings unspecified.
 
 > **The split is by audience, not folder.** End users interact with the `PolyType` namespace (mostly the attributes); libraries built on PolyType program against `PolyType.Abstractions`. Keep new APIs in the namespace that matches their intended consumer.
 
@@ -46,6 +51,8 @@ The **runtime reflection-based provider**: `ReflectionTypeShapeProvider` uses `S
 ### `SourceGenModel/`
 
 The runtime model types that source-generated code targets — not a provider itself, but the model a source-generated provider instantiates. The source generator (`src/PolyType.SourceGenerator/`) emits code that creates these types at compile time, underpinning the trimming- and AOT-safe path.
+
+Built-in property skip policies have distinct classes with independent singletons in `Helpers/PropertySkipPolicies.cs`. Generated models reference the selected singleton directly; keep enum-based selection confined to the reflection provider so unused policies are not rooted by generated code.
 
 > When changing the shape of generated code in the source generator, the `SourceGenModel/` types here usually need matching updates — the two evolve together.
 

@@ -124,7 +124,7 @@ public class ReflectionTypeShapeProvider : ITypeShapeProvider
         };
     }
 
-    private static void ValidateTypeMemberSafety(Type type)
+    internal static void ValidateTypeMemberSafety(Type type)
     {
         foreach (Type current in type.GetSortedTypeHierarchy())
         {

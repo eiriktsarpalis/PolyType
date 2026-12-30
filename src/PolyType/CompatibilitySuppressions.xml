@@ -90,4 +90,46 @@
     <Right>lib/netstandard2.0/PolyType.dll</Right>
     <IsBaselineSuppression>true</IsBaselineSuppression>
   </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0006</DiagnosticId>
+    <Target>P:PolyType.Abstractions.IParameterShape`2.SkipPolicy</Target>
+    <Left>lib/net10.0/PolyType.dll</Left>
+    <Right>lib/net10.0/PolyType.dll</Right>
+    <IsBaselineSuppression>true</IsBaselineSuppression>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0006</DiagnosticId>
+    <Target>P:PolyType.Abstractions.IPropertyShape`2.SkipPolicy</Target>
+    <Left>lib/net10.0/PolyType.dll</Left>
+    <Right>lib/net10.0/PolyType.dll</Right>
+    <IsBaselineSuppression>true</IsBaselineSuppression>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0006</DiagnosticId>
+    <Target>P:PolyType.Abstractions.IParameterShape`2.SkipPolicy</Target>
+    <Left>lib/net472/PolyType.dll</Left>
+    <Right>lib/net472/PolyType.dll</Right>
+    <IsBaselineSuppression>true</IsBaselineSuppression>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0006</DiagnosticId>
+    <Target>P:PolyType.Abstractions.IPropertyShape`2.SkipPolicy</Target>
+    <Left>lib/net472/PolyType.dll</Left>
+    <Right>lib/net472/PolyType.dll</Right>
+    <IsBaselineSuppression>true</IsBaselineSuppression>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0006</DiagnosticId>
+    <Target>P:PolyType.Abstractions.IParameterShape`2.SkipPolicy</Target>
+    <Left>lib/netstandard2.0/PolyType.dll</Left>
+    <Right>lib/netstandard2.0/PolyType.dll</Right>
+    <IsBaselineSuppression>true</IsBaselineSuppression>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0006</DiagnosticId>
+    <Target>P:PolyType.Abstractions.IPropertyShape`2.SkipPolicy</Target>
+    <Left>lib/netstandard2.0/PolyType.dll</Left>
+    <Right>lib/netstandard2.0/PolyType.dll</Right>
+    <IsBaselineSuppression>true</IsBaselineSuppression>
+  </Suppression>
 </Suppressions>

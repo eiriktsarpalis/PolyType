@@ -16,11 +16,12 @@ internal interface IParameterShapeInfo
     bool IsPublic { get; }
     bool HasDefaultValue { get; }
     object? DefaultValue { get; }
+    PropertySkipPolicyInfo? SkipPolicy { get; }
 }
 
 internal sealed class MethodParameterShapeInfo : IParameterShapeInfo
 {
-    public MethodParameterShapeInfo(ParameterInfo parameterInfo, bool isNonNullable, MemberInfo? matchingMember = null, string? logicalName = null, bool? isRequired = null)
+    public MethodParameterShapeInfo(ParameterInfo parameterInfo, bool isNonNullable, MemberInfo? matchingMember = null, string? logicalName = null, bool? isRequired = null, PropertySkipPolicyInfo? skipPolicy = null)
     {
         string? name = logicalName ?? parameterInfo.Name;
         DebugExt.Assert(name != null);
@@ -30,6 +31,7 @@ internal sealed class MethodParameterShapeInfo : IParameterShapeInfo
         ParameterInfo = parameterInfo;
         MatchingMember = matchingMember;
         IsNonNullable = isNonNullable;
+        SkipPolicy = skipPolicy;
 
         if (parameterInfo.TryGetDefaultValueNormalized(out object? defaultValue))
         {
@@ -53,11 +55,12 @@ internal sealed class MethodParameterShapeInfo : IParameterShapeInfo
     public bool IsPublic => true;
     public bool HasDefaultValue { get; }
     public object? DefaultValue { get; }
+    public PropertySkipPolicyInfo? SkipPolicy { get; }
 }
 
 internal sealed class MemberInitializerShapeInfo : IParameterShapeInfo
 {
-    public MemberInitializerShapeInfo(MemberInfo memberInfo, string? logicalName, bool ctorSetsRequiredMembers, bool isSetterNonNullable, bool? isRequiredByAttribute)
+    public MemberInitializerShapeInfo(MemberInfo memberInfo, string? logicalName, bool ctorSetsRequiredMembers, bool isSetterNonNullable, bool? isRequiredByAttribute, PropertySkipPolicyInfo? skipPolicy = null)
     {
         Debug.Assert(memberInfo is PropertyInfo or FieldInfo);
 
@@ -69,6 +72,7 @@ internal sealed class MemberInitializerShapeInfo : IParameterShapeInfo
         IsInitOnly = memberInfo.IsInitOnly();
         IsPublic = memberInfo is FieldInfo { IsPublic: true } or PropertyInfo { SetMethod.IsPublic: true };
         IsNonNullable = isSetterNonNullable;
+        SkipPolicy = skipPolicy;
     }
 
     public Type Type { get; }
@@ -91,4 +95,5 @@ internal sealed class MemberInitializerShapeInfo : IParameterShapeInfo
     public bool HasDefaultValue => false;
     public object? DefaultValue => null;
     public ParameterKind Kind => ParameterKind.MemberInitializer;
+    public PropertySkipPolicyInfo? SkipPolicy { get; }
 }

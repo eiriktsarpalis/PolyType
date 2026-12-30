@@ -548,6 +548,7 @@ public sealed partial class Parser
                 : null,
 
             PropertyType = CreateTypeId(property.PropertyType),
+            SkipPolicy = ParsePropertySkipPolicy(property.PropertySymbol, property.PropertyType),
             IsGetterNonNullable = emitGetter && property.IsGetterNonNullable,
             IsSetterNonNullable = emitSetter && property.IsSetterNonNullable,
             PropertyTypeContainsNullabilityAnnotations = property.PropertyType.ContainsNullabilityAnnotations(),
@@ -588,6 +589,7 @@ public sealed partial class Parser
             var memberInitializer = new ParameterShapeModel
             {
                 ParameterType = CreateTypeId(propertyModel.PropertyType),
+                SkipPolicy = ParsePropertySkipPolicy(propertyModel.PropertySymbol, propertyModel.PropertyType),
                 DeclaringType = SymbolEqualityComparer.Default.Equals(propertyModel.DeclaringType, objectModel.Type)
                     ? declaringTypeId
                     : CreateTypeId(propertyModel.DeclaringType),
@@ -944,6 +946,7 @@ public sealed partial class Parser
             Position = parameter.Parameter.Ordinal,
             DeclaringType = declaringTypeId,
             ParameterType = CreateTypeId(parameter.Parameter.Type),
+            SkipPolicy = matchingProperty is { } property ? ParsePropertySkipPolicy(property.PropertySymbol, property.PropertyType) : null,
             Kind = ParameterKind.MethodParameter,
             RefKind = parameter.Parameter.RefKind,
             IsRequired = isRequired,
@@ -1372,6 +1375,7 @@ public sealed partial class Parser
         {
             if (propertySymbol.GetAttribute(_knownSymbols.DataMemberAttribute) is AttributeData dataMemberAttr)
             {
+                PropertySkipPolicyModel? skipPolicy = null;
                 foreach (KeyValuePair<string, TypedConstant> namedArgument in dataMemberAttr.NamedArguments)
                 {
                     switch (namedArgument.Key)
@@ -1382,9 +1386,13 @@ public sealed partial class Parser
                         case "Order":
                             order = (int)namedArgument.Value.Value!;
                             break;
+                        case "EmitDefaultValue" when namedArgument.Value.Value is false:
+                            skipPolicy = new(nameof(PropertySkipCondition.WhenWritingDefault), null);
+                            break;
                     }
                 }
 
+                _propertySkipPolicies[propertySymbol] = skipPolicy;
                 return true;
             }
 

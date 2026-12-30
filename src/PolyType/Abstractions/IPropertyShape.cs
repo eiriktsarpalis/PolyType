@@ -140,6 +140,15 @@ public interface IPropertyShape<TDeclaringType, TPropertyType> : IPropertyShape
     new ITypeShape<TPropertyType> PropertyType { get; }
 
     /// <summary>
+    /// Gets the policy for skipping property values when writing or reading.
+    /// </summary>
+    /// <remarks>
+    /// Returns <see langword="null"/> when no policy is configured or the condition is
+    /// <see cref="PropertySkipCondition.Never"/>. Consuming libraries are responsible for applying the policy.
+    /// </remarks>
+    IPropertySkipPolicy<TPropertyType>? SkipPolicy { get; }
+
+    /// <summary>
     /// Creates a getter delegate for the property, if applicable.
     /// </summary>
     /// <exception cref="InvalidOperationException">The property has no accessible getter.</exception>

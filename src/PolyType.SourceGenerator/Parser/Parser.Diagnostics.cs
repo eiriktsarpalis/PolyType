@@ -280,4 +280,12 @@ public sealed partial class Parser
         defaultSeverity: DiagnosticSeverity.Error,
         isEnabledByDefault: true,
         customTags: WellKnownDiagnosticTags.NotConfigurable);
+
+    private static DiagnosticDescriptor InvalidPropertySkipPolicy { get; } = new DiagnosticDescriptor(
+        id: "PT0035",
+        title: "Invalid property skip policy.",
+        messageFormat: "The member '{0}' has invalid property skip configuration: {1}.",
+        category: "PolyType.SourceGenerator",
+        defaultSeverity: DiagnosticSeverity.Error,
+        isEnabledByDefault: true);
 }
