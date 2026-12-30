@@ -187,7 +187,7 @@ public static partial class CompilationTests
 
         var compilation = (CSharpCompilation)CompilationHelpers.CreateCompilation(source, parseOptions: parseOptions,
             nullableContextOptions: NullableContextOptions.Disable);
-        compilation = compilation.WithOptions(compilation.Options.WithAllowUnsafe(false));
+        compilation = compilation.WithOptions(compilation.Options.WithAllowUnsafe(updatedMemorySafetyRules));
         PolyTypeSourceGeneratorResult result = CompilationHelpers.RunPolyTypeSourceGenerator(compilation);
         TypeShapeProviderModel provider = Assert.Single(result.GeneratedModels);
         Assert.Equal(updatedMemorySafetyRules, provider.UsesUpdatedMemorySafetyRules);
@@ -248,6 +248,31 @@ public static partial class CompilationTests
         PolyTypeSourceGeneratorResult secondResult = CompilationHelpers.RunPolyTypeSourceGenerator(
             CompilationHelpers.CreateCompilation(source, parseOptions: parseOptions, nullableContextOptions: NullableContextOptions.Disable));
         Assert.Equal(result.GeneratedModels, secondResult.GeneratedModels);
+    }
+
+    [Fact]
+    public static void UnsafeAccessors_AreNotUsedWhenUnsafeCodeIsDisabled()
+    {
+        const string source = """
+            using PolyType;
+
+            [GenerateShapeFor(typeof(Foo))]
+            public partial class Witness { }
+
+            public class Foo
+            {
+                [PropertyShape]
+                private int Value { get; set; }
+            }
+            """;
+
+        CSharpParseOptions parseOptions = CompilationHelpers.CreateParseOptions(LanguageVersion.Preview)
+            .WithFeatures([new("updated-memory-safety-rules", "true")]);
+        var compilation = (CSharpCompilation)CompilationHelpers.CreateCompilation(source, parseOptions: parseOptions);
+        compilation = compilation.WithOptions(compilation.Options.WithAllowUnsafe(false));
+        PolyTypeSourceGeneratorResult result = CompilationHelpers.RunPolyTypeSourceGenerator(compilation);
+
+        Assert.DoesNotContain(result.Diagnostics, diagnostic => diagnostic.Severity is DiagnosticSeverity.Error);
     }
 
     [Theory]
