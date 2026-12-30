@@ -67,9 +67,16 @@ public static partial class CborSerializer
     /// <returns>An CBOR encoded buffer containing the serialized value.</returns>
     public static byte[] Encode<T>(this CborConverter<T> converter, T? value)
     {
-        var writer = new CborWriter(CborConformanceMode.Lax, convertIndefiniteLengthEncodings: false, allowMultipleRootLevelValues: false);
-        converter.Write(writer, value);
-        return writer.Encode();
+        CborWriter writer = CborWriterPool.Rent();
+        try
+        {
+            converter.Write(writer, value);
+            return writer.Encode();
+        }
+        finally
+        {
+            CborWriterPool.Return(writer);
+        }
     }
 
     /// <summary>
@@ -81,10 +88,17 @@ public static partial class CborSerializer
     /// <returns>The deserialized value.</returns>
     public static T? Decode<T>(this CborConverter<T> converter, byte[] encoding)
     {
-        var reader = new CborReader(encoding, CborConformanceMode.Lax, allowMultipleRootLevelValues: false);
-        T? result = converter.Read(reader);
-        Debug.Assert(reader.CurrentDepth == 0);
-        return result;
+        CborReader reader = CborReaderPool.Rent(encoding);
+        try
+        {
+            T? result = converter.Read(reader);
+            Debug.Assert(reader.CurrentDepth == 0);
+            return result;
+        }
+        finally
+        {
+            CborReaderPool.Return(reader);
+        }
     }
 
     /// <summary>

@@ -1,9 +1,16 @@
-﻿using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis;
 using System.Collections.Immutable;
+
+#nullable enable
 
 namespace PolyType.Roslyn;
 
-public partial class TypeDataModelGenerator
+#if POLYTYPE_ROSLYN_PUBLIC
+public
+#else
+internal
+#endif
+partial class TypeDataModelGenerator
 {
     private bool TryMapOptional(
         ITypeSymbol type,
@@ -32,7 +39,7 @@ public partial class TypeDataModelGenerator
         model = new OptionalDataModel
         {
             Type = type,
-            Requirements = TypeShapeRequirements.Full,
+            Requirements = requirements,
             Methods = methodModels,
             Events = eventModels,
             ElementType = elementType,

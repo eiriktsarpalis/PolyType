@@ -50,6 +50,18 @@
     <Project Path="src/PolyType.TestCases/PolyType.TestCases.csproj" />
     <Project Path="src/PolyType/PolyType.csproj" />
   </Folder>
+  <Folder Name="/src/fast-path/cbor/">
+    <Project Path="src/fast-path/cbor/PolyType.FastPathCbor.SourceGenerator/PolyType.FastPathCbor.SourceGenerator.csproj" />
+    <Project Path="src/fast-path/cbor/PolyType.FastPathCbor/PolyType.FastPathCbor.csproj" />
+  </Folder>
+  <Folder Name="/src/fast-path/json/">
+    <Project Path="src/fast-path/json/PolyType.FastPathJson.SourceGenerator/PolyType.FastPathJson.SourceGenerator.csproj" />
+    <Project Path="src/fast-path/json/PolyType.FastPathJson/PolyType.FastPathJson.csproj" />
+  </Folder>
+  <Folder Name="/src/fast-path/messagepack/">
+    <Project Path="src/fast-path/messagepack/PolyType.FastPathMessagePack.SourceGenerator/PolyType.FastPathMessagePack.SourceGenerator.csproj" />
+    <Project Path="src/fast-path/messagepack/PolyType.FastPathMessagePack/PolyType.FastPathMessagePack.csproj" />
+  </Folder>
   <Folder Name="/tests/">
     <File Path="tests/Directory.Build.props" />
     <File Path="tests/Directory.Build.targets" />
@@ -59,5 +71,14 @@
     <Project Path="tests/PolyType.Tests/PolyType.Tests.csproj" />
     <Project Path="tests/PolyType.Tests.NativeAOT/PolyType.Tests.NativeAOT.csproj" />
     <Project Path="tests/SizeTrackingApp.AOT/SizeTrackingApp.AOT.csproj" />
+  </Folder>
+  <Folder Name="/tests/fast-path/cbor/">
+    <Project Path="tests/fast-path/cbor/PolyType.FastPathCbor.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tests/fast-path/json/">
+    <Project Path="tests/fast-path/json/PolyType.FastPathJson.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tests/fast-path/messagepack/">
+    <Project Path="tests/fast-path/messagepack/PolyType.FastPathMessagePack.Tests.csproj" />
   </Folder>
 </Solution>

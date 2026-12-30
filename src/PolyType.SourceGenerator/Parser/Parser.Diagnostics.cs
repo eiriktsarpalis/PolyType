@@ -12,6 +12,15 @@ public sealed partial class Parser
         defaultSeverity: DiagnosticSeverity.Warning,
         isEnabledByDefault: true);
 
+    private static DiagnosticDescriptor TypeGraphTooDeep { get; } = new DiagnosticDescriptor(
+        id: "PT0034",
+        title: "Type graph exceeds the maximum traversal depth",
+        messageFormat: "The type graph for '{0}' exceeds the maximum traversal depth of {1}. It may contain expanding generic recursion.",
+        category: "PolyType.SourceGenerator",
+        defaultSeverity: DiagnosticSeverity.Error,
+        isEnabledByDefault: true,
+        customTags: WellKnownDiagnosticTags.NotConfigurable);
+
     private static DiagnosticDescriptor GeneratedTypeNotPartial { get; } = new DiagnosticDescriptor(
         id: "PT0002",
         title: "Type annotated with GenerateShapeAttribute is not partial.",
@@ -271,4 +280,12 @@ public sealed partial class Parser
         defaultSeverity: DiagnosticSeverity.Error,
         isEnabledByDefault: true,
         customTags: WellKnownDiagnosticTags.NotConfigurable);
+
+    private static DiagnosticDescriptor InvalidPropertySkipPolicy { get; } = new DiagnosticDescriptor(
+        id: "PT0035",
+        title: "Invalid property skip policy.",
+        messageFormat: "The member '{0}' has invalid property skip configuration: {1}.",
+        category: "PolyType.SourceGenerator",
+        defaultSeverity: DiagnosticSeverity.Error,
+        isEnabledByDefault: true);
 }

@@ -1,12 +1,19 @@
-﻿using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis;
 using System.Collections.Immutable;
+
+#nullable enable
 
 namespace PolyType.Roslyn;
 
 /// <summary>
 /// A constructor data model wrapping an <see cref="IMethodSymbol"/>.
 /// </summary>
-public readonly struct ConstructorDataModel
+#if POLYTYPE_ROSLYN_PUBLIC
+public
+#else
+internal
+#endif
+readonly struct ConstructorDataModel
 {
     /// <summary>
     /// The constructor symbol that this model represents.
@@ -19,7 +26,7 @@ public readonly struct ConstructorDataModel
     public INamedTypeSymbol DeclaringType => Constructor.ContainingType;
 
     /// <summary>
-    /// The parameters of the constructor.
+    /// The parameters of the constructor, excluding <see langword="out"/> parameters.
     /// </summary>
     public required ImmutableArray<ParameterDataModel> Parameters { get; init; }
 

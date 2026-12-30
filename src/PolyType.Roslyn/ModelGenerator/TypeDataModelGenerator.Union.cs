@@ -1,10 +1,20 @@
 using Microsoft.CodeAnalysis;
 using PolyType.Roslyn.Helpers;
+using System.Collections.Generic;
 using System.Collections.Immutable;
+using System.Linq;
+using System;
+
+#nullable enable
 
 namespace PolyType.Roslyn;
 
-public partial class TypeDataModelGenerator
+#if POLYTYPE_ROSLYN_PUBLIC
+public
+#else
+internal
+#endif
+partial class TypeDataModelGenerator
 {
     /// <summary>
     /// Attempts to map a C# union and its creation parameter types.
@@ -120,7 +130,7 @@ public partial class TypeDataModelGenerator
         model = new CSharpUnionDataModel
         {
             Type = type,
-            Requirements = TypeShapeRequirements.Full,
+            Requirements = requirements,
             Methods = methodModels,
             Events = eventModels,
             UnionCases = cases.ToImmutable(),

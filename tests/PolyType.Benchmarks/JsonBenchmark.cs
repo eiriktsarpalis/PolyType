@@ -1,6 +1,9 @@
 using BenchmarkDotNet.Attributes;
 using PolyType;
 using PolyType.Examples.JsonSerializer;
+using PolyType.Examples.CborSerializer;
+using PolyType.FastPathCbor;
+using PolyType.FastPathJson;
 using PolyType.ReflectionProvider;
 using System.Buffers;
 using System.Text.Json;
@@ -8,7 +11,8 @@ using System.Text.Json.Nodes;
 using System.Text.Json.Serialization;
 using System.Text.Json.Serialization.Metadata;
 
-public abstract class JsonBenchmark<T>
+public abstract class JsonBenchmark<T, TConverter>
+    where TConverter : IJsonSerializable<T>, ICborSerializable<T>
 {
     protected T Value = default!;
     protected byte[] Utf8JsonValue = null!;
@@ -17,6 +21,9 @@ public abstract class JsonBenchmark<T>
     protected JsonTypeInfo<T> StjFastPathInfo = null!;
     protected JsonConverter<T> PolyTypeReflection = null!;
     protected JsonConverter<T> PolyTypeSourceGen = null!;
+    protected CborConverter<T> CborReflection = null!;
+    protected CborConverter<T> CborSourceGen = null!;
+    protected byte[] CborValue = null!;
     protected readonly ArrayBufferWriter<byte> Buffer = new();
     protected readonly Utf8JsonWriter Writer;
 
@@ -32,6 +39,9 @@ public abstract class JsonBenchmark<T>
         PolyTypeReflection = JsonSerializerTS.CreateConverter<T>(ReflectionTypeShapeProvider.Default);
         PolyTypeSourceGen = JsonSerializerTS.CreateConverter<T>(JsonBenchmarkWitness.GeneratedTypeShapeProvider);
         Utf8JsonValue = JsonSerializer.SerializeToUtf8Bytes(Value, StjReflectionInfo);
+        CborReflection = CborSerializer.CreateConverter<T>(ReflectionTypeShapeProvider.Default);
+        CborSourceGen = CborSerializer.CreateConverter<T>(JsonBenchmarkWitness.GeneratedTypeShapeProvider);
+        CborValue = CborReflection.Encode(Value);
 
         if ((typeof(T) == typeof(CitmCatalog[]) || typeof(T) == typeof(LargePoco[])) && Utf8JsonValue.Length < 2_000_000)
         {
@@ -60,6 +70,40 @@ public abstract class JsonBenchmark<T>
             converter.Serialize(Writer, converter.Deserialize(Utf8JsonValue));
             ValidateOutput();
         }
+
+        FastPathJsonSerializer.Serialize<T, TConverter>(Writer, Value);
+        ValidateOutput();
+        FastPathJsonSerializer.Serialize<T, TConverter>(Writer, FastPathJsonSerializer.Deserialize<T, TConverter>(Utf8JsonValue));
+        ValidateOutput();
+
+        byte[] fastCbor = FastPathCborSerializer.Serialize<T, TConverter>(Value);
+        ValidateCborOutput(fastCbor);
+        foreach (CborConverter<T> converter in new[] { CborReflection, CborSourceGen })
+        {
+            ValidateCborOutput(converter.Encode(Value));
+            ValidateCborRoundTrip(converter.Decode(CborValue));
+            ValidateCborRoundTrip(converter.Decode(fastCbor));
+        }
+
+        ValidateCborRoundTrip(FastPathCborSerializer.Deserialize<T, TConverter>(CborValue));
+    }
+
+    private void ValidateCborRoundTrip(T? value)
+    {
+        // The example CBOR DateTime reader preserves the instant, not DateTimeKind.
+        JsonSerializerOptions options = new() { Converters = { new UtcDateTimeValidationConverter() } };
+        if (!JsonNode.DeepEquals(JsonSerializer.SerializeToNode(Value, options), JsonSerializer.SerializeToNode(value, options)))
+        {
+            throw new InvalidOperationException($"CBOR round trip differs for {typeof(T)}.");
+        }
+    }
+
+    private void ValidateCborOutput(ReadOnlySpan<byte> output)
+    {
+        if (!output.SequenceEqual(CborValue))
+        {
+            throw new InvalidOperationException($"CBOR encodings differ for {typeof(T)}.");
+        }
     }
 
     private void ValidateOutput()
@@ -83,20 +127,31 @@ public abstract class JsonBenchmark<T>
     public void Cleanup() => Writer.Dispose();
 
     public int PayloadBytes => Utf8JsonValue.Length;
+    public int CborPayloadBytes => CborValue.Length;
+}
+
+internal sealed class UtcDateTimeValidationConverter : JsonConverter<DateTime>
+{
+    public override DateTime Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options) =>
+        reader.GetDateTime();
+
+    public override void Write(Utf8JsonWriter writer, DateTime value, JsonSerializerOptions options) =>
+        writer.WriteStringValue(value.ToUniversalTime());
 }
 
 [MemoryDiagnoser(false)]
 [HideColumns("Job", "Error", "StdDev", "Median", "RatioSD")]
-[GenericTypeArguments(typeof(int))]
-[GenericTypeArguments(typeof(string))]
-[GenericTypeArguments(typeof(int[]))]
-[GenericTypeArguments(typeof(List<int>))]
-[GenericTypeArguments(typeof(Dictionary<string, int>))]
-[GenericTypeArguments(typeof(MyPoco))]
-[GenericTypeArguments(typeof(LargePoco))]
-[GenericTypeArguments(typeof(CitmCatalog[]))]
-[GenericTypeArguments(typeof(LargePoco[]))]
-public class JsonSerializeBenchmark<T> : JsonBenchmark<T>
+[GenericTypeArguments(typeof(int), typeof(JsonBenchmarkWitness))]
+[GenericTypeArguments(typeof(string), typeof(JsonBenchmarkWitness))]
+[GenericTypeArguments(typeof(int[]), typeof(JsonBenchmarkWitness))]
+[GenericTypeArguments(typeof(List<int>), typeof(JsonBenchmarkWitness))]
+[GenericTypeArguments(typeof(Dictionary<string, int>), typeof(JsonBenchmarkWitness))]
+[GenericTypeArguments(typeof(MyPoco), typeof(JsonBenchmarkWitness))]
+[GenericTypeArguments(typeof(LargePoco), typeof(JsonBenchmarkWitness))]
+[GenericTypeArguments(typeof(CitmCatalog[]), typeof(JsonBenchmarkWitness))]
+[GenericTypeArguments(typeof(LargePoco[]), typeof(JsonBenchmarkWitness))]
+public class JsonSerializeBenchmark<T, TConverter> : JsonBenchmark<T, TConverter>
+    where TConverter : IJsonSerializable<T>, ICborSerializable<T>
 {
     [Benchmark(Baseline = true)]
     public void Serialize_StjReflection()
@@ -132,20 +187,37 @@ public class JsonSerializeBenchmark<T> : JsonBenchmark<T>
         PolyTypeSourceGen.Serialize(Writer, Value);
         Reset();
     }
+
+    [Benchmark(Description = "PolyType fast path")]
+    public void Serialize_PolyTypeFastPath()
+    {
+        FastPathJsonSerializer.Serialize<T, TConverter>(Writer, Value);
+        Reset();
+    }
+
+    [Benchmark]
+    public byte[] Serialize_CborReflection() => CborReflection.Encode(Value);
+
+    [Benchmark]
+    public byte[] Serialize_CborSourceGen() => CborSourceGen.Encode(Value);
+
+    [Benchmark(Description = "PolyType fast CBOR")]
+    public byte[] Serialize_CborFastPath() => FastPathCborSerializer.Serialize<T, TConverter>(Value);
 }
 
 [MemoryDiagnoser(false)]
 [HideColumns("Job", "Error", "StdDev", "Median", "RatioSD")]
-[GenericTypeArguments(typeof(int))]
-[GenericTypeArguments(typeof(string))]
-[GenericTypeArguments(typeof(int[]))]
-[GenericTypeArguments(typeof(List<int>))]
-[GenericTypeArguments(typeof(Dictionary<string, int>))]
-[GenericTypeArguments(typeof(MyPoco))]
-[GenericTypeArguments(typeof(LargePoco))]
-[GenericTypeArguments(typeof(CitmCatalog[]))]
-[GenericTypeArguments(typeof(LargePoco[]))]
-public class JsonDeserializeBenchmark<T> : JsonBenchmark<T>
+[GenericTypeArguments(typeof(int), typeof(JsonBenchmarkWitness))]
+[GenericTypeArguments(typeof(string), typeof(JsonBenchmarkWitness))]
+[GenericTypeArguments(typeof(int[]), typeof(JsonBenchmarkWitness))]
+[GenericTypeArguments(typeof(List<int>), typeof(JsonBenchmarkWitness))]
+[GenericTypeArguments(typeof(Dictionary<string, int>), typeof(JsonBenchmarkWitness))]
+[GenericTypeArguments(typeof(MyPoco), typeof(JsonBenchmarkWitness))]
+[GenericTypeArguments(typeof(LargePoco), typeof(JsonBenchmarkWitness))]
+[GenericTypeArguments(typeof(CitmCatalog[]), typeof(JsonBenchmarkWitness))]
+[GenericTypeArguments(typeof(LargePoco[]), typeof(JsonBenchmarkWitness))]
+public class JsonDeserializeBenchmark<T, TConverter> : JsonBenchmark<T, TConverter>
+    where TConverter : IJsonSerializable<T>, ICborSerializable<T>
 {
     [Benchmark(Baseline = true)]
     public T? Deserialize_StjReflection()
@@ -162,6 +234,19 @@ public class JsonDeserializeBenchmark<T> : JsonBenchmark<T>
     [Benchmark]
     public T? Deserialize_PolyTypeSourceGen()
         => PolyTypeSourceGen.Deserialize(Utf8JsonValue);
+
+    [Benchmark(Description = "PolyType fast path")]
+    public T? Deserialize_PolyTypeFastPath()
+        => FastPathJsonSerializer.Deserialize<T, TConverter>(Utf8JsonValue);
+
+    [Benchmark]
+    public T? Deserialize_CborReflection() => CborReflection.Decode(CborValue);
+
+    [Benchmark]
+    public T? Deserialize_CborSourceGen() => CborSourceGen.Decode(CborValue);
+
+    [Benchmark(Description = "PolyType fast CBOR")]
+    public T? Deserialize_CborFastPath() => FastPathCborSerializer.Deserialize<T, TConverter>(CborValue);
 }
 
 public static class JsonBenchmarkData
@@ -266,7 +351,25 @@ public class LargePoco
 [GenerateShapeFor<LargePoco>]
 [GenerateShapeFor<CitmCatalog[]>]
 [GenerateShapeFor<LargePoco[]>]
-public partial class JsonBenchmarkWitness;
+[GenerateJsonFor<int>]
+[GenerateJsonFor<string>]
+[GenerateJsonFor<int[]>]
+[GenerateJsonFor<List<int>>]
+[GenerateJsonFor<Dictionary<string, int>>]
+[GenerateJsonFor<MyPoco>]
+[GenerateJsonFor<LargePoco>]
+[GenerateJsonFor<CitmCatalog[]>]
+[GenerateJsonFor<LargePoco[]>]
+[GenerateCborFor<int>]
+[GenerateCborFor<string>]
+[GenerateCborFor<int[]>]
+[GenerateCborFor<List<int>>]
+[GenerateCborFor<Dictionary<string, int>>]
+[GenerateCborFor<MyPoco>]
+[GenerateCborFor<LargePoco>]
+[GenerateCborFor<CitmCatalog[]>]
+[GenerateCborFor<LargePoco[]>]
+public readonly partial struct JsonBenchmarkWitness;
 
 [JsonSerializable(typeof(int))]
 [JsonSerializable(typeof(string))]

@@ -197,3 +197,30 @@ dotnet_diagnostic.SA1515.severity = none
 
 # SA1131: Use readable conditions
 dotnet_diagnostic.SA1131.severity = none
+
+# SA1110: Opening parenthesis or bracket should be on declaration line
+dotnet_diagnostic.SA1110.severity = none
+
+# SA1121: Use built-in type alias
+dotnet_diagnostic.SA1121.severity = none
+
+# SA1143: Conditional expressions must be formatted consistently
+dotnet_diagnostic.SA1143.severity = none
+
+# SA1315: Parameter names should match inherited member
+dotnet_diagnostic.SA1315.severity = none
+
+# SA1407: Arithmetic, bitwise, and shift expressions should declare precedence
+dotnet_diagnostic.SA1407.severity = none
+
+# SA1413: Use trailing comma in multi-line initializers and lists
+dotnet_diagnostic.SA1413.severity = none
+
+# SA1504: All accessors should be single-line or multi-line
+dotnet_diagnostic.SA1504.severity = none
+
+# SA1611: Documentation for parameters should be provided
+dotnet_diagnostic.SA1611.severity = none
+
+# SA1653: Multiple partial declarations should not contain summary documentation
+dotnet_diagnostic.SA1653.severity = none

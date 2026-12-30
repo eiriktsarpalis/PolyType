@@ -8,6 +8,7 @@ public sealed record ParameterShapeModel
     public required string Name { get; init; }
     public required string UnderlyingMemberName { get; init; }
     public required TypeId ParameterType { get; init; }
+    public PropertySkipPolicyModel? SkipPolicy { get; init; }
     public required TypeId DeclaringType { get; init; }
     public required ParameterKind Kind { get; init; }
     public required RefKind RefKind { get; init; }

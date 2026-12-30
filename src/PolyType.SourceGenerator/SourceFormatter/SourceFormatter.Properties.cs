@@ -1,5 +1,6 @@
 ﻿using Microsoft.CodeAnalysis;
 using PolyType.Roslyn;
+using PolyType.Roslyn.Helpers;
 using PolyType.SourceGenerator.Helpers;
 using PolyType.SourceGenerator.Model;
 using System.Diagnostics;
@@ -45,6 +46,7 @@ internal sealed partial class SourceFormatter
                     Name = {{FormatStringLiteral(property.Name)}},
                     DeclaringType = (global::PolyType.Abstractions.IObjectTypeShape<{{type.Type.FullyQualifiedName}}>){{type.SourceIdentifier}},
                     PropertyType = {{GetShapeModel(property.PropertyType).SourceIdentifier}},
+                    SkipPolicy = {{FormatSkipPolicy(property.SkipPolicy, property.PropertyType)}},
                     Getter = {{(property.EmitGetter ? $"static (ref {type.Type.FullyQualifiedName} obj) => {FormatGetterBody("obj", type, property)}{(suppressGetter ? "!" : "")}" : "null")}},
                     Setter = {{(property.EmitSetter ? $"static (ref {type.Type.FullyQualifiedName} obj, {property.PropertyType.FullyQualifiedName} value) => {FormatSetterBody("obj", "value" + (suppressSetter ? "!" : ""), type, property)}" : "null")}},
                     AttributeFactory = {{FormatNull(attributeFactoryName)}},
@@ -93,7 +95,7 @@ internal sealed partial class SourceFormatter
                     objParam = $"(({property.DeclaringType.FullyQualifiedName}){objParam})";
                 }
 
-                return $"{objParam}.{RoslynHelpers.EscapeKeywordIdentifier(property.UnderlyingMemberName)}";
+                return $"{objParam}.{TypeIdentifierHelpers.EscapeKeywordIdentifier(property.UnderlyingMemberName)}";
             }
 
             static string FormatSetterBody(string objParam, string valueParam, ObjectShapeModel declaringType, PropertyShapeModel property)
@@ -120,7 +122,7 @@ internal sealed partial class SourceFormatter
                     objParam = $"(({property.DeclaringType.FullyQualifiedName}){objParam})";
                 }
 
-                return $"{objParam}.{RoslynHelpers.EscapeKeywordIdentifier(property.UnderlyingMemberName)} = {valueParam}";
+                return $"{objParam}.{TypeIdentifierHelpers.EscapeKeywordIdentifier(property.UnderlyingMemberName)} = {valueParam}";
             }
         }
 

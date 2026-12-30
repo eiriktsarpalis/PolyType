@@ -1,7 +1,13 @@
-﻿using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis;
 using PolyType.Roslyn.Helpers;
+using System.Collections.Generic;
 using System.Collections.Immutable;
+using System.Linq;
 using System.Reflection;
+using System.Threading;
+using System;
+
+#nullable enable
 
 namespace PolyType.Roslyn;
 
@@ -9,8 +15,15 @@ namespace PolyType.Roslyn;
 /// Provides functionality and extensibility points for generating <see cref="TypeDataModel"/>
 /// instances for a given set of <see cref="ITypeSymbol"/> inputs.
 /// </summary>
-public partial class TypeDataModelGenerator
+#if POLYTYPE_ROSLYN_PUBLIC
+public
+#else
+internal
+#endif
+partial class TypeDataModelGenerator
 {
+    internal const int DefaultMaxTraversalDepth = 128;
+
     private ImmutableDictionary<ITypeSymbol, TypeDataModel> _generatedModels;
     private ImmutableDictionary<ITypeSymbol, ImmutableArray<AssociatedTypeModel>> _associatedTypes;
 
@@ -19,12 +32,24 @@ public partial class TypeDataModelGenerator
     /// </summary>
     /// <param name="generationScope">The context symbol used to determine accessibility for processed types.</param>
     /// <param name="knownSymbols">The known symbols cache constructed from the current <see cref="Compilation"/>.</param>
+    /// <param name="maxTraversalDepth">The maximum number of types to traverse along a single path.</param>
     /// <param name="cancellationToken">The cancellation token to be used by the generator.</param>
-    public TypeDataModelGenerator(ISymbol generationScope, KnownSymbols knownSymbols, CancellationToken cancellationToken)
+    /// <exception cref="ArgumentOutOfRangeException"><paramref name="maxTraversalDepth"/> is less than one.</exception>
+    public TypeDataModelGenerator(
+        ISymbol generationScope,
+        KnownSymbols knownSymbols,
+        int maxTraversalDepth = DefaultMaxTraversalDepth,
+        CancellationToken cancellationToken = default)
     {
+        if (maxTraversalDepth < 1)
+        {
+            throw new ArgumentOutOfRangeException(nameof(maxTraversalDepth));
+        }
+
         GenerationScope = generationScope;
         KnownSymbols = knownSymbols;
         CancellationToken = cancellationToken;
+        MaxTraversalDepth = maxTraversalDepth;
         _generatedModels = ImmutableDictionary.Create<ITypeSymbol, TypeDataModel>(SymbolComparer);
         _associatedTypes = ImmutableDictionary.Create<ITypeSymbol, ImmutableArray<AssociatedTypeModel>>(SymbolComparer);
     }
@@ -48,6 +73,11 @@ public partial class TypeDataModelGenerator
     /// The cancellation token to be used by the generator.
     /// </summary>
     public CancellationToken CancellationToken { get; }
+
+    /// <summary>
+    /// The maximum number of types to traverse along a single path.
+    /// </summary>
+    public int MaxTraversalDepth { get; }
 
     /// <summary>
     /// Full generated models, keyed by their type symbol.
@@ -136,8 +166,8 @@ public partial class TypeDataModelGenerator
     /// <summary>
     ///  Resolves the event symbols that should be included for the given type.
     /// </summary>
-    /// <param name="type">The declaring type from which to resolve the methods.</param>
-    /// <param name="bindingFlags">The binding flags of the methods to include.</param>
+    /// <param name="type">The declaring type from which to resolve the events.</param>
+    /// <param name="bindingFlags">The binding flags of the events to include.</param>
     /// <returns>A struct containing resolved event information.</returns>
     protected virtual IEnumerable<ResolvedEventSymbol> ResolveEvents(ITypeSymbol type, BindingFlags bindingFlags) => [];
 
@@ -152,6 +182,11 @@ public partial class TypeDataModelGenerator
     protected TypeDataModelGenerationStatus IncludeNestedType(ITypeSymbol type, ref TypeDataModelGenerationContext ctx, TypeShapeRequirements requirements = TypeShapeRequirements.Full)
     {
         CancellationToken.ThrowIfCancellationRequested();
+        if (ctx.State.DepthLimitExceeded)
+        {
+            return TypeDataModelGenerationStatus.TraversalDepthExceeded;
+        }
+
         type = NormalizeType(type);
         OnMemberAccessed(type);
 
@@ -188,15 +223,28 @@ public partial class TypeDataModelGenerator
             return TypeDataModelGenerationStatus.Success;
         }
 
+        if (ctx.Depth >= MaxTraversalDepth)
+        {
+            ctx.State.DepthLimitExceeded = true;
+            return TypeDataModelGenerationStatus.TraversalDepthExceeded;
+        }
+
         if (!OnTypeTraversalStarting(type))
         {
             return TypeDataModelGenerationStatus.UnsupportedType;
         }
 
+        bool wasRootType = model?.IsRootType is true;
+
         // Create a new snapshot with the current type pushed onto the stack.
         // Only commit the generated model if the type is successfully mapped.
         TypeDataModelGenerationContext scopedCtx = ctx.Push(type);
         TypeDataModelGenerationStatus status = MapType(type, requestedKind: null, methodBindingFlags: null, ImmutableArray<AssociatedTypeModel>.Empty, ref scopedCtx, requirements, out model);
+
+        if (ctx.State.DepthLimitExceeded)
+        {
+            return TypeDataModelGenerationStatus.TraversalDepthExceeded;
+        }
 
         if (status is TypeDataModelGenerationStatus.Success != model is not null)
         {
@@ -206,7 +254,7 @@ public partial class TypeDataModelGenerator
         if (model != null)
         {
             ctx = scopedCtx.Commit(model);
-            model.IsRootType = ctx.Stack.IsEmpty;
+            model.IsRootType = wasRootType || ctx.Stack.IsEmpty;
         }
 
         return status;
@@ -561,9 +609,9 @@ public partial class TypeDataModelGenerator
         }
         else if (KnownSymbols.TaskType.IsAssignableFrom(returnType))
         {
-            if (returnType is INamedTypeSymbol { IsGenericType: true } namedType)
+            if (returnType.GetCompatibleGenericBaseType(KnownSymbols.TaskOfTType) is { } taskOf)
             {
-                returnType = namedType.TypeArguments[0]; // Task<T>
+                returnType = taskOf.TypeArguments[0]; // Task<T>
                 kind = MethodReturnTypeKind.TaskOfT;
             }
             else
@@ -589,12 +637,12 @@ public partial class TypeDataModelGenerator
     }
 
     /// <summary>
-    /// Maps the events resolved from the current type and their parameters to an array of <see cref="EventDataModel"/>.
+    /// Maps the events resolved from the current type and includes their event types in the type graph.
     /// </summary>
-    /// <param name="type">The type from which to resolve methods.</param>
+    /// <param name="type">The type from which to resolve events.</param>
     /// <param name="ctx">The current model generation context.</param>
-    /// <param name="bindingFlags">The binding flags to use when resolving methods.</param>
-    /// <returns>An array of mapped method data models.</returns>
+    /// <param name="bindingFlags">The binding flags to use when resolving events.</param>
+    /// <returns>An array of mapped event data models.</returns>
     protected ImmutableArray<EventDataModel> MapEvents(ITypeSymbol type, ref TypeDataModelGenerationContext ctx, BindingFlags? bindingFlags)
     {
         ImmutableArray<EventDataModel>.Builder results = ImmutableArray.CreateBuilder<EventDataModel>();
@@ -612,7 +660,7 @@ public partial class TypeDataModelGenerator
     }
 
     /// <summary>
-    /// Maps the given <paramref name="resolvedEvent"/> and its parameters to a <see cref="EventDataModel"/>.
+    /// Maps the given <paramref name="resolvedEvent"/> and includes its event type in the type graph.
     /// </summary>
     /// <param name="resolvedEvent">The event to try to map.</param>
     /// <param name="ctx">The current model generation context.</param>

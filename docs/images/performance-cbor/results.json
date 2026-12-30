@@ -1,0 +1,1482 @@
+{
+  "measured_on": "2026-12-15",
+  "host": {
+    "BenchmarkDotNetCaption": "BenchmarkDotNet",
+    "BenchmarkDotNetVersion": "0.16.0-preview.2",
+    "OsVersion": "macOS 27.2.1 (26B131) [Darwin 27.2.0]",
+    "ProcessorName": "Apple M4 Pro",
+    "PhysicalProcessorCount": 1,
+    "PhysicalCoreCount": 14,
+    "LogicalCoreCount": 14,
+    "RuntimeVersion": ".NET 11.0.1 (11.0.1, 11.0.126.57004)",
+    "Architecture": "Arm64",
+    "HasAttachedDebugger": false,
+    "HasRyuJit": true,
+    "Configuration": "RELEASE",
+    "DotNetCliVersion": "11.0.101",
+    "ChronometerFrequency": {
+      "Hertz": 1000000000
+    },
+    "HardwareTimerKind": "Unknown"
+  },
+  "benchmarks": [
+    {
+      "operation": "Deserialize",
+      "scenario": "CitmCatalog[]",
+      "method": "CborReflection",
+      "job": "JsonDeserializeBenchmark\u003CCitmCatalog[], JsonBenchmarkWitness\u003E.Deserialize_CborReflection: Job-RELKCN(IterationCount=3, IterationTime=100ms, LaunchCount=1, WarmupCount=3)",
+      "statistics": {
+        "N": 3,
+        "OriginalValues": [
+          7409699.428571428,
+          7383080.357142857,
+          7509875
+        ],
+        "Mean": 7434218.261904761,
+        "StandardError": 38600.95100442664,
+        "StandardDeviation": 66858.80836014383,
+        "ConfidenceInterval": {
+          "N": 3,
+          "Mean": 7434218.261904761,
+          "StandardError": 38600.95100442664,
+          "Level": 12,
+          "Margin": 1219753.5525555264,
+          "Lower": 6214464.709349235,
+          "Upper": 8653971.814460287
+        }
+      },
+      "allocated_bytes": 2887104
+    },
+    {
+      "operation": "Deserialize",
+      "scenario": "CitmCatalog[]",
+      "method": "CborSourceGen",
+      "job": "JsonDeserializeBenchmark\u003CCitmCatalog[], JsonBenchmarkWitness\u003E.Deserialize_CborSourceGen: Job-RELKCN(IterationCount=3, IterationTime=100ms, LaunchCount=1, WarmupCount=3)",
+      "statistics": {
+        "N": 3,
+        "OriginalValues": [
+          7435613.142857143,
+          7410741.071428572,
+          7366687.5
+        ],
+        "Mean": 7404347.238095239,
+        "StandardError": 20152.310780143252,
+        "StandardDeviation": 34904.82616112611,
+        "ConfidenceInterval": {
+          "N": 3,
+          "Mean": 7404347.238095239,
+          "StandardError": 20152.310780143252,
+          "Level": 12,
+          "Margin": 636793.9656062853,
+          "Lower": 6767553.272488954,
+          "Upper": 8041141.203701524
+        }
+      },
+      "allocated_bytes": 2887104
+    },
+    {
+      "operation": "Deserialize",
+      "scenario": "CitmCatalog[]",
+      "method": "CborFastPath",
+      "job": "JsonDeserializeBenchmark\u003CCitmCatalog[], JsonBenchmarkWitness\u003E.\u0027PolyType fast CBOR\u0027: Job-RELKCN(IterationCount=3, IterationTime=100ms, LaunchCount=1, WarmupCount=3)",
+      "statistics": {
+        "N": 3,
+        "OriginalValues": [
+          5868686.21875,
+          6009130.1875,
+          5901263.03125
+        ],
+        "Mean": 5926359.8125,
+        "StandardError": 42440.20661038111,
+        "StandardDeviation": 73508.5941329006,
+        "ConfidenceInterval": {
+          "N": 3,
+          "Mean": 5926359.8125,
+          "StandardError": 42440.20661038111,
+          "Level": 12,
+          "Margin": 1341070.3994900656,
+          "Lower": 4585289.413009934,
+          "Upper": 7267430.211990066
+        }
+      },
+      "allocated_bytes": 3930504
+    },
+    {
+      "operation": "Deserialize",
+      "scenario": "Dictionary\u003CString, Int32\u003E",
+      "method": "CborReflection",
+      "job": "JsonDeserializeBenchmark\u003CDictionary\u003CString, Int32\u003E, JsonBenchmarkWitness\u003E.Deserialize_CborReflection: Job-RELKCN(IterationCount=3, IterationTime=100ms, LaunchCount=1, WarmupCount=3)",
+      "statistics": {
+        "N": 3,
+        "OriginalValues": [
+          1883.907797958571,
+          1909.6445699489643,
+          1884.2220804563194
+        ],
+        "Mean": 1892.5914827879515,
+        "StandardError": 8.527026243322267,
+        "StandardDeviation": 14.769242690907342,
+        "ConfidenceInterval": {
+          "N": 3,
+          "Mean": 1892.5914827879515,
+          "StandardError": 8.527026243322267,
+          "Level": 12,
+          "Margin": 269.4459665471402,
+          "Lower": 1623.1455162408113,
+          "Upper": 2162.037449335092
+        }
+      },
+      "allocated_bytes": 4168
+    },
+    {
+      "operation": "Deserialize",
+      "scenario": "Dictionary\u003CString, Int32\u003E",
+      "method": "CborSourceGen",
+      "job": "JsonDeserializeBenchmark\u003CDictionary\u003CString, Int32\u003E, JsonBenchmarkWitness\u003E.Deserialize_CborSourceGen: Job-RELKCN(IterationCount=3, IterationTime=100ms, LaunchCount=1, WarmupCount=3)",
+      "statistics": {
+        "N": 3,
+        "OriginalValues": [
+          1874.2644001959686,
+          1828.576287793953,
+          1791.1366531354984
+        ],
+        "Mean": 1831.32578037514,
+        "StandardError": 24.036259865238893,
+        "StandardDeviation": 41.63202331052241,
+        "ConfidenceInterval": {
+          "N": 3,
+          "Mean": 1831.32578037514,
+          "StandardError": 24.036259865238893,
+          "Level": 12,
+          "Margin": 759.5230842217027,
+          "Lower": 1071.8026961534374,
+          "Upper": 2590.8488645968428
+        }
+      },
+      "allocated_bytes": 4168
+    },
+    {
+      "operation": "Deserialize",
+      "scenario": "Dictionary\u003CString, Int32\u003E",
+      "method": "CborFastPath",
+      "job": "JsonDeserializeBenchmark\u003CDictionary\u003CString, Int32\u003E, JsonBenchmarkWitness\u003E.\u0027PolyType fast CBOR\u0027: Job-RELKCN(IterationCount=3, IterationTime=100ms, LaunchCount=1, WarmupCount=3)",
+      "statistics": {
+        "N": 3,
+        "OriginalValues": [
+          1854.6249265569918,
+          1848.4136310223266,
+          1825.361706815511
+        ],
+        "Mean": 1842.80008813161,
+        "StandardError": 8.901646013500063,
+        "StandardDeviation": 15.41810316637506,
+        "ConfidenceInterval": {
+          "N": 3,
+          "Mean": 1842.80008813161,
+          "StandardError": 8.901646013500063,
+          "Level": 12,
+          "Margin": 281.2835970624998,
+          "Lower": 1561.51649106911,
+          "Upper": 2124.08368519411
+        }
+      },
+      "allocated_bytes": 4168
+    },
+    {
+      "operation": "Deserialize",
+      "scenario": "Int32",
+      "method": "CborReflection",
+      "job": "JsonDeserializeBenchmark\u003CInt32, JsonBenchmarkWitness\u003E.Deserialize_CborReflection: Job-RELKCN(IterationCount=3, IterationTime=100ms, LaunchCount=1, WarmupCount=3)",
+      "statistics": {
+        "N": 3,
+        "OriginalValues": [
+          10.10404112154161,
+          9.916984785246262,
+          9.961077916128893
+        ],
+        "Mean": 9.994034607638921,
+        "StandardError": 0.05645684450246014,
+        "StandardDeviation": 0.09778612311327661,
+        "ConfidenceInterval": {
+          "N": 3,
+          "Mean": 9.994034607638921,
+          "StandardError": 0.05645684450246014,
+          "Level": 12,
+          "Margin": 1.7839829034277845,
+          "Lower": 8.210051704211137,
+          "Upper": 11.778017511066706
+        }
+      },
+      "allocated_bytes": 0
+    },
+    {
+      "operation": "Deserialize",
+      "scenario": "Int32",
+      "method": "CborSourceGen",
+      "job": "JsonDeserializeBenchmark\u003CInt32, JsonBenchmarkWitness\u003E.Deserialize_CborSourceGen: Job-RELKCN(IterationCount=3, IterationTime=100ms, LaunchCount=1, WarmupCount=3)",
+      "statistics": {
+        "N": 3,
+        "OriginalValues": [
+          10.24731510663141,
+          10.426656958118265,
+          10.404262552811575
+        ],
+        "Mean": 10.359411539187084,
+        "StandardError": 0.05641981032415705,
+        "StandardDeviation": 0.09772197803483909,
+        "ConfidenceInterval": {
+          "N": 3,
+          "Mean": 10.359411539187084,
+          "StandardError": 0.05641981032415705,
+          "Level": 12,
+          "Margin": 1.782812658411127,
+          "Lower": 8.576598880775958,
+          "Upper": 12.14222419759821
+        }
+      },
+      "allocated_bytes": 0
+    },
+    {
+      "operation": "Deserialize",
+      "scenario": "Int32",
+      "method": "CborFastPath",
+      "job": "JsonDeserializeBenchmark\u003CInt32, JsonBenchmarkWitness\u003E.\u0027PolyType fast CBOR\u0027: Job-RELKCN(IterationCount=3, IterationTime=100ms, LaunchCount=1, WarmupCount=3)",
+      "statistics": {
+        "N": 3,
+        "OriginalValues": [
+          9.882550583355792,
+          10.106376154803167,
+          9.820564329744094
+        ],
+        "Mean": 9.93649702263435,
+        "StandardError": 0.08680392381497103,
+        "StandardDeviation": 0.15034880634386785,
+        "ConfidenceInterval": {
+          "N": 3,
+          "Mean": 9.93649702263435,
+          "StandardError": 0.08680392381497103,
+          "Level": 12,
+          "Margin": 2.74292191497894,
+          "Lower": 7.193575107655411,
+          "Upper": 12.67941893761329
+        }
+      },
+      "allocated_bytes": 0
+    },
+    {
+      "operation": "Deserialize",
+      "scenario": "Int32[]",
+      "method": "CborReflection",
+      "job": "JsonDeserializeBenchmark\u003CInt32[], JsonBenchmarkWitness\u003E.Deserialize_CborReflection: Job-RELKCN(IterationCount=3, IterationTime=100ms, LaunchCount=1, WarmupCount=3)",
+      "statistics": {
+        "N": 3,
+        "OriginalValues": [
+          1979.5555801416158,
+          2022.446793530737,
+          1978.5304956549726
+        ],
+        "Mean": 1993.510956442442,
+        "StandardError": 14.47094445836739,
+        "StandardDeviation": 25.064411035399605,
+        "ConfidenceInterval": {
+          "N": 3,
+          "Mean": 1993.510956442442,
+          "StandardError": 14.47094445836739,
+          "Level": 12,
+          "Margin": 457.2681618622082,
+          "Lower": 1536.2427945802337,
+          "Upper": 2450.77911830465
+        }
+      },
+      "allocated_bytes": 1048
+    },
+    {
+      "operation": "Deserialize",
+      "scenario": "Int32[]",
+      "method": "CborSourceGen",
+      "job": "JsonDeserializeBenchmark\u003CInt32[], JsonBenchmarkWitness\u003E.Deserialize_CborSourceGen: Job-RELKCN(IterationCount=3, IterationTime=100ms, LaunchCount=1, WarmupCount=3)",
+      "statistics": {
+        "N": 3,
+        "OriginalValues": [
+          1850.0632081097197,
+          1843.1575916815743,
+          1843.2189177101968
+        ],
+        "Mean": 1845.4799058338303,
+        "StandardError": 2.2917195170567353,
+        "StandardDeviation": 3.9693746402394754,
+        "ConfidenceInterval": {
+          "N": 3,
+          "Mean": 1845.4799058338303,
+          "StandardError": 2.2917195170567353,
+          "Level": 12,
+          "Margin": 72.41616980033024,
+          "Lower": 1773.0637360335002,
+          "Upper": 1917.8960756341605
+        }
+      },
+      "allocated_bytes": 1048
+    },
+    {
+      "operation": "Deserialize",
+      "scenario": "Int32[]",
+      "method": "CborFastPath",
+      "job": "JsonDeserializeBenchmark\u003CInt32[], JsonBenchmarkWitness\u003E.\u0027PolyType fast CBOR\u0027: Job-RELKCN(IterationCount=3, IterationTime=100ms, LaunchCount=1, WarmupCount=3)",
+      "statistics": {
+        "N": 3,
+        "OriginalValues": [
+          1227.3630300957593,
+          1253.0591410982997,
+          1294.4560777799493
+        ],
+        "Mean": 1258.2927496580028,
+        "StandardError": 19.54407204077829,
+        "StandardDeviation": 33.85132576141435,
+        "ConfidenceInterval": {
+          "N": 3,
+          "Mean": 1258.2927496580028,
+          "StandardError": 19.54407204077829,
+          "Level": 12,
+          "Margin": 617.5741965633612,
+          "Lower": 640.7185530946416,
+          "Upper": 1875.8669462213638
+        }
+      },
+      "allocated_bytes": 1048
+    },
+    {
+      "operation": "Deserialize",
+      "scenario": "LargePoco",
+      "method": "CborReflection",
+      "job": "JsonDeserializeBenchmark\u003CLargePoco, JsonBenchmarkWitness\u003E.Deserialize_CborReflection: Job-RELKCN(IterationCount=3, IterationTime=100ms, LaunchCount=1, WarmupCount=3)",
+      "statistics": {
+        "N": 3,
+        "OriginalValues": [
+          1804.9843476676385,
+          1805.7656158892128,
+          1834.1062317784256
+        ],
+        "Mean": 1814.9520651117589,
+        "StandardError": 9.579738523386089,
+        "StandardDeviation": 16.59259384572956,
+        "ConfidenceInterval": {
+          "N": 3,
+          "Mean": 1814.9520651117589,
+          "StandardError": 9.579738523386089,
+          "Level": 12,
+          "Margin": 302.710679203557,
+          "Lower": 1512.241385908202,
+          "Upper": 2117.6627443153156
+        }
+      },
+      "allocated_bytes": 1824
+    },
+    {
+      "operation": "Deserialize",
+      "scenario": "LargePoco",
+      "method": "CborSourceGen",
+      "job": "JsonDeserializeBenchmark\u003CLargePoco, JsonBenchmarkWitness\u003E.Deserialize_CborSourceGen: Job-RELKCN(IterationCount=3, IterationTime=100ms, LaunchCount=1, WarmupCount=3)",
+      "statistics": {
+        "N": 3,
+        "OriginalValues": [
+          1799.807929877178,
+          1798.959225935447,
+          1802.409133104827
+        ],
+        "Mean": 1800.3920963058172,
+        "StandardError": 1.0378507730878461,
+        "StandardDeviation": 1.7976102696627874,
+        "ConfidenceInterval": {
+          "N": 3,
+          "Mean": 1800.3920963058172,
+          "StandardError": 1.0378507730878461,
+          "Level": 12,
+          "Margin": 32.79510308829509,
+          "Lower": 1767.5969932175221,
+          "Upper": 1833.1871993941122
+        }
+      },
+      "allocated_bytes": 1824
+    },
+    {
+      "operation": "Deserialize",
+      "scenario": "LargePoco",
+      "method": "CborFastPath",
+      "job": "JsonDeserializeBenchmark\u003CLargePoco, JsonBenchmarkWitness\u003E.\u0027PolyType fast CBOR\u0027: Job-RELKCN(IterationCount=3, IterationTime=100ms, LaunchCount=1, WarmupCount=3)",
+      "statistics": {
+        "N": 3,
+        "OriginalValues": [
+          1565.294998111307,
+          1572.8747009569379,
+          1562.1596417778896
+        ],
+        "Mean": 1566.7764469487113,
+        "StandardError": 3.1806257925137875,
+        "StandardDeviation": 5.509005472497906,
+        "ConfidenceInterval": {
+          "N": 3,
+          "Mean": 1566.7764469487113,
+          "StandardError": 3.1806257925137875,
+          "Level": 12,
+          "Margin": 100.50476759817472,
+          "Lower": 1466.2716793505365,
+          "Upper": 1667.281214546886
+        }
+      },
+      "allocated_bytes": 1760
+    },
+    {
+      "operation": "Deserialize",
+      "scenario": "LargePoco[]",
+      "method": "CborReflection",
+      "job": "JsonDeserializeBenchmark\u003CLargePoco[], JsonBenchmarkWitness\u003E.Deserialize_CborReflection: Job-RELKCN(IterationCount=3, IterationTime=100ms, LaunchCount=1, WarmupCount=3)",
+      "statistics": {
+        "N": 3,
+        "OriginalValues": [
+          7723276.785714285,
+          7551803.571428572,
+          7564976.142857143
+        ],
+        "Mean": 7613352.166666667,
+        "StandardError": 55093.694630399965,
+        "StandardDeviation": 95425.07827653737,
+        "ConfidenceInterval": {
+          "N": 3,
+          "Mean": 7613352.166666667,
+          "StandardError": 55093.694630399965,
+          "Level": 12,
+          "Margin": 1740908.6563989914,
+          "Lower": 5872443.510267676,
+          "Upper": 9354260.823065659
+        }
+      },
+      "allocated_bytes": 7535864
+    },
+    {
+      "operation": "Deserialize",
+      "scenario": "LargePoco[]",
+      "method": "CborSourceGen",
+      "job": "JsonDeserializeBenchmark\u003CLargePoco[], JsonBenchmarkWitness\u003E.Deserialize_CborSourceGen: Job-RELKCN(IterationCount=3, IterationTime=100ms, LaunchCount=1, WarmupCount=3)",
+      "statistics": {
+        "N": 3,
+        "OriginalValues": [
+          7520276.785714285,
+          7579107.142857143,
+          7518663.714285715
+        ],
+        "Mean": 7539349.214285714,
+        "StandardError": 19884.417375393266,
+        "StandardDeviation": 34440.82117308652,
+        "ConfidenceInterval": {
+          "N": 3,
+          "Mean": 7539349.214285714,
+          "StandardError": 19884.417375393266,
+          "Level": 12,
+          "Margin": 628328.7873231772,
+          "Lower": 6911020.426962537,
+          "Upper": 8167678.0016088905
+        }
+      },
+      "allocated_bytes": 7535864
+    },
+    {
+      "operation": "Deserialize",
+      "scenario": "LargePoco[]",
+      "method": "CborFastPath",
+      "job": "JsonDeserializeBenchmark\u003CLargePoco[], JsonBenchmarkWitness\u003E.\u0027PolyType fast CBOR\u0027: Job-RELKCN(IterationCount=3, IterationTime=100ms, LaunchCount=1, WarmupCount=3)",
+      "statistics": {
+        "N": 3,
+        "OriginalValues": [
+          6439947.9375,
+          6340723.9375,
+          6393296.875
+        ],
+        "Mean": 6391322.916666667,
+        "StandardError": 28660.50085411571,
+        "StandardDeviation": 49641.44364969961,
+        "ConfidenceInterval": {
+          "N": 3,
+          "Mean": 6391322.916666667,
+          "StandardError": 28660.50085411571,
+          "Level": 12,
+          "Margin": 905644.7270125384,
+          "Lower": 5485678.189654129,
+          "Upper": 7296967.643679205
+        }
+      },
+      "allocated_bytes": 7273720
+    },
+    {
+      "operation": "Deserialize",
+      "scenario": "List\u003CInt32\u003E",
+      "method": "CborReflection",
+      "job": "JsonDeserializeBenchmark\u003CList\u003CInt32\u003E, JsonBenchmarkWitness\u003E.Deserialize_CborReflection: Job-RELKCN(IterationCount=3, IterationTime=100ms, LaunchCount=1, WarmupCount=3)",
+      "statistics": {
+        "N": 3,
+        "OriginalValues": [
+          1967.634855015674,
+          1961.2632249216301,
+          1981.659815830721
+        ],
+        "Mean": 1970.185965256008,
+        "StandardError": 6.0245706007968485,
+        "StandardDeviation": 10.434862374365897,
+        "ConfidenceInterval": {
+          "N": 3,
+          "Mean": 1970.185965256008,
+          "StandardError": 6.0245706007968485,
+          "Level": 12,
+          "Margin": 190.370734443844,
+          "Lower": 1779.8152308121641,
+          "Upper": 2160.5566996998523
+        }
+      },
+      "allocated_bytes": 1080
+    },
+    {
+      "operation": "Deserialize",
+      "scenario": "List\u003CInt32\u003E",
+      "method": "CborSourceGen",
+      "job": "JsonDeserializeBenchmark\u003CList\u003CInt32\u003E, JsonBenchmarkWitness\u003E.Deserialize_CborSourceGen: Job-RELKCN(IterationCount=3, IterationTime=100ms, LaunchCount=1, WarmupCount=3)",
+      "statistics": {
+        "N": 3,
+        "OriginalValues": [
+          2468.528679337232,
+          2502.092470760234,
+          2472.263840155945
+        ],
+        "Mean": 2480.9616634178037,
+        "StandardError": 10.620281239097668,
+        "StandardDeviation": 18.394866696787712,
+        "ConfidenceInterval": {
+          "N": 3,
+          "Mean": 2480.9616634178037,
+          "StandardError": 10.620281239097668,
+          "Level": 12,
+          "Margin": 335.59084513339184,
+          "Lower": 2145.370818284412,
+          "Upper": 2816.5525085511954
+        }
+      },
+      "allocated_bytes": 1080
+    },
+    {
+      "operation": "Deserialize",
+      "scenario": "List\u003CInt32\u003E",
+      "method": "CborFastPath",
+      "job": "JsonDeserializeBenchmark\u003CList\u003CInt32\u003E, JsonBenchmarkWitness\u003E.\u0027PolyType fast CBOR\u0027: Job-RELKCN(IterationCount=3, IterationTime=100ms, LaunchCount=1, WarmupCount=3)",
+      "statistics": {
+        "N": 3,
+        "OriginalValues": [
+          1366.8022789618062,
+          1336.596921818949,
+          1354.506818421608
+        ],
+        "Mean": 1352.635339734121,
+        "StandardError": 8.76960136665621,
+        "StandardDeviation": 15.189395129174017,
+        "ConfidenceInterval": {
+          "N": 3,
+          "Mean": 1352.635339734121,
+          "StandardError": 8.76960136665621,
+          "Level": 12,
+          "Margin": 277.11111107723843,
+          "Lower": 1075.5242286568828,
+          "Upper": 1629.7464508113594
+        }
+      },
+      "allocated_bytes": 1080
+    },
+    {
+      "operation": "Deserialize",
+      "scenario": "MyPoco",
+      "method": "CborReflection",
+      "job": "JsonDeserializeBenchmark\u003CMyPoco, JsonBenchmarkWitness\u003E.Deserialize_CborReflection: Job-RELKCN(IterationCount=3, IterationTime=100ms, LaunchCount=1, WarmupCount=3)",
+      "statistics": {
+        "N": 3,
+        "OriginalValues": [
+          319.27978589899607,
+          319.62217637663525,
+          322.4023584068553
+        ],
+        "Mean": 320.4347735608289,
+        "StandardError": 0.9887450639622424,
+        "StandardDeviation": 1.712556686515543,
+        "ConfidenceInterval": {
+          "N": 3,
+          "Mean": 320.4347735608289,
+          "StandardError": 0.9887450639622424,
+          "Level": 12,
+          "Margin": 31.243409111899414,
+          "Lower": 289.19136444892945,
+          "Upper": 351.6781826727283
+        }
+      },
+      "allocated_bytes": 440
+    },
+    {
+      "operation": "Deserialize",
+      "scenario": "MyPoco",
+      "method": "CborSourceGen",
+      "job": "JsonDeserializeBenchmark\u003CMyPoco, JsonBenchmarkWitness\u003E.Deserialize_CborSourceGen: Job-RELKCN(IterationCount=3, IterationTime=100ms, LaunchCount=1, WarmupCount=3)",
+      "statistics": {
+        "N": 3,
+        "OriginalValues": [
+          304.7778847542483,
+          312.01296454532326,
+          309.69587926635535
+        ],
+        "Mean": 308.8289095219757,
+        "StandardError": 2.1330980833096307,
+        "StandardDeviation": 3.69463425782007,
+        "ConfidenceInterval": {
+          "N": 3,
+          "Mean": 308.8289095219757,
+          "StandardError": 2.1330980833096307,
+          "Level": 12,
+          "Margin": 67.40388247864497,
+          "Lower": 241.42502704333072,
+          "Upper": 376.23279200062063
+        }
+      },
+      "allocated_bytes": 440
+    },
+    {
+      "operation": "Deserialize",
+      "scenario": "MyPoco",
+      "method": "CborFastPath",
+      "job": "JsonDeserializeBenchmark\u003CMyPoco, JsonBenchmarkWitness\u003E.\u0027PolyType fast CBOR\u0027: Job-RELKCN(IterationCount=3, IterationTime=100ms, LaunchCount=1, WarmupCount=3)",
+      "statistics": {
+        "N": 3,
+        "OriginalValues": [
+          258.3041980530172,
+          264.3472488062896,
+          258.5956563348975
+        ],
+        "Mean": 260.4157010647348,
+        "StandardError": 1.9675736085860316,
+        "StandardDeviation": 3.407937457702646,
+        "ConfidenceInterval": {
+          "N": 3,
+          "Mean": 260.4157010647348,
+          "StandardError": 1.9675736085860316,
+          "Level": 12,
+          "Margin": 62.173465589282735,
+          "Lower": 198.24223547545205,
+          "Upper": 322.5891666540175
+        }
+      },
+      "allocated_bytes": 440
+    },
+    {
+      "operation": "Deserialize",
+      "scenario": "String",
+      "method": "CborReflection",
+      "job": "JsonDeserializeBenchmark\u003CString, JsonBenchmarkWitness\u003E.Deserialize_CborReflection: Job-RELKCN(IterationCount=3, IterationTime=100ms, LaunchCount=1, WarmupCount=3)",
+      "statistics": {
+        "N": 3,
+        "OriginalValues": [
+          24.25846113154851,
+          24.784859223714086,
+          24.227424249457474
+        ],
+        "Mean": 24.42358153490669,
+        "StandardError": 0.18086090266186453,
+        "StandardDeviation": 0.31326027251311855,
+        "ConfidenceInterval": {
+          "N": 3,
+          "Mean": 24.42358153490669,
+          "StandardError": 0.18086090266186453,
+          "Level": 12,
+          "Margin": 5.715033510830085,
+          "Lower": 18.708548024076602,
+          "Upper": 30.138615045736774
+        }
+      },
+      "allocated_bytes": 56
+    },
+    {
+      "operation": "Deserialize",
+      "scenario": "String",
+      "method": "CborSourceGen",
+      "job": "JsonDeserializeBenchmark\u003CString, JsonBenchmarkWitness\u003E.Deserialize_CborSourceGen: Job-RELKCN(IterationCount=3, IterationTime=100ms, LaunchCount=1, WarmupCount=3)",
+      "statistics": {
+        "N": 3,
+        "OriginalValues": [
+          24.454331513657355,
+          23.910568795491898,
+          24.52294650543946
+        ],
+        "Mean": 24.295948938196236,
+        "StandardError": 0.19370544224623426,
+        "StandardDeviation": 0.33550766767307655,
+        "ConfidenceInterval": {
+          "N": 3,
+          "Mean": 24.295948938196236,
+          "StandardError": 0.19370544224623426,
+          "Level": 12,
+          "Margin": 6.12090881652342,
+          "Lower": 18.175040121672815,
+          "Upper": 30.416857754719658
+        }
+      },
+      "allocated_bytes": 56
+    },
+    {
+      "operation": "Deserialize",
+      "scenario": "String",
+      "method": "CborFastPath",
+      "job": "JsonDeserializeBenchmark\u003CString, JsonBenchmarkWitness\u003E.\u0027PolyType fast CBOR\u0027: Job-RELKCN(IterationCount=3, IterationTime=100ms, LaunchCount=1, WarmupCount=3)",
+      "statistics": {
+        "N": 3,
+        "OriginalValues": [
+          25.222701615666484,
+          25.16513241168859,
+          24.566870472566322
+        ],
+        "Mean": 24.984901499973798,
+        "StandardError": 0.20967515209499257,
+        "StandardDeviation": 0.36316801651325903,
+        "ConfidenceInterval": {
+          "N": 3,
+          "Mean": 24.984901499973798,
+          "StandardError": 0.20967515209499257,
+          "Level": 12,
+          "Margin": 6.625536547562225,
+          "Lower": 18.359364952411575,
+          "Upper": 31.61043804753602
+        }
+      },
+      "allocated_bytes": 56
+    },
+    {
+      "operation": "Serialize",
+      "scenario": "CitmCatalog[]",
+      "method": "CborReflection",
+      "job": "JsonSerializeBenchmark\u003CCitmCatalog[], JsonBenchmarkWitness\u003E.Serialize_CborReflection: Job-RELKCN(IterationCount=3, IterationTime=100ms, LaunchCount=1, WarmupCount=3)",
+      "statistics": {
+        "N": 3,
+        "OriginalValues": [
+          3979307.28125,
+          3945653.625,
+          3951652.34375
+        ],
+        "Mean": 3958871.0833333335,
+        "StandardError": 10363.795888046661,
+        "StandardDeviation": 17950.621037370227,
+        "ConfidenceInterval": {
+          "N": 3,
+          "Mean": 3958871.0833333335,
+          "StandardError": 10363.795888046661,
+          "Level": 12,
+          "Margin": 327486.15056027006,
+          "Lower": 3631384.9327730634,
+          "Upper": 4286357.233893603
+        }
+      },
+      "allocated_bytes": 6132850
+    },
+    {
+      "operation": "Serialize",
+      "scenario": "CitmCatalog[]",
+      "method": "CborSourceGen",
+      "job": "JsonSerializeBenchmark\u003CCitmCatalog[], JsonBenchmarkWitness\u003E.Serialize_CborSourceGen: Job-RELKCN(IterationCount=3, IterationTime=100ms, LaunchCount=1, WarmupCount=3)",
+      "statistics": {
+        "N": 3,
+        "OriginalValues": [
+          3989777.34375,
+          4190151.0625,
+          3997501.3125
+        ],
+        "Mean": 4059143.2395833335,
+        "StandardError": 65541.84966451146,
+        "StandardDeviation": 113521.81364097502,
+        "ConfidenceInterval": {
+          "N": 3,
+          "Mean": 4059143.2395833335,
+          "StandardError": 65541.84966451146,
+          "Level": 12,
+          "Margin": 2071060.4762089993,
+          "Lower": 1988082.7633743342,
+          "Upper": 6130203.715792333
+        }
+      },
+      "allocated_bytes": 6132849
+    },
+    {
+      "operation": "Serialize",
+      "scenario": "CitmCatalog[]",
+      "method": "CborFastPath",
+      "job": "JsonSerializeBenchmark\u003CCitmCatalog[], JsonBenchmarkWitness\u003E.\u0027PolyType fast CBOR\u0027: Job-RELKCN(IterationCount=3, IterationTime=100ms, LaunchCount=1, WarmupCount=3)",
+      "statistics": {
+        "N": 3,
+        "OriginalValues": [
+          3559562.5,
+          3561376.3125,
+          3570049.46875
+        ],
+        "Mean": 3563662.7604166665,
+        "StandardError": 3235.996057248893,
+        "StandardDeviation": 5604.909584247648,
+        "ConfidenceInterval": {
+          "N": 3,
+          "Mean": 3563662.7604166665,
+          "StandardError": 3235.996057248893,
+          "Level": 12,
+          "Margin": 102254.41560837114,
+          "Lower": 3461408.3448082954,
+          "Upper": 3665917.1760250377
+        }
+      },
+      "allocated_bytes": 5907619
+    },
+    {
+      "operation": "Serialize",
+      "scenario": "Dictionary\u003CString, Int32\u003E",
+      "method": "CborReflection",
+      "job": "JsonSerializeBenchmark\u003CDictionary\u003CString, Int32\u003E, JsonBenchmarkWitness\u003E.Serialize_CborReflection: Job-RELKCN(IterationCount=3, IterationTime=100ms, LaunchCount=1, WarmupCount=3)",
+      "statistics": {
+        "N": 3,
+        "OriginalValues": [
+          957.6161957179604,
+          958.8774965955515,
+          955.9955269329702
+        ],
+        "Mean": 957.4964064154941,
+        "StandardError": 0.8341061866351027,
+        "StandardDeviation": 1.4447142941595263,
+        "ConfidenceInterval": {
+          "N": 3,
+          "Mean": 957.4964064154941,
+          "StandardError": 0.8341061866351027,
+          "Level": 12,
+          "Margin": 26.356966807373126,
+          "Lower": 931.1394396081209,
+          "Upper": 983.8533732228673
+        }
+      },
+      "allocated_bytes": 560
+    },
+    {
+      "operation": "Serialize",
+      "scenario": "Dictionary\u003CString, Int32\u003E",
+      "method": "CborSourceGen",
+      "job": "JsonSerializeBenchmark\u003CDictionary\u003CString, Int32\u003E, JsonBenchmarkWitness\u003E.Serialize_CborSourceGen: Job-RELKCN(IterationCount=3, IterationTime=100ms, LaunchCount=1, WarmupCount=3)",
+      "statistics": {
+        "N": 3,
+        "OriginalValues": [
+          959.36293595911,
+          964.5978934906794,
+          944.087934079976
+        ],
+        "Mean": 956.0162545099219,
+        "StandardError": 6.15263673284149,
+        "StandardDeviation": 10.65667942179604,
+        "ConfidenceInterval": {
+          "N": 3,
+          "Mean": 956.0162545099219,
+          "StandardError": 6.15263673284149,
+          "Level": 12,
+          "Margin": 194.4175031233406,
+          "Lower": 761.5987513865813,
+          "Upper": 1150.4337576332625
+        }
+      },
+      "allocated_bytes": 560
+    },
+    {
+      "operation": "Serialize",
+      "scenario": "Dictionary\u003CString, Int32\u003E",
+      "method": "CborFastPath",
+      "job": "JsonSerializeBenchmark\u003CDictionary\u003CString, Int32\u003E, JsonBenchmarkWitness\u003E.\u0027PolyType fast CBOR\u0027: Job-RELKCN(IterationCount=3, IterationTime=100ms, LaunchCount=1, WarmupCount=3)",
+      "statistics": {
+        "N": 3,
+        "OriginalValues": [
+          747.4183367334693,
+          745.4513830553223,
+          743.0490969638786
+        ],
+        "Mean": 745.30627225089,
+        "StandardError": 1.2633760195359636,
+        "StandardDeviation": 2.188231454900419,
+        "ConfidenceInterval": {
+          "N": 3,
+          "Mean": 745.30627225089,
+          "StandardError": 1.2633760195359636,
+          "Level": 12,
+          "Margin": 39.921487630336706,
+          "Lower": 705.3847846205532,
+          "Upper": 785.2277598812267
+        }
+      },
+      "allocated_bytes": 504
+    },
+    {
+      "operation": "Serialize",
+      "scenario": "Int32",
+      "method": "CborReflection",
+      "job": "JsonSerializeBenchmark\u003CInt32, JsonBenchmarkWitness\u003E.Serialize_CborReflection: Job-RELKCN(IterationCount=3, IterationTime=100ms, LaunchCount=1, WarmupCount=3)",
+      "statistics": {
+        "N": 3,
+        "OriginalValues": [
+          12.788941143620935,
+          12.660696447327835,
+          12.677612313793166
+        ],
+        "Mean": 12.709083301580643,
+        "StandardError": 0.040226412699730596,
+        "StandardDeviation": 0.06967419060216731,
+        "ConfidenceInterval": {
+          "N": 3,
+          "Mean": 12.709083301580643,
+          "StandardError": 0.040226412699730596,
+          "Level": 12,
+          "Margin": 1.2711166051695035,
+          "Lower": 11.43796669641114,
+          "Upper": 13.980199906750146
+        }
+      },
+      "allocated_bytes": 32
+    },
+    {
+      "operation": "Serialize",
+      "scenario": "Int32",
+      "method": "CborSourceGen",
+      "job": "JsonSerializeBenchmark\u003CInt32, JsonBenchmarkWitness\u003E.Serialize_CborSourceGen: Job-RELKCN(IterationCount=3, IterationTime=100ms, LaunchCount=1, WarmupCount=3)",
+      "statistics": {
+        "N": 3,
+        "OriginalValues": [
+          12.59964592399362,
+          12.528029806698243,
+          12.516232824633953
+        ],
+        "Mean": 12.547969518441938,
+        "StandardError": 0.02606165999134039,
+        "StandardDeviation": 0.04514011923458662,
+        "ConfidenceInterval": {
+          "N": 3,
+          "Mean": 12.547969518441938,
+          "StandardError": 0.02606165999134039,
+          "Level": 12,
+          "Margin": 0.8235238130865279,
+          "Lower": 11.72444570535541,
+          "Upper": 13.371493331528466
+        }
+      },
+      "allocated_bytes": 32
+    },
+    {
+      "operation": "Serialize",
+      "scenario": "Int32",
+      "method": "CborFastPath",
+      "job": "JsonSerializeBenchmark\u003CInt32, JsonBenchmarkWitness\u003E.\u0027PolyType fast CBOR\u0027: Job-RELKCN(IterationCount=3, IterationTime=100ms, LaunchCount=1, WarmupCount=3)",
+      "statistics": {
+        "N": 3,
+        "OriginalValues": [
+          14.539486613402227,
+          14.54776488753327,
+          14.412379442470268
+        ],
+        "Mean": 14.499876981135253,
+        "StandardError": 0.04381398905209149,
+        "StandardDeviation": 0.075888055120489,
+        "ConfidenceInterval": {
+          "N": 3,
+          "Mean": 14.499876981135253,
+          "StandardError": 0.04381398905209149,
+          "Level": 12,
+          "Margin": 1.3844806256661637,
+          "Lower": 13.11539635546909,
+          "Upper": 15.884357606801418
+        }
+      },
+      "allocated_bytes": 32
+    },
+    {
+      "operation": "Serialize",
+      "scenario": "Int32[]",
+      "method": "CborReflection",
+      "job": "JsonSerializeBenchmark\u003CInt32[], JsonBenchmarkWitness\u003E.Serialize_CborReflection: Job-RELKCN(IterationCount=3, IterationTime=100ms, LaunchCount=1, WarmupCount=3)",
+      "statistics": {
+        "N": 3,
+        "OriginalValues": [
+          1112.8192801885116,
+          1127.3137782322603,
+          1198.959630090699
+        ],
+        "Mean": 1146.3642295038235,
+        "StandardError": 26.628491887171492,
+        "StandardDeviation": 46.12190087751668,
+        "ConfidenceInterval": {
+          "N": 3,
+          "Mean": 1146.3642295038235,
+          "StandardError": 26.628491887171492,
+          "Level": 12,
+          "Margin": 841.435165026082,
+          "Lower": 304.92906447774146,
+          "Upper": 1987.7993945299054
+        }
+      },
+      "allocated_bytes": 552
+    },
+    {
+      "operation": "Serialize",
+      "scenario": "Int32[]",
+      "method": "CborSourceGen",
+      "job": "JsonSerializeBenchmark\u003CInt32[], JsonBenchmarkWitness\u003E.Serialize_CborSourceGen: Job-RELKCN(IterationCount=3, IterationTime=100ms, LaunchCount=1, WarmupCount=3)",
+      "statistics": {
+        "N": 3,
+        "OriginalValues": [
+          1108.3549352973569,
+          1124.835088564611,
+          1187.4942639500734
+        ],
+        "Mean": 1140.2280959373472,
+        "StandardError": 24.107169347751473,
+        "StandardDeviation": 41.75484213697262,
+        "ConfidenceInterval": {
+          "N": 3,
+          "Mean": 1140.2280959373472,
+          "StandardError": 24.107169347751473,
+          "Level": 12,
+          "Margin": 761.7637568205378,
+          "Lower": 378.46433911680947,
+          "Upper": 1901.991852757885
+        }
+      },
+      "allocated_bytes": 552
+    },
+    {
+      "operation": "Serialize",
+      "scenario": "Int32[]",
+      "method": "CborFastPath",
+      "job": "JsonSerializeBenchmark\u003CInt32[], JsonBenchmarkWitness\u003E.\u0027PolyType fast CBOR\u0027: Job-RELKCN(IterationCount=3, IterationTime=100ms, LaunchCount=1, WarmupCount=3)",
+      "statistics": {
+        "N": 3,
+        "OriginalValues": [
+          1008.3665122255101,
+          982.7774587291699,
+          988.0519000155739
+        ],
+        "Mean": 993.065290323418,
+        "StandardError": 7.800651179949196,
+        "StandardDeviation": 13.51112417579412,
+        "ConfidenceInterval": {
+          "N": 3,
+          "Mean": 993.065290323418,
+          "StandardError": 7.800651179949196,
+          "Level": 12,
+          "Margin": 246.4932013695298,
+          "Lower": 746.5720889538882,
+          "Upper": 1239.5584916929479
+        }
+      },
+      "allocated_bytes": 520
+    },
+    {
+      "operation": "Serialize",
+      "scenario": "LargePoco",
+      "method": "CborReflection",
+      "job": "JsonSerializeBenchmark\u003CLargePoco, JsonBenchmarkWitness\u003E.Serialize_CborReflection: Job-RELKCN(IterationCount=3, IterationTime=100ms, LaunchCount=1, WarmupCount=3)",
+      "statistics": {
+        "N": 3,
+        "OriginalValues": [
+          892.3390135174001,
+          891.5941724187518,
+          901.0397972389991
+        ],
+        "Mean": 894.990994391717,
+        "StandardError": 3.0320350140637107,
+        "StandardDeviation": 5.251638694686162,
+        "ConfidenceInterval": {
+          "N": 3,
+          "Mean": 894.990994391717,
+          "StandardError": 3.0320350140637107,
+          "Level": 12,
+          "Margin": 95.80943949937509,
+          "Lower": 799.1815548923419,
+          "Upper": 990.8004338910921
+        }
+      },
+      "allocated_bytes": 816
+    },
+    {
+      "operation": "Serialize",
+      "scenario": "LargePoco",
+      "method": "CborSourceGen",
+      "job": "JsonSerializeBenchmark\u003CLargePoco, JsonBenchmarkWitness\u003E.Serialize_CborSourceGen: Job-RELKCN(IterationCount=3, IterationTime=100ms, LaunchCount=1, WarmupCount=3)",
+      "statistics": {
+        "N": 3,
+        "OriginalValues": [
+          865.1209468335177,
+          872.8661072317478,
+          869.4348122925885
+        ],
+        "Mean": 869.1406221192847,
+        "StandardError": 2.24066867193178,
+        "StandardDeviation": 3.880951982713723,
+        "ConfidenceInterval": {
+          "N": 3,
+          "Mean": 869.1406221192847,
+          "StandardError": 2.24066867193178,
+          "Level": 12,
+          "Margin": 70.80301136558117,
+          "Lower": 798.3376107537035,
+          "Upper": 939.9436334848658
+        }
+      },
+      "allocated_bytes": 816
+    },
+    {
+      "operation": "Serialize",
+      "scenario": "LargePoco",
+      "method": "CborFastPath",
+      "job": "JsonSerializeBenchmark\u003CLargePoco, JsonBenchmarkWitness\u003E.\u0027PolyType fast CBOR\u0027: Job-RELKCN(IterationCount=3, IterationTime=100ms, LaunchCount=1, WarmupCount=3)",
+      "statistics": {
+        "N": 3,
+        "OriginalValues": [
+          727.025360438293,
+          721.1394031141868,
+          745.8897995963091
+        ],
+        "Mean": 731.3515210495963,
+        "StandardError": 7.465080502616985,
+        "StandardDeviation": 12.929898713124429,
+        "ConfidenceInterval": {
+          "N": 3,
+          "Mean": 731.3515210495963,
+          "StandardError": 7.465080502616985,
+          "Level": 12,
+          "Margin": 235.88948526516518,
+          "Lower": 495.4620357844311,
+          "Upper": 967.2410063147614
+        }
+      },
+      "allocated_bytes": 536
+    },
+    {
+      "operation": "Serialize",
+      "scenario": "LargePoco[]",
+      "method": "CborReflection",
+      "job": "JsonSerializeBenchmark\u003CLargePoco[], JsonBenchmarkWitness\u003E.Serialize_CborReflection: Job-RELKCN(IterationCount=3, IterationTime=100ms, LaunchCount=1, WarmupCount=3)",
+      "statistics": {
+        "N": 3,
+        "OriginalValues": [
+          4225622.40625,
+          4172242.1875,
+          4546731.78125
+        ],
+        "Mean": 4314865.458333333,
+        "StandardError": 116952.77638947757,
+        "StandardDeviation": 202568.15079281694,
+        "ConfidenceInterval": {
+          "N": 3,
+          "Mean": 4314865.458333333,
+          "StandardError": 116952.77638947757,
+          "Level": 12,
+          "Margin": 3695597.1490427335,
+          "Lower": 619268.3092905995,
+          "Upper": 8010462.607376067
+        }
+      },
+      "allocated_bytes": 11639267
+    },
+    {
+      "operation": "Serialize",
+      "scenario": "LargePoco[]",
+      "method": "CborSourceGen",
+      "job": "JsonSerializeBenchmark\u003CLargePoco[], JsonBenchmarkWitness\u003E.Serialize_CborSourceGen: Job-RELKCN(IterationCount=3, IterationTime=100ms, LaunchCount=1, WarmupCount=3)",
+      "statistics": {
+        "N": 3,
+        "OriginalValues": [
+          4305989.5625,
+          4286885.40625,
+          4209160.15625
+        ],
+        "Mean": 4267345.041666667,
+        "StandardError": 29610.543531649197,
+        "StandardDeviation": 51286.965836546384,
+        "ConfidenceInterval": {
+          "N": 3,
+          "Mean": 4267345.041666667,
+          "StandardError": 29610.543531649197,
+          "Level": 12,
+          "Margin": 935665.1773083858,
+          "Lower": 3331679.8643582813,
+          "Upper": 5203010.218975053
+        }
+      },
+      "allocated_bytes": 11639105
+    },
+    {
+      "operation": "Serialize",
+      "scenario": "LargePoco[]",
+      "method": "CborFastPath",
+      "job": "JsonSerializeBenchmark\u003CLargePoco[], JsonBenchmarkWitness\u003E.\u0027PolyType fast CBOR\u0027: Job-RELKCN(IterationCount=3, IterationTime=100ms, LaunchCount=1, WarmupCount=3)",
+      "statistics": {
+        "N": 3,
+        "OriginalValues": [
+          3482942.6875,
+          3520776.0625,
+          3526559.90625
+        ],
+        "Mean": 3510092.8854166665,
+        "StandardError": 13677.391897053227,
+        "StandardDeviation": 23689.93768072706,
+        "ConfidenceInterval": {
+          "N": 3,
+          "Mean": 3510092.8854166665,
+          "StandardError": 13677.391897053227,
+          "Level": 12,
+          "Margin": 432192.65126943844,
+          "Lower": 3077900.2341472283,
+          "Upper": 3942285.5366861047
+        }
+      },
+      "allocated_bytes": 10492364
+    },
+    {
+      "operation": "Serialize",
+      "scenario": "List\u003CInt32\u003E",
+      "method": "CborReflection",
+      "job": "JsonSerializeBenchmark\u003CList\u003CInt32\u003E, JsonBenchmarkWitness\u003E.Serialize_CborReflection: Job-RELKCN(IterationCount=3, IterationTime=100ms, LaunchCount=1, WarmupCount=3)",
+      "statistics": {
+        "N": 3,
+        "OriginalValues": [
+          1058.9607091871012,
+          1061.0601381424253,
+          1063.3200894356735
+        ],
+        "Mean": 1061.1136455884,
+        "StandardError": 1.2587290313369774,
+        "StandardDeviation": 2.1801826352376024,
+        "ConfidenceInterval": {
+          "N": 3,
+          "Mean": 1061.1136455884,
+          "StandardError": 1.2587290313369774,
+          "Level": 12,
+          "Margin": 39.774647197215074,
+          "Lower": 1021.338998391185,
+          "Upper": 1100.888292785615
+        }
+      },
+      "allocated_bytes": 560
+    },
+    {
+      "operation": "Serialize",
+      "scenario": "List\u003CInt32\u003E",
+      "method": "CborSourceGen",
+      "job": "JsonSerializeBenchmark\u003CList\u003CInt32\u003E, JsonBenchmarkWitness\u003E.Serialize_CborSourceGen: Job-RELKCN(IterationCount=3, IterationTime=100ms, LaunchCount=1, WarmupCount=3)",
+      "statistics": {
+        "N": 3,
+        "OriginalValues": [
+          1059.136593681179,
+          1051.988925122819,
+          1068.6819731492462
+        ],
+        "Mean": 1059.9358306510812,
+        "StandardError": 4.835409252024625,
+        "StandardDeviation": 8.375174499895271,
+        "ConfidenceInterval": {
+          "N": 3,
+          "Mean": 1059.9358306510812,
+          "StandardError": 4.835409252024625,
+          "Level": 12,
+          "Margin": 152.79436023585353,
+          "Lower": 907.1414704152277,
+          "Upper": 1212.7301908869347
+        }
+      },
+      "allocated_bytes": 560
+    },
+    {
+      "operation": "Serialize",
+      "scenario": "List\u003CInt32\u003E",
+      "method": "CborFastPath",
+      "job": "JsonSerializeBenchmark\u003CList\u003CInt32\u003E, JsonBenchmarkWitness\u003E.\u0027PolyType fast CBOR\u0027: Job-RELKCN(IterationCount=3, IterationTime=100ms, LaunchCount=1, WarmupCount=3)",
+      "statistics": {
+        "N": 3,
+        "OriginalValues": [
+          487.7433197373657,
+          491.66542479108637,
+          491.68138181456425
+        ],
+        "Mean": 490.3633754476721,
+        "StandardError": 1.3100359537663386,
+        "StandardDeviation": 2.269048831665251,
+        "ConfidenceInterval": {
+          "N": 3,
+          "Mean": 490.3633754476721,
+          "StandardError": 1.3100359537663386,
+          "Level": 12,
+          "Margin": 41.39589743264911,
+          "Lower": 448.967478015023,
+          "Upper": 531.7592728803212
+        }
+      },
+      "allocated_bytes": 520
+    },
+    {
+      "operation": "Serialize",
+      "scenario": "MyPoco",
+      "method": "CborReflection",
+      "job": "JsonSerializeBenchmark\u003CMyPoco, JsonBenchmarkWitness\u003E.Serialize_CborReflection: Job-RELKCN(IterationCount=3, IterationTime=100ms, LaunchCount=1, WarmupCount=3)",
+      "statistics": {
+        "N": 3,
+        "OriginalValues": [
+          171.5382731072093,
+          164.5640083076374,
+          161.45700606508498
+        ],
+        "Mean": 165.8530958266439,
+        "StandardError": 2.9807323634413105,
+        "StandardDeviation": 5.16277989724521,
+        "ConfidenceInterval": {
+          "N": 3,
+          "Mean": 165.8530958266439,
+          "StandardError": 2.9807323634413105,
+          "Level": 12,
+          "Margin": 94.18832424900181,
+          "Lower": 71.6647715776421,
+          "Upper": 260.0414200756457
+        }
+      },
+      "allocated_bytes": 176
+    },
+    {
+      "operation": "Serialize",
+      "scenario": "MyPoco",
+      "method": "CborSourceGen",
+      "job": "JsonSerializeBenchmark\u003CMyPoco, JsonBenchmarkWitness\u003E.Serialize_CborSourceGen: Job-RELKCN(IterationCount=3, IterationTime=100ms, LaunchCount=1, WarmupCount=3)",
+      "statistics": {
+        "N": 3,
+        "OriginalValues": [
+          161.4443540627453,
+          163.8875607702631,
+          161.23189552578938
+        ],
+        "Mean": 162.18793678626594,
+        "StandardError": 0.8520222850597203,
+        "StandardDeviation": 1.4757458869043687,
+        "ConfidenceInterval": {
+          "N": 3,
+          "Mean": 162.18793678626594,
+          "StandardError": 0.8520222850597203,
+          "Level": 12,
+          "Margin": 26.92309857699859,
+          "Lower": 135.26483820926734,
+          "Upper": 189.11103536326453
+        }
+      },
+      "allocated_bytes": 176
+    },
+    {
+      "operation": "Serialize",
+      "scenario": "MyPoco",
+      "method": "CborFastPath",
+      "job": "JsonSerializeBenchmark\u003CMyPoco, JsonBenchmarkWitness\u003E.\u0027PolyType fast CBOR\u0027: Job-RELKCN(IterationCount=3, IterationTime=100ms, LaunchCount=1, WarmupCount=3)",
+      "statistics": {
+        "N": 3,
+        "OriginalValues": [
+          133.42707325028408,
+          131.60790397079248,
+          131.769233197256
+        ],
+        "Mean": 132.26807013944418,
+        "StandardError": 0.5813699160976729,
+        "StandardDeviation": 1.0069622326732246,
+        "ConfidenceInterval": {
+          "N": 3,
+          "Mean": 132.26807013944418,
+          "StandardError": 0.5813699160976729,
+          "Level": 12,
+          "Margin": 18.370739633531933,
+          "Lower": 113.89733050591224,
+          "Upper": 150.63880977297612
+        }
+      },
+      "allocated_bytes": 80
+    },
+    {
+      "operation": "Serialize",
+      "scenario": "String",
+      "method": "CborReflection",
+      "job": "JsonSerializeBenchmark\u003CString, JsonBenchmarkWitness\u003E.Serialize_CborReflection: Job-RELKCN(IterationCount=3, IterationTime=100ms, LaunchCount=1, WarmupCount=3)",
+      "statistics": {
+        "N": 3,
+        "OriginalValues": [
+          18.578354126911645,
+          19.04605049278588,
+          19.702283954444145
+        ],
+        "Mean": 19.108896191380556,
+        "StandardError": 0.3259686849367581,
+        "StandardDeviation": 0.5645943239868768,
+        "ConfidenceInterval": {
+          "N": 3,
+          "Mean": 19.108896191380556,
+          "StandardError": 0.3259686849367581,
+          "Level": 12,
+          "Margin": 10.300302223845938,
+          "Lower": 8.808593967534618,
+          "Upper": 29.40919841522649
+        }
+      },
+      "allocated_bytes": 48
+    },
+    {
+      "operation": "Serialize",
+      "scenario": "String",
+      "method": "CborSourceGen",
+      "job": "JsonSerializeBenchmark\u003CString, JsonBenchmarkWitness\u003E.Serialize_CborSourceGen: Job-RELKCN(IterationCount=3, IterationTime=100ms, LaunchCount=1, WarmupCount=3)",
+      "statistics": {
+        "N": 3,
+        "OriginalValues": [
+          19.35153930239716,
+          19.08027973668646,
+          19.00943746378911
+        ],
+        "Mean": 19.147085500957576,
+        "StandardError": 0.10425237743034665,
+        "StandardDeviation": 0.1805704145192073,
+        "ConfidenceInterval": {
+          "N": 3,
+          "Mean": 19.147085500957576,
+          "StandardError": 0.10425237743034665,
+          "Level": 12,
+          "Margin": 3.2942765508145726,
+          "Lower": 15.852808950143004,
+          "Upper": 22.44136205177215
+        }
+      },
+      "allocated_bytes": 48
+    },
+    {
+      "operation": "Serialize",
+      "scenario": "String",
+      "method": "CborFastPath",
+      "job": "JsonSerializeBenchmark\u003CString, JsonBenchmarkWitness\u003E.\u0027PolyType fast CBOR\u0027: Job-RELKCN(IterationCount=3, IterationTime=100ms, LaunchCount=1, WarmupCount=3)",
+      "statistics": {
+        "N": 3,
+        "OriginalValues": [
+          22.567497701285678,
+          23.41629155707059,
+          22.72113751918265
+        ],
+        "Mean": 22.90164225917964,
+        "StandardError": 0.26111888944539535,
+        "StandardDeviation": 0.45227118333538535,
+        "ConfidenceInterval": {
+          "N": 3,
+          "Mean": 22.90164225917964,
+          "StandardError": 0.26111888944539535,
+          "Level": 12,
+          "Margin": 8.251110005135624,
+          "Lower": 14.650532254044014,
+          "Upper": 31.15275226431526
+        }
+      },
+      "allocated_bytes": 48
+    }
+  ]
+}

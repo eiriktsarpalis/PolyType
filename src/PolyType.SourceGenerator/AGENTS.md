@@ -12,7 +12,7 @@ This project depends on **`PolyType.Roslyn`**, a general-purpose (but opinionate
 
 Because it is general-purpose, the `TypeDataModel`s it produces are **not** incremental-safe — they may hold non-equatable or non-serializable data, including live Roslyn symbols. This project's job is to consume that model and project it into its own incremental-safe `Model/` types (described under Project Layout & Pipeline below).
 
-The Roslyn sources are linked into this project, including internal extension-property polyfills for older Roslyn references. These polyfills are implementation details and are not emitted into consumer source.
+The Roslyn sources are linked into this project through `PolyType.Roslyn/build/PolyType.Roslyn.targets`, the same import shipped by the source-only NuGet package. Local builds set its source root explicitly rather than restoring a package produced by this solution. `PolyTypeRoslynPublic=true` preserves the existing public model/test contracts; external package consumers get internal declarations by default. The sources require C# 14 and include internal extension-property polyfills for older Roslyn references. These polyfills are implementation details and are not emitted into consumer source.
 
 > **PolyType.Roslyn models ≠ PolyType.SourceGenerator models.** They are distinct hierarchies with different design goals. Never feed a raw PolyType.Roslyn model (or a Roslyn symbol) into the incremental pipeline.
 
@@ -36,6 +36,7 @@ Everything that flows through the incremental pipeline (the `Model/` types) **MU
 - **`Model/`** — the incremental-safe (record-based) model types.
 - **`SourceFormatter/`** — emits the C# source, split by shape kind (`SourceFormatter.Object.cs`, `SourceFormatter.Enumerable.cs`, `SourceFormatter.Dictionary.cs`, etc.).
 - **`Analyzers/`** — companion analyzers shipped alongside the generator.
+- **`PolyType.Roslyn/Helpers/TypeIdentifierHelpers.cs`** — shared, source-linked type identifiers, including generic arguments, flattened tuples, array ranks, namespace qualification, and keyword escaping. Both generators consume this helper from `PolyType.Roslyn`; PolyType.FastPathJson does not link built-in generator code.
 
 Flow: `PolyTypeGenerator.cs` → `Parser` (Roslyn symbols → PolyType.Roslyn `TypeDataModel`s) → `Parser.ModelMapper` (PolyType.Roslyn models → incremental-safe `Model/` types) → `SourceFormatter` (incremental model → C# source).
 
@@ -43,6 +44,10 @@ Custom generation triggers are registered with assembly-level `PolyType.Abstract
 Discovery reads registrations from the current assembly and its references before scanning custom annotations.
 Only registered names (including aliases) reach semantic matching; with no registrations, custom syntax traversal is skipped.
 Do not reintroduce a cache or semantic lookup for every unrelated attribute class.
+
+`Parser.PropertySkipPolicies.cs` resolves and validates property-shape skip configuration. `Parser.ModelMapper.cs` resolves `DataMember.EmitDefaultValue` alongside the other data-member settings, only when no `PropertyShapeAttribute` is present. Open generic policies reuse the derived-type resolver to infer type arguments from their `IPropertySkipPolicy<TProperty>` implementation. Property and associated constructor-parameter models carry the same normalized, closed policy description. Unconfigured properties and `Never` emit no policy; invalid configuration reports `PT0035`. `PropertySkipCondition` is source-linked from the core project so its values stay aligned.
+
+Built-in policies emit direct references to their respective `PolyType.SourceGenModel` singleton classes. Do not route generated code through an enum-based factory or a shared initializer that roots other policy implementations.
 
 ## Separation of Concerns: Parser vs Formatter
 

@@ -94,6 +94,15 @@ public static class TestTypes
         yield return TestCase.Create(new Uri("https://github.com"), p);
         yield return TestCase.Create(new Version("1.0.0.0"), p);
         yield return TestCase.Create(BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance, p);
+        yield return TestCase.Create(new PropertySkipPoco { WhenWritingDefault = 42 }, p,
+            additionalValues: [new() { WhenWritingDefault = 42, WhenWritingNull = "value", OptionalDefault = 0, Custom = "value", NonNullableCustom = "value" }]);
+        yield return TestCase.Create(new PropertySkipRecord { Field = 1 }, p, additionalValues: [new(43) { Initializer = 44, Field = 45 }]);
+        yield return TestCase.Create(new PropertySkipRequired(), p);
+        yield return TestCase.Create(new PropertySkipRequiredMember { Value = 42 }, p);
+        yield return TestCase.Create(new PropertySkipGenericRecord(), p);
+        yield return TestCase.Create(new PropertySkipOverrideContract(), p);
+        yield return TestCase.Create(new PropertySkipContract { Mapped = 1, Renamed = 2 }, p,
+            additionalValues: [new() { Mapped = 42, Renamed = 43, ExplicitNever = 44, Custom = 45, EmitsDefault = 46 }]);
 
         yield return TestCase.Create<ClosedAnimal>(
             new ClosedZebra { Name = "zebra", Stripes = 42 },
@@ -124,6 +133,8 @@ public static class TestTypes
         yield return TestCase.Create<ClosedEmptyUnionHierarchy>(null, isUnion: true);
 
         yield return TestCase.Create(new CSharpScalarUnion(42), additionalValues: [new(true), new("text"), default], isUnion: true);
+        yield return TestCase.Create<CSharpScalarUnion?, Witness>(new CSharpScalarUnion((string?)null), p,
+            additionalValues: [new CSharpScalarUnion(42), new CSharpScalarUnion("text"), default(CSharpScalarUnion), null]);
         yield return TestCase.Create(new CSharpValueUnion(42), additionalValues: [new(new DateTimeOffset(2024, 1, 1, 0, 0, 0, TimeSpan.Zero))], isUnion: true);
         yield return TestCase.Create(new CSharpNumericUnion("text"), additionalValues: [default], isUnion: true);
         yield return TestCase.Create(new CSharpAmbiguousNumericUnion(42), additionalValues: [new(false), new(43L), new(3.14)], isUnion: true);
@@ -142,6 +153,8 @@ public static class TestTypes
         yield return TestCase.Create(new CSharpMutableUnion(42), additionalValues: [new(true)], isUnion: true);
         yield return TestCase.Create(new CSharpInterfaceOnlyUnion(42));
         yield return TestCase.Create(default(CSharpStructUnion), additionalValues: [new(42), new("text"), new(""), new((string?)null)], isUnion: true);
+        yield return TestCase.Create<CSharpStructUnion?, Witness>(new CSharpStructUnion((string?)null), p,
+            additionalValues: [new CSharpStructUnion(42), new CSharpStructUnion("text"), default(CSharpStructUnion), null]);
         yield return TestCase.Create(default(CSharpValueStorageUnion), additionalValues: [new(42), new(false), new(true)], isUnion: true);
         yield return TestCase.Create(new CSharpTryGetValueUnion<int>(42), p, additionalValues: [new(true)], isUnion: true);
         yield return TestCase.Create(new CSharpTryGetValueUnion<string>("text"), p, additionalValues: [new(true), new((string?)null)], isUnion: true);
@@ -3745,6 +3758,13 @@ public delegate Task<int> LargeAsyncDelegate(
     int p51, int p52, int p53, int p54, int p55, int p56, int p57, int p58, int p59, int p60,
     int p61, int p62, int p63, int p64, int p65, int p66, int p67, int p68, int p69, int p70);
 
+[GenerateShapeFor<PropertySkipPoco>]
+[GenerateShapeFor<PropertySkipRecord>]
+[GenerateShapeFor<PropertySkipRequired>]
+[GenerateShapeFor<PropertySkipRequiredMember>]
+[GenerateShapeFor<PropertySkipGenericRecord>]
+[GenerateShapeFor<PropertySkipOverrideContract>]
+[GenerateShapeFor<PropertySkipContract>]
 [GenerateShapeFor<ClosedGenericRoot<List<int>, string[]>>]
 [GenerateShapeFor<CSharpGenericUnion<int, string>>]
 [GenerateShapeFor<CSharpGenericUnion<int, bool>>]
@@ -3756,6 +3776,8 @@ public delegate Task<int> LargeAsyncDelegate(
 [GenerateShapeFor<CSharpTryGetValueUnion<int>>]
 [GenerateShapeFor<CSharpTryGetValueUnion<string>>]
 [GenerateShapeFor<CSharpRecursiveUnion?>]
+[GenerateShapeFor<CSharpScalarUnion?>]
+[GenerateShapeFor<CSharpStructUnion?>]
 [GenerateShapeFor<CSharpRecursivePayload?>]
 [GenerateShapeFor<PocoWithGenericProperty<string>>]
 [GenerateShapeFor<NotNullGenericRecord<CSharpMutableUnion>>]

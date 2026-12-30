@@ -10,7 +10,7 @@ namespace PolyType.SourceGenerator;
 
 internal sealed partial class SourceFormatter(TypeShapeProviderModel provider)
 {
-    public static string[] ReservedIdentifiers { get; } = [ProviderSingletonProperty, GetShapeMethodName, SourceGeneratorVersionProperty];
+    public static string[] ReservedIdentifiers { get; } = [ProviderSingletonProperty, GetShapeMethodName, SourceGeneratorVersionProperty, IsLegacyShapeContextualMethod];
 
     private const string InstanceBindingFlagsConstMember = "__BindingFlags_Instance_All";
     private const string AllBindingFlagsConstMember = "__BindingFlags_All";
@@ -18,6 +18,7 @@ internal sealed partial class SourceFormatter(TypeShapeProviderModel provider)
     private const string ProviderSingletonProperty = "Default";
     private const string GetShapeMethodName = "GetTypeShape";
     private const string SourceGeneratorVersionProperty = "SourceGeneratorVersion";
+    private const string IsLegacyShapeContextualMethod = "IsLegacyShapeContextual";
 
     private static string FormatArgumentStateTypeName(ArgumentStateType argumentStateType, string typeParameter) =>
         argumentStateType switch
@@ -168,6 +169,13 @@ internal sealed partial class SourceFormatter(TypeShapeProviderModel provider)
     private static string FormatBool(bool value) => value ? "true" : "false";
     private static string FormatNull(string? stringExpr) => stringExpr is null ? "null" : stringExpr;
     private static string FormatStringLiteral(string value) => SymbolDisplay.FormatLiteral(value, quote: true);
+
+    private static string FormatSkipPolicy(PropertySkipPolicyModel? policy, TypeId propertyType) => policy switch
+    {
+        null => "null",
+        { CustomPolicyType: { } customType } => $"new {customType.FullyQualifiedName}()",
+        _ => $"global::PolyType.SourceGenModel.{policy.BuiltInCondition}PropertySkipPolicy<{propertyType.FullyQualifiedName}>.Instance",
+    };
 
     private static string FormatParameterKind(ParameterShapeModel parameter)
     {

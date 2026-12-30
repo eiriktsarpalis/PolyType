@@ -42,7 +42,6 @@ internal class JsonObjectConverter<T>(JsonPropertyConverter<T>[] properties) : J
     {
         foreach (JsonPropertyConverter<T> property in _propertiesToWrite)
         {
-            writer.WritePropertyName(property.EncodedName);
             property.Write(writer, ref value, options);
         }
     }

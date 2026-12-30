@@ -35,6 +35,9 @@ public sealed class SourceGenParameterShape<TArgumentState, TParameter> : IParam
     /// <inheritdoc/>
     public required ITypeShape<TParameter> ParameterType { get; init; }
 
+    /// <inheritdoc/>
+    public IPropertySkipPolicy<TParameter>? SkipPolicy { get; init; }
+
     /// <summary>
     /// Gets the getter for the parameter.
     /// </summary>

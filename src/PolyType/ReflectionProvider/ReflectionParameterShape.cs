@@ -1,12 +1,15 @@
 ﻿using PolyType.Abstractions;
 using PolyType.Utilities;
 using System.Diagnostics;
+using System.Diagnostics.CodeAnalysis;
 using System.Reflection;
 
 namespace PolyType.ReflectionProvider;
 
 [DebuggerTypeProxy(typeof(PolyType.Debugging.ParameterShapeDebugView))]
 [DebuggerDisplay("{DebuggerDisplay,nq}")]
+[RequiresUnreferencedCode(ReflectionTypeShapeProvider.RequiresUnreferencedCodeMessage)]
+[RequiresDynamicCode(ReflectionTypeShapeProvider.RequiresDynamicCodeMessage)]
 internal sealed class ReflectionParameterShape<TArgumentState, TParameter> : IParameterShape<TArgumentState, TParameter>
     where TArgumentState : IArgumentState
 {
@@ -28,9 +31,11 @@ internal sealed class ReflectionParameterShape<TArgumentState, TParameter> : IPa
         _parameterInfo = parameterInfo;
         Position = position;
         _provider = provider;
+        SkipPolicy = parameterInfo.SkipPolicy?.Create<TParameter>();
     }
 
     public ITypeShape<TParameter> ParameterType => _provider.GetTypeShape<TParameter>();
+    public IPropertySkipPolicy<TParameter>? SkipPolicy { get; }
 
     public int Position { get; }
     public string Name => _parameterInfo.Name;

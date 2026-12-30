@@ -1,4 +1,5 @@
 ﻿using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.CSharp;
 using PolyType.SourceGenerator.Model;
 using Xunit;
 
@@ -6,6 +7,34 @@ namespace PolyType.SourceGenerator.UnitTests;
 
 public static class IncrementalCompilationTests
 {
+    [Fact]
+    public static void ExpandingGenericRecursion_UnrelatedEditReusesGeneratedOutput()
+    {
+        Compilation compilation = CompilationHelpers.CreateCompilation("""
+            using PolyType;
+            [GenerateShapeFor(typeof(Root))]
+            [GenerateShapeFor(typeof(int))]
+            public partial class Witness { }
+            public class Root { public Node<int>? Head { get; set; } }
+            public class Node<T> { public Node<System.Collections.Generic.List<T>>? Next { get; set; } }
+            """);
+        int emissionCount = 0;
+        var generator = new PolyTypeGenerator { OnGeneratingSource = _ => emissionCount++ };
+        GeneratorDriver driver = CompilationHelpers.CreatePolyTypeSourceGeneratorDriver(compilation, generator);
+        driver = driver.RunGeneratorsAndUpdateCompilation(compilation, out _, out var firstDiagnostics, TestContext.Current.CancellationToken);
+        Assert.Single(firstDiagnostics, d => d.Id == "PT0034");
+        Assert.Equal(1, emissionCount);
+
+        SyntaxTree unrelated = CSharpSyntaxTree.ParseText(
+            "public class Unrelated { }",
+            (CSharpParseOptions)compilation.SyntaxTrees.First().Options,
+            cancellationToken: TestContext.Current.CancellationToken);
+        driver = driver.RunGeneratorsAndUpdateCompilation(compilation.AddSyntaxTrees(unrelated), out _, out var secondDiagnostics, TestContext.Current.CancellationToken);
+
+        Assert.Single(secondDiagnostics, d => d.Id == "PT0034");
+        Assert.Equal(1, emissionCount);
+    }
+
     [Theory]
     [InlineData(CompilationTests.IsContextualHierarchySource, false)]
     [InlineData(CompilationTests.IsContextualFSharpUnionSource, false)]

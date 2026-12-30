@@ -18,6 +18,8 @@
   </ItemGroup>
 
   <ItemGroup Condition="'$(TargetFramework)' == 'netstandard2.0'">
+    <Compile Include="..\Shared\Polyfills\ArrayExtensions.cs" Link="Shared\Polyfills\%(Filename).cs" />
+    <Compile Include="..\Shared\Polyfills\ArgumentOutOfRangeExceptionExtensions.cs" Link="Shared\Polyfills\%(Filename).cs" />
     <Compile Include="..\Shared\Polyfills\LinkerAttributes\*.cs " Link="Shared\Polyfills\LinkerAttributes\%(Filename).cs" />
   </ItemGroup>
 
@@ -34,6 +36,12 @@
 
   <ItemGroup Condition="'$(TargetFramework)' == 'netstandard2.0'">
     <PackageReference Include="Microsoft.Bcl.HashCode" />
+    <Compile Remove="MessagePackSerializer\**\*.cs" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(TargetFramework)' != 'netstandard2.0'">
+    <PackageReference Include="MessagePack" ExcludeAssets="analyzers" />
+    <Compile Include="..\Shared\Helpers\MessagePackTokens.cs" Link="Shared\Helpers\MessagePackTokens.cs" />
   </ItemGroup>
 
   <ItemGroup>

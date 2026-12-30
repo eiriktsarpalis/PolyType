@@ -6,12 +6,31 @@ The project is a port of the [TypeShape](https://github.com/eiriktsarpalis/TypeS
 
 See the [project website](https://eiriktsarpalis.github.io/PolyType/docs/getting-started.html) for additional background and [API documentation](https://eiriktsarpalis.github.io/PolyType/api/PolyType.html).
 
+## Why PolyType
+
+In .NET, serialization libraries are predominantly **code-first**: users supply their own types, and the library derives a corresponding data contract, determining which members represent data and how to read or populate them.
+
+Achieving this reliably is extremely complex. Maintainers must contend with:
+
+* **Member discovery:** inheritance, overrides, hiding, interface diamonds.
+* **Access and mutation:** accessibility, readonly fields, init-only properties.
+* **Construction:** constructor selection, parameter binding, required members, optional parameter defaults.
+* **Nullability:** nullable reference annotations, attribute-based nullability (e.g. `AllowNullAttribute`), nullable value types.
+* **Generics and constraints:** nested generic types, type substitution, generic subtype specialization, constraint validation.
+* **Collections:** multidimensional arrays, dictionaries, sets, immutable collections, custom collection builders.
+* **Representations:** tuples, enums, unions.
+
+These features interact: supporting each individually does not establish that their combinations work. Every type must either receive a correct contract or be deliberately rejected, and language evolution continually expands that obligation. Each library repeating this work creates maintenance overhead and inconsistent implementations whose differences become unpredictable paper cuts for users.
+
+PolyType consolidates data-contract discovery, data access, and object construction behind a shared layer, letting serializers focus on encoding and decoding their particular formats. Like LSP's separation of language tooling from editors, this boundary replaces duplicated integration work with reusable infrastructure. Its reflection provider and source generator let the same serializer implementation support runtime-discovered types and Native AOT. Coding agents make that boundary no less valuable: generating a plausible serializer is easier than anticipating the language's full feature matrix. PolyType supplies guardrails that let humans and agents alike work within a smaller, better-defined problem.
+
 ## Applications
 
 The following projects have been based on PolyType:
 
 * [Nerdbank.MessagePack](https://github.com/AArnott/Nerdbank.MessagePack) - a MessagePack library with performance to rival MessagePack-CSharp, and greater simplicity and additional features.
 * _“At [Alvys](https://alvys.com), we built an EDI mapping engine to automate and accelerate EDI integrations. The engine had to be fast, configurable and portable across EDI versions. A crucial step is mapping the EDI segments model to an object model. For this, we used PolyType, which allowed us to easily build both the encoder and the decoder. We appreciated the emphasis on fundamentals and performance, as well as the plethora of examples. The result: a solution with only a fraction of the code and an order-of-magnitude increase in micro-benchmark performance compared to the previous solution that used a commercial EDI library.”_ — [Leo Gorodinski](https://x.com/eulerfx/status/1968690959438504260)
+* _“C# Dev Kit uses a .NET server build using Native AOT. Every message it exchanges with the VS Code extension, Roslyn and the debugger is serialized through PolyType-generated shapes. Across about 30 services and about 90 types, PolyType gave us AOT safety, a single consistent serialization model, and enough extensibility to automate shape coverage ourselves.”_ — [Drew Noakes](https://github.com/drewnoakes), C# Dev Kit team
 
 ## Project structure
 
@@ -22,7 +41,7 @@ The repo consists of the following projects:
   * The [reflection provider](https://github.com/eiriktsarpalis/PolyType/tree/main/src/PolyType/ReflectionProvider) implementation.
   * The [model classes](https://github.com/eiriktsarpalis/PolyType/tree/main/src/PolyType/SourceGenModel) used by the source generator.
 * The [`PolyType.SourceGenerator`](https://github.com/eiriktsarpalis/PolyType/tree/main/src/PolyType.SourceGenerator) project contains the built-in source generator implementation.
-* The [`PolyType.Roslyn`](https://github.com/eiriktsarpalis/PolyType/tree/main/src/PolyType.Roslyn) library exposes a set of components for extracting data models from Roslyn type symbols. Used as the foundation for the built-in source generator.
+* The [`PolyType.Roslyn`](https://github.com/eiriktsarpalis/PolyType/tree/main/src/PolyType.Roslyn) source package provides components for extracting data models from Roslyn type symbols. Its sources compile directly into consuming projects, without a `PolyType.Roslyn.dll` dependency. Used as the foundation for the built-in source generator.
 * [`PolyType.Examples`](https://github.com/eiriktsarpalis/PolyType/tree/main/src/PolyType.Examples) containing library examples:
   * A serializer built on top of System.Text.Json,
   * A serializer built on top of System.Xml,

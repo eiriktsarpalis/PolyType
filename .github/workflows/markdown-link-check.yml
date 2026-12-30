@@ -13,4 +13,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@main
       - name: Markup Link Checker (mlc)
-        uses: becheran/mlc@v1.2.2
+        uses: becheran/mlc@v2.0.0
+        with:
+          # Wikipedia intermittently rejects CI requests with HTTP 403.
+          args: >-
+            ./
+            --ignore-links "https://en.wikipedia.org/wiki/Generalized_algebraic_data_type,https://en.wikipedia.org/wiki/Polymorphism_(computer_science)#Polytypism"

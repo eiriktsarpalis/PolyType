@@ -27,10 +27,11 @@ public sealed partial class Parser : TypeDataModelGenerator
     private readonly IReadOnlyDictionary<ITypeSymbol, TypeExtensionModel> _typeShapeExtensions;
     private readonly bool _usesUpdatedMemorySafetyRules;
     private readonly HashSet<ISymbol> _observedDiagnosticSymbols = new(SymbolEqualityComparer.Default);
+    private readonly Dictionary<ISymbol, PropertySkipPolicyModel?> _propertySkipPolicies = new(SymbolEqualityComparer.Default);
     private HashSet<string>? _suppressedDiagnosticIds;
 
     private Parser(ISymbol generationScope, IReadOnlyDictionary<ITypeSymbol, TypeExtensionModel> typeShapeExtensions, PolyTypeKnownSymbols knownSymbols, CancellationToken cancellationToken)
-        : base(generationScope, knownSymbols, cancellationToken)
+        : base(generationScope, knownSymbols, cancellationToken: cancellationToken)
     {
         _knownSymbols = knownSymbols;
         _typeShapeExtensions = typeShapeExtensions;
@@ -1280,6 +1281,11 @@ public sealed partial class Parser : TypeDataModelGenerator
             .ToImmutableArray();
 
         methodBindingFlags ??= MapMethodShapeFlagsToBindingFlags(attrMethodBindingFlags);
+        if (methodBindingFlags is null && requirements.HasFlag(TypeShapeRequirements.Methods))
+        {
+            methodBindingFlags = BindingFlags.Public | BindingFlags.Instance | BindingFlags.Static;
+        }
+
         if (marshaler is not null || attrDeclaredKind is TypeShapeKind.Surrogate)
         {
             return MapSurrogateType(type, marshaler, associatedTypes, ref ctx, requirements, methodBindingFlags, out model);
@@ -1877,6 +1883,10 @@ public sealed partial class Parser : TypeDataModelGenerator
 
                 switch (IncludeType(typeToInclude))
                 {
+                    case TypeDataModelGenerationStatus.TraversalDepthExceeded:
+                        ReportDiagnostic(TypeGraphTooDeep, attributeData.GetLocation(), typeToInclude.ToDisplayString(), MaxTraversalDepth);
+                        continue;
+
                     case TypeDataModelGenerationStatus.UnsupportedType:
                         ReportDiagnostic(TypeNotSupported, attributeData.GetLocation(), typeToInclude.ToDisplayString());
                         continue;
@@ -1899,6 +1909,10 @@ public sealed partial class Parser : TypeDataModelGenerator
 
                 switch (IncludeType(typeToInclude))
                 {
+                    case TypeDataModelGenerationStatus.TraversalDepthExceeded:
+                        ReportDiagnostic(TypeGraphTooDeep, attributeData.GetLocation(), typeToInclude.ToDisplayString(), MaxTraversalDepth);
+                        continue;
+
                     case TypeDataModelGenerationStatus.UnsupportedType:
                         ReportDiagnostic(TypeNotSupported, attributeData.GetLocation(), typeToInclude.ToDisplayString());
                         continue;
@@ -1932,6 +1946,10 @@ public sealed partial class Parser : TypeDataModelGenerator
 
                 switch (IncludeType(typeToInclude))
                 {
+                    case TypeDataModelGenerationStatus.TraversalDepthExceeded:
+                        ReportDiagnostic(TypeGraphTooDeep, attributeData.GetLocation(), typeToInclude.ToDisplayString(), MaxTraversalDepth);
+                        continue;
+
                     case TypeDataModelGenerationStatus.UnsupportedType:
                         ReportDiagnostic(TypeNotSupported, attributeData.GetLocation(), typeToInclude.ToDisplayString());
                         continue;
@@ -2011,6 +2029,10 @@ public sealed partial class Parser : TypeDataModelGenerator
             {
                 switch (IncludeType(type))
                 {
+                    case TypeDataModelGenerationStatus.TraversalDepthExceeded:
+                        ReportDiagnostic(TypeGraphTooDeep, type.Locations.FirstOrDefault(), type.ToDisplayString(), MaxTraversalDepth);
+                        continue;
+
                     case TypeDataModelGenerationStatus.UnsupportedType:
                         // Silently skip unsupported types when using patterns
                         continue;

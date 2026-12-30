@@ -1,11 +1,18 @@
-﻿using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis;
+
+#nullable enable
 
 namespace PolyType.Roslyn;
 
 /// <summary>
-/// A method data model wrapping an <see cref="IEventSymbol"/>.
+/// An event data model wrapping an <see cref="IEventSymbol"/>.
 /// </summary>
-public readonly struct EventDataModel
+#if POLYTYPE_ROSLYN_PUBLIC
+public
+#else
+internal
+#endif
+readonly struct EventDataModel
 {
     /// <summary>
     /// The name used to identify the event in the generated code.
@@ -26,7 +33,12 @@ public readonly struct EventDataModel
 /// <summary>
 /// An event data model wrapping an <see cref="IEventSymbol"/>.
 /// </summary>
-public readonly struct ResolvedEventSymbol
+#if POLYTYPE_ROSLYN_PUBLIC
+public
+#else
+internal
+#endif
+readonly struct ResolvedEventSymbol
 {
     /// <summary>
     /// Gets the resolved event symbol.
@@ -34,7 +46,7 @@ public readonly struct ResolvedEventSymbol
     public required IEventSymbol Event { get; init; }
 
     /// <summary>
-    /// Gets a custom name to be applied to the method, if specified.
+    /// Gets a custom name to be applied to the event, if specified.
     /// </summary>
     public string? CustomName { get; init; }
 

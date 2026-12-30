@@ -1,12 +1,19 @@
-﻿using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis;
 using PolyType.Roslyn.Helpers;
+
+#nullable enable
 
 namespace PolyType.Roslyn;
 
 /// <summary>
-/// A constructor parameter data model wrapping an <see cref="IParameterSymbol"/>.
+/// A parameter data model wrapping an <see cref="IParameterSymbol"/>.
 /// </summary>
-public readonly struct ParameterDataModel
+#if POLYTYPE_ROSLYN_PUBLIC
+public
+#else
+internal
+#endif
+readonly struct ParameterDataModel
 {
     /// <summary>
     /// The parameter symbol that this model represents.
@@ -14,7 +21,7 @@ public readonly struct ParameterDataModel
     public required IParameterSymbol Parameter { get; init; }
 
     /// <summary>
-    /// True if parameter is a reference type declared as non-nullable.
+    /// True if the parameter does not accept null, accounting for its type and nullability attributes.
     /// </summary>
     public bool IsNonNullable => Parameter.IsNonNullableAnnotation();
 

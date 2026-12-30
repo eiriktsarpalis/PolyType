@@ -4,7 +4,8 @@ using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Text.Json.Serialization;
 
-public sealed class CitmCatalog
+[MessagePack.MessagePackObject(MessagePack.KeyNamingPolicy.CamelCase)]
+public sealed partial class CitmCatalog
 {
     public static CitmCatalog[] CreateBatch()
     {
@@ -65,7 +66,8 @@ public sealed class CitmCatalog
     public Dictionary<string, string> VenueNames { get; set; } = [];
 }
 
-public sealed class CitmEvent
+[MessagePack.MessagePackObject(MessagePack.KeyNamingPolicy.CamelCase)]
+public sealed partial class CitmEvent
 {
     [JsonPropertyName("description"), PropertyShape(Name = "description")]
     public string? Description { get; set; }
@@ -92,7 +94,8 @@ public sealed class CitmEvent
     public int[] TopicIds { get; set; } = [];
 }
 
-public sealed class CitmPerformance
+[MessagePack.MessagePackObject(MessagePack.KeyNamingPolicy.CamelCase)]
+public sealed partial class CitmPerformance
 {
     [JsonPropertyName("eventId"), PropertyShape(Name = "eventId")]
     public int EventId { get; set; }
@@ -122,7 +125,8 @@ public sealed class CitmPerformance
     public string VenueCode { get; set; } = "";
 }
 
-public sealed class CitmPrice
+[MessagePack.MessagePackObject(MessagePack.KeyNamingPolicy.CamelCase)]
+public sealed partial class CitmPrice
 {
     [JsonPropertyName("amount"), PropertyShape(Name = "amount")]
     public int Amount { get; set; }
@@ -134,7 +138,8 @@ public sealed class CitmPrice
     public int SeatCategoryId { get; set; }
 }
 
-public sealed class CitmSeatCategory
+[MessagePack.MessagePackObject(MessagePack.KeyNamingPolicy.CamelCase)]
+public sealed partial class CitmSeatCategory
 {
     [JsonPropertyName("areas"), PropertyShape(Name = "areas")]
     public CitmArea[] Areas { get; set; } = [];
@@ -143,7 +148,8 @@ public sealed class CitmSeatCategory
     public int SeatCategoryId { get; set; }
 }
 
-public sealed class CitmArea
+[MessagePack.MessagePackObject(MessagePack.KeyNamingPolicy.CamelCase)]
+public sealed partial class CitmArea
 {
     [JsonPropertyName("areaId"), PropertyShape(Name = "areaId")]
     public int AreaId { get; set; }

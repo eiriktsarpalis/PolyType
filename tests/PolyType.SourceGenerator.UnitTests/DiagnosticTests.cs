@@ -7,6 +7,87 @@ namespace PolyType.SourceGenerator.UnitTests;
 
 public static class DiagnosticTests
 {
+    [Theory]
+    [InlineData("Node<System.Collections.Generic.List<T>>")]
+    [InlineData("Node<T[]>")]
+    [InlineData("Link<T>")]
+    public static void ExpandingGenericRecursion_ProducesErrorAndPreservesIndependentRoots(string nextType)
+    {
+        Compilation compilation = CompilationHelpers.CreateCompilation($$"""
+            using PolyType;
+
+            [GenerateShapeFor(typeof(Root))]
+            [GenerateShapeFor(typeof(int))]
+            public partial class Witness { }
+            public class Root { public Node<int>? Head { get; set; } }
+            public class Node<T> { public T Value { get; set; } = default!; public {{nextType}}? Next { get; set; } }
+            public class Link<T> { public Node<System.Collections.Generic.List<T>>? Next { get; set; } }
+            #if NET
+            public static class Consumer
+            {
+                public static ITypeShape<int> GetShape() => PolyType.Abstractions.TypeShapeResolver.Resolve<int, Witness>();
+            }
+            #endif
+            """);
+
+        PolyTypeSourceGeneratorResult result = CompilationHelpers.RunPolyTypeSourceGenerator(compilation, disableDiagnosticValidation: true);
+
+        Diagnostic diagnostic = Assert.Single(result.Diagnostics, d => d.Id == "PT0034");
+        Assert.Equal(DiagnosticSeverity.Error, diagnostic.Severity);
+        Assert.Contains("Root", diagnostic.GetMessage(), StringComparison.Ordinal);
+        Assert.Contains("128", diagnostic.GetMessage(), StringComparison.Ordinal);
+        Assert.DoesNotContain(result.Diagnostics, d => d.Id == "CS8785");
+        Assert.DoesNotContain(result.NewCompilation.GetDiagnostics(TestContext.Current.CancellationToken), d => d.Severity is DiagnosticSeverity.Error);
+    }
+
+    [Theory]
+    [InlineData(128, false)]
+    [InlineData(129, true)]
+    public static void TypeGraphDepthLimit_ReportsOnlyWhenExceeded(int depth, bool exceedsLimit)
+    {
+        string types = string.Join("\n", Enumerable.Range(0, depth).Select(i =>
+            i + 1 == depth
+                ? $"public class Node{i} {{ }}"
+                : $"public class Node{i} {{ public Node{i + 1}? Next {{ get; set; }} }}"));
+        Compilation compilation = CompilationHelpers.CreateCompilation($$"""
+            using PolyType;
+            [GenerateShapeFor(typeof(Node0))]
+            public partial class Witness { }
+            {{types}}
+            """);
+
+        PolyTypeSourceGeneratorResult result = CompilationHelpers.RunPolyTypeSourceGenerator(compilation, disableDiagnosticValidation: true);
+
+        Assert.Equal(exceedsLimit, result.Diagnostics.Any(d => d.Id == "PT0034"));
+        Assert.DoesNotContain(result.NewCompilation.GetDiagnostics(TestContext.Current.CancellationToken), d => d.Severity is DiagnosticSeverity.Error);
+    }
+
+    [Fact]
+    public static void RecursiveAndFiniteGenericGraphs_StillGenerate()
+    {
+        Compilation compilation = CompilationHelpers.CreateCompilation("""
+            using PolyType;
+            using System.Collections.Generic;
+            [GenerateShapeFor(typeof(Node<int>))]
+            [GenerateShapeFor(typeof(Ordinary<int>))]
+            public partial class Witness { }
+            public class Node<T> { public Bridge? Next { get; set; } }
+            public class Bridge { public Node<List<int>>? Next { get; set; } }
+            public class Ordinary<T> { public Ordinary<T>? Next { get; set; } }
+            #if NET
+            public static class Consumer
+            {
+                public static ITypeShape<Node<int>> GetShape() => PolyType.Abstractions.TypeShapeResolver.Resolve<Node<int>, Witness>();
+                public static ITypeShape<Ordinary<int>> GetRecursiveShape() => PolyType.Abstractions.TypeShapeResolver.Resolve<Ordinary<int>, Witness>();
+            }
+            #endif
+            """);
+
+        PolyTypeSourceGeneratorResult result = CompilationHelpers.RunPolyTypeSourceGenerator(compilation);
+
+        Assert.DoesNotContain(result.Diagnostics, d => d.Severity >= DiagnosticSeverity.Warning);
+    }
+
     [Fact]
     public static void GenerateShapeOfT_UnsupportedType_ProducesWarning()
     {

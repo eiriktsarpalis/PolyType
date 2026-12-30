@@ -1,11 +1,18 @@
-﻿using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis;
+
+#nullable enable
 
 namespace PolyType.Roslyn;
 
 /// <summary>
 /// Model generation result returned for a requested <see cref="ITypeSymbol"/>.
 /// </summary>
-public enum TypeDataModelGenerationStatus
+#if POLYTYPE_ROSLYN_PUBLIC
+public
+#else
+internal
+#endif
+enum TypeDataModelGenerationStatus
 {
     /// <summary>
     /// A data model was successfully generated for a given type.
@@ -21,4 +28,9 @@ public enum TypeDataModelGenerationStatus
     /// The type, or a type it depends on, is not accessible to the source generator.
     /// </summary>
     InaccessibleType = 2,
+
+    /// <summary>
+    /// The type graph exceeded the maximum traversal depth.
+    /// </summary>
+    TraversalDepthExceeded = 3,
 };
